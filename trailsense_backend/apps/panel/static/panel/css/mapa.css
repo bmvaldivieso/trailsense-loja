@@ -48,6 +48,7 @@
 
 .filtros-mapa { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 .filtros-mapa .form-control, .filtros-mapa .form-select { border-radius: 20px; font-size: 0.8rem; width: auto; flex: 1 1 140px; }
+.filtros-mapa .chip-solo { flex: 0 0 auto; white-space: nowrap; }
 
 .lista-mapa { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 6px; }
 

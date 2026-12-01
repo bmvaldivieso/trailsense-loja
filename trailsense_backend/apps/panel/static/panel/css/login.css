@@ -13,13 +13,7 @@ html, body {
     max-width: 360px;
 }
 
-.app-logo-circle {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
-    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
-}
+.logo-login { width: 100%; max-width: 180px; height: auto; }
 
 .form-control-custom {
     border-radius: 12px;
@@ -53,7 +47,7 @@ html, body {
 .hero-bg {
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)),
-        url('https://commons.wikimedia.org/wiki/Special:FilePath/Vista_a_la_ciudad_de_Loja_desde_UTPL_-_panoramio.jpg?width=1600');
+        url('../img/login_fondo.jpg');
     background-size: cover;
     background-position: center;
 }

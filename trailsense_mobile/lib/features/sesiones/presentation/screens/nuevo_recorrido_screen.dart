@@ -37,7 +37,7 @@ class NuevoRecorridoScreen extends GetView<NuevoRecorridoController> {
                     'assets/images/logo_trailsense.png',
                     width: 50.w,
                     height: 50.h,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.contain,
                   ),
                 ),
                 SizedBox(height: 16.h),

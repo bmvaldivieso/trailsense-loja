@@ -12,6 +12,10 @@ import '../screens/grafico_expandido_screen.dart';
 class MetricasPersonalesScreen extends GetView<MetricasController> {
   const MetricasPersonalesScreen({super.key});
 
+  /// Botón de exportación a PDF oculto por recomendación del asesor.
+  /// La funcionalidad se conserva: cambiar a true para volver a mostrarlo.
+  static const bool _mostrarBotonPdf = false;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,13 +26,15 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
         elevation: 0,
         leading: IconButton(icon: const Icon(Icons.arrow_back, color: Colors.black87), onPressed: () => Get.back()),
         title: Text('Métricas Personales', style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: Colors.black87)),
+        centerTitle: true,
         actions: [
-          Obx(() => IconButton(
-                icon: controller.isDescargando.value
-                    ? SizedBox(width: 20.w, height: 20.h, child: const CircularProgressIndicator(strokeWidth: 2))
-                    : const Icon(Icons.picture_as_pdf_outlined, color: Color(0xFF3B82F6)),
-                onPressed: controller.isDescargando.value ? null : () => _mostrarSelectorPeriodo(context),
-              )),
+          if (_mostrarBotonPdf)
+            Obx(() => IconButton(
+                  icon: controller.isDescargando.value
+                      ? SizedBox(width: 20.w, height: 20.h, child: const CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.picture_as_pdf_outlined, color: Color(0xFF3B82F6)),
+                  onPressed: controller.isDescargando.value ? null : () => _mostrarSelectorPeriodo(context),
+                )),
         ],
       ),
       body: Obx(() {

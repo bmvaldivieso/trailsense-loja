@@ -21,23 +21,11 @@ class RegisterScreen extends StatelessWidget {
                 child: Container(
                   width: 180.w,
                   height: 180.h,
-                  clipBehavior: Clip.antiAlias,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: LinearGradient(
-                      colors: [
-                        Color(0xFF00C6FF),
-                        Color(0xFF7000FF),
-                      ],
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                    ),
-                  ),
                   child: Image.asset(
                     'assets/images/logo_trailsense.png',
                     width: double.infinity,
                     height: double.infinity,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.contain,
                   ),
                 ),
               ),

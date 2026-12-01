@@ -42,11 +42,12 @@ document.addEventListener('DOMContentLoaded', function () {
     let seleccion = null;            // { tipo, id }
     let colapsado = false;
     const capasVisibles = { senderos: true, incidencias: true, recorridos: false };
-    const filtros = {
+        const filtros = {
         senderos: { q: '', estado: '' },
         incidencias: { q: '', categoria: '', estado: '' },
-        recorridos: { q: '', vinculo: '' },
+        recorridos: { q: '', vinculo: '', solo: false },
     };
+    let recorridoFijado = null;      // último recorrido seleccionado (para "Solo el seleccionado")
     let registro = { senderos: {}, incidencias: {}, recorridos: {} };
 
     // -------------------------------------------------------------------- mapa
@@ -168,7 +169,12 @@ document.addEventListener('DOMContentLoaded', function () {
         let extra = '';
         if (tipoActivo === 'senderos') extra = selectHtml('estado', OPC_ESTADO_SENDERO, f.estado);
         if (tipoActivo === 'incidencias') extra = selectHtml('categoria', OPC_CATEGORIA, f.categoria) + selectHtml('estado', OPC_ESTADO_REPORTE, f.estado);
-        if (tipoActivo === 'recorridos') extra = selectHtml('vinculo', OPC_VINCULO, f.vinculo);
+        if (tipoActivo === 'recorridos') {
+            extra = selectHtml('vinculo', OPC_VINCULO, f.vinculo) +
+                `<label class="chip-capa chip-solo" title="Dibuja en el mapa solo el recorrido seleccionado">
+                    <input type="checkbox" data-filtro="solo" ${f.solo ? 'checked' : ''}> Solo el seleccionado
+                </label>`;
+        }
         contFiltros.innerHTML = `<input type="text" class="form-control form-control-sm" data-filtro="q" placeholder="${marcador}" value="${esc(f.q)}">${extra}`;
     }
 
@@ -180,7 +186,7 @@ document.addEventListener('DOMContentLoaded', function () {
     contFiltros.addEventListener('change', e => {
         const k = e.target.dataset.filtro;
         if (!k || k === 'q') return;
-        filtros[tipoActivo][k] = e.target.value;
+        filtros[tipoActivo][k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
         refrescarVista();
     });
 
@@ -357,7 +363,12 @@ document.addEventListener('DOMContentLoaded', function () {
             registro.senderos[s.id] = { linea, item: s };
         });
 
-        filtrados('recorridos').forEach(r => {
+        let recorridosADibujar = filtrados('recorridos');
+        if (filtros.recorridos.solo && recorridoFijado !== null) {
+            const soloUno = recorridosADibujar.filter(r => r.id === recorridoFijado);
+            if (soloUno.length) recorridosADibujar = soloUno;     // si ya no existe o no pasa los filtros, se ven todos
+        }
+        recorridosADibujar.forEach(r => {
             const linea = L.polyline(r.coords, estiloRecorrido(false)).addTo(capas.recorridos);
             linea.on('click', e => seleccionar('recorridos', r.id, { anclaje: e.latlng }));
             registro.recorridos[r.id] = { linea, item: r };
@@ -402,6 +413,10 @@ document.addEventListener('DOMContentLoaded', function () {
         if (tipo !== tipoActivo) cambiarTab(tipo);
         seleccion = { tipo, id };
 
+        if (tipo === 'recorridos') {
+            recorridoFijado = id;
+            if (filtros.recorridos.solo) pintarMapa();     // redibuja dejando solo este recorrido
+        }
         aplicarEstilos();
         marcarListaActiva(true);
         renderDetalle(tipo, item);

@@ -216,7 +216,7 @@ class ReportesPanelListView(APIView):
             "categoria": r.get_categoria_display(),
             "votos": r.votos_confirmacion,
             "estado": r.estado,
-            "fecha_creacion": r.fecha_creacion.strftime("%d-%m-%Y"),
+            "fecha_creacion": timezone.localtime(r.fecha_creacion).strftime("%d-%m-%Y"),
         } for r in reportes]
 
         contadores = {

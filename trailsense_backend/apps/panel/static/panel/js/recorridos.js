@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', function () {
         div.className = 'recorrido-card' + (esValido ? '' : ' recorrido-invalido d-none');   // Oculto por defecto si no es válido
         div.dataset.fecha = recorrido.fecha.toLowerCase();
         div.dataset.sendero = (recorrido.sendero_nombre || '').toLowerCase();
+        div.dataset.numero = String(recorrido.numero_usuario ?? '');
         div.dataset.estado = recorrido.estado;
 
         const ETIQUETAS = { en_curso: 'En curso', pausada: 'Pausada', interrumpida: 'Interrumpido' };
@@ -77,7 +78,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <img src="${usuario.usuario_foto || IMG_AVATAR_DEFAULT}" alt="${usuario.usuario_nombre}">
                     <div class="fw-bold text-dark">${usuario.usuario_nombre}</div>
                 </div>
-                <input type="text" id="${inputId}" class="form-control form-control-sm rounded-pill buscador-usuario" placeholder="Buscar por fecha o sendero...">
+                <input type="text" id="${inputId}" class="form-control form-control-sm rounded-pill buscador-usuario" placeholder="Buscar por fecha, sendero o #...">
                 ${totalInvalidos > 0 ? `
                     <button type="button" id="${btnToggleId}" class="btn btn-sm btn-outline-secondary rounded-pill btn-toggle-invalidos" data-mostrando="false">
                         Ver no válidos (${totalInvalidos})
@@ -90,7 +91,10 @@ document.addEventListener('DOMContentLoaded', function () {
         div.querySelector(`#${inputId}`).addEventListener('input', function () {
             const filtro = this.value.trim().toLowerCase();
             scrollDiv.querySelectorAll('.recorrido-card').forEach(card => {
-                const coincide = card.dataset.fecha.includes(filtro) || card.dataset.sendero.includes(filtro);
+                const numero = filtro.replace(/^#/, '');
+                const coincide = card.dataset.fecha.includes(filtro)
+                    || card.dataset.sendero.includes(filtro)
+                    || (numero !== '' && card.dataset.numero === numero);
                 card.style.display = coincide ? '' : 'none';
             });
         });

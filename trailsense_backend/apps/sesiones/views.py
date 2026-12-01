@@ -199,7 +199,7 @@ class RecorridosPorUsuarioView(APIView):
             usuarios_con_sesiones[uid]["recorridos"].append({
                 "id": s.id,
                 "numero_usuario": s.numero_usuario,
-                "fecha": s.iniciado_en.strftime("%d.%m.%Y %I:%M %p"),
+                "fecha": timezone.localtime(s.iniciado_en).strftime("%d/%m/%Y %H:%M"),
                 "distancia_km": s.distancia_km,
                 "sendero_nombre": s.sendero.nombre if s.sendero else None,
                 "estado": s.estado,

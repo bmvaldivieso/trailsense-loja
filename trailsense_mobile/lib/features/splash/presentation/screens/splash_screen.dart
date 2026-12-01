@@ -9,7 +9,7 @@ class SplashScreen extends GetView<SplashController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF3B82F6),
+      backgroundColor: Colors.white,
       body: Center(
         child: Image.asset(
           'assets/animations/animacion_inicio.gif',
