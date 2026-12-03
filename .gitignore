@@ -49,3 +49,6 @@ env/
 # ==============================
 *.swp
 estructura.txt
+
+# SonarScanner
+.scannerwork/
