@@ -1,0 +1,23 @@
+[run]
+branch = True
+source = .
+omit =
+    */migrations/*
+    */tests/*
+    */tests.py
+    venv/*
+    manage.py
+    config/asgi.py
+    config/wsgi.py
+    config/settings/*
+
+[report]
+show_missing = True
+skip_empty = True
+
+[html]
+directory = htmlcov
+title = Cobertura TrailSense Loja
+
+[xml]
+output = coverage.xml

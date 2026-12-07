@@ -31,3 +31,10 @@ certs/
 
 # Archivos estáticos recopilados
 staticfiles/
+
+# Informes de cobertura (se generan en local)
+.coverage
+.coverage.*
+htmlcov/
+htmlcov_unidades/
+coverage.xml
