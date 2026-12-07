@@ -70,3 +70,8 @@ class SenderoParaSesionTests(TestCase):
             agregar_punto(self.sesion, metros_norte=i * 50, metros_este=35, minutos=3 + i)
         self.assertEqual(matching.detectar_sendero_para_sesion(self.sesion), self.sendero)
         self.assertNotEqual(matching.detectar_sendero_para_sesion(self.sesion), vecino)
+
+    def test_un_sendero_sin_coincidencias_no_reemplaza_al_mejor(self):
+        crear_sendero('Sendero lejano', lon=desplazar(metros_este=LEJOS_M * 5).x)
+        self._agregar(cercanos=5, lejanos=0)
+        self.assertEqual(matching.detectar_sendero_para_sesion(self.sesion), self.sendero)

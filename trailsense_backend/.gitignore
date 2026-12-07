@@ -38,3 +38,4 @@ staticfiles/
 htmlcov/
 htmlcov_unidades/
 coverage.xml
+coverage.json
