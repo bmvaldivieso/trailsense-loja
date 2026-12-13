@@ -18,7 +18,7 @@ class RegisterScreen extends StatelessWidget {
 
               // Logo
               Center(
-                child: Container(
+                child: SizedBox(
                   width: 180.w,
                   height: 180.h,
                   child: Image.asset(
