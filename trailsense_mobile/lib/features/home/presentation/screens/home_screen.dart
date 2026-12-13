@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 
 import '../controllers/home_controller.dart';
 import '../../../senderos/presentation/widgets/filtros_senderos_sheet.dart';
+import '../../../senderos/presentation/widgets/marquee_text.dart';
 import '../../../senderos/data/models/sendero_model.dart';
 import '../../../reportes/data/models/reporte_model.dart';
 import '../../../../core/constants/categorias_reporte.dart';
@@ -168,9 +169,22 @@ class HomeScreen extends GetView<HomeController> {
               ),
             ),
             SizedBox(height: 10.h),
-            Text(sendero.nombre, style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: Colors.black87)),
+            SizedBox(
+              width: double.infinity,
+              child: MarqueeText(
+                sendero.nombre,
+                style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: Colors.black87),
+              ),
+            ),
             SizedBox(height: 4.h),
-            Text(sendero.descripcion, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13.sp, color: Colors.grey)),
+            Expanded(
+              child: Text(
+                sendero.descripcion,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 13.sp, color: Colors.grey),
+              ),
+            ),
           ],
         ),
       ),

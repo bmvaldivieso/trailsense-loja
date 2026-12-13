@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../controllers/detalle_sendero_controller.dart';
+import '../widgets/marquee_text.dart';
 
 import '../../../main/presentation/controllers/main_controller.dart';
 
@@ -84,32 +85,37 @@ class DetalleSenderoScreen extends GetView<DetalleSenderoController> {
                           onPressed: _volverASenderos,
                         ),
                       ),
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 14.w,
-                          vertical: 8.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12.r),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              '${sendero.nombre} - ${sendero.canton}',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.black87,
-                                fontSize: 13.sp,
+                      SizedBox(width: 12.w),
+                      Flexible(
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 14.w,
+                            vertical: 8.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12.r),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: MarqueeText(
+                                  '${sendero.nombre} - ${sendero.canton}',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black87,
+                                    fontSize: 13.sp,
+                                  ),
+                                ),
                               ),
-                            ),
-                            Icon(
-                              Icons.chevron_right,
-                              size: 18.r,
-                              color: Colors.grey,
-                            ),
-                          ],
+                              Icon(
+                                Icons.chevron_right,
+                                size: 18.r,
+                                color: Colors.grey,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ],
@@ -121,9 +127,11 @@ class DetalleSenderoScreen extends GetView<DetalleSenderoController> {
                 encabezado: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      sendero.nombre,
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.sp),
+                    Expanded(
+                      child: MarqueeText(
+                        sendero.nombre,
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20.sp),
+                      ),
                     ),
                     IconButton(
                       icon: Icon(Icons.cancel, color: Colors.grey.shade400, size: 24.r),
