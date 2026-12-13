@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         <td>${a.tipo_display}</td>
                         <td>${a.fecha}</td>
                         <td>${a.usuario_nombre}</td>
-                        <td><button type="button" class="btn btn-outline-primary btn-sm rounded-pill btn-ver-actividad" data-json='${JSON.stringify(a).replace(/'/g, "&#39;")}'>Ver</button></td>
+                        <td><button type="button" class="btn btn-outline-primary btn-sm rounded-pill btn-ver-actividad" data-json='${JSON.stringify(a).replaceAll("'", "&#39;")}'>Ver</button></td>
                     `;
                     tbody.appendChild(tr);
                 });
