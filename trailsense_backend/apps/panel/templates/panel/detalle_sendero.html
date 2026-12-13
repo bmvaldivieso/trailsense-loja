@@ -41,9 +41,10 @@
                     <div class="position-relative d-inline-block profile-sendero-wrapper">
                         <img id="imgCirculo" src="{% if sendero and sendero.imagen_portada %}{{ sendero.imagen_portada.url }}{% else %}https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=300&q=80{% endif %}"
                             alt="Portada" class="rounded-circle profile-sendero-img shadow-sm">
-                        <label class="btn btn-primary rounded-circle position-absolute bottom-0 end-0 p-2 edit-img-btn"
+                        <label for="inputImagenPortada" class="btn btn-primary rounded-circle position-absolute bottom-0 end-0 p-2 edit-img-btn"
                             style="cursor:pointer;">
-                            <i class="bi bi-pencil-fill fs-6"></i>
+                            <i class="bi bi-pencil-fill fs-6" aria-hidden="true"></i>
+                            <span class="visually-hidden">Cambiar imagen de portada</span>
                             <input type="file" id="inputImagenPortada" name="imagen_portada" accept="image/*" hidden>
                         </label>
                     </div>
@@ -51,18 +52,18 @@
 
                 <div class="col-12 col-md-4">
                     <div class="mb-3">
-                        <label class="form-label text-dark fw-semibold small">Nombre</label>
-                        <input type="text" name="nombre" class="form-control form-control-pill"
+                        <label for="campoNombre" class="form-label text-dark fw-semibold small">Nombre</label>
+                        <input type="text" name="nombre" id="campoNombre" class="form-control form-control-pill"
                             value="{{ sendero.nombre|default:'' }}" required>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label text-dark fw-semibold small">Descripcion</label>
-                        <textarea name="descripcion" class="form-control form-control-pill text-muted small"
+                        <label for="campoDescripcion" class="form-label text-dark fw-semibold small">Descripcion</label>
+                        <textarea name="descripcion" id="campoDescripcion" class="form-control form-control-pill text-muted small"
                             rows="4">{{ sendero.descripcion|default:'' }}</textarea>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label text-dark fw-semibold small">Estado</label>
-                        <select name="estado" class="form-control form-control-pill text-muted">
+                        <label for="campoEstado" class="form-label text-dark fw-semibold small">Estado</label>
+                        <select name="estado" id="campoEstado" class="form-control form-control-pill text-muted">
                             <option value="bueno" {% if sendero.estado == 'bueno' %}selected{% endif %}>Bueno</option>
                             <option value="alerta" {% if sendero.estado == 'alerta' %}selected{% endif %}>Con alertas
                                 menores</option>
@@ -71,12 +72,12 @@
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label text-dark fw-semibold small">Canton</label>
-                        <input type="text" name="canton" class="form-control form-control-pill text-muted"
+                        <label for="campoCanton" class="form-label text-dark fw-semibold small">Canton</label>
+                        <input type="text" name="canton" id="campoCanton" class="form-control form-control-pill text-muted"
                             value="{{ sendero.canton|default:'Loja' }}">
                     </div>
                     <div class="mb-3">
-                        <label class="form-label text-dark fw-semibold small">Calles / dirección</label>
+                        <label for="direccion" class="form-label text-dark fw-semibold small">Calles / dirección</label>
                         <div class="input-group">
                             <input type="text" name="direccion" id="direccion" maxlength="255"
                                 class="form-control form-control-pill text-muted"
@@ -93,8 +94,8 @@
                     </div>
                     <!-- Longitud -->
                     <div class="mb-3">
-                        <label class="form-label text-dark fw-semibold small">Longitud (Km)</label>
-                        <input type="number" step="0.01" name="longitud_km"
+                        <label for="campoLongitud" class="form-label text-dark fw-semibold small">Longitud (Km)</label>
+                        <input type="number" step="0.01" name="longitud_km" id="campoLongitud"
                             class="form-control form-control-pill text-muted"
                             value="{{ sendero.longitud_km|unlocalize|default:0 }}">
                     </div>
@@ -102,13 +103,13 @@
                     <!-- Horarios lado a lado, izquierda/derecha -->
                     <div class="row g-3">
                         <div class="col-6">
-                            <label class="form-label text-dark fw-semibold small">Horario Apertura</label>
+                            <label for="horarioApertura" class="form-label text-dark fw-semibold small">Horario Apertura</label>
                             <input type="text" name="horario_apertura" id="horarioApertura"
                                 class="form-control form-control-pill text-muted"
                                 value="{{ sendero.horario_apertura|time:'H:i'|default:'' }}">
                         </div>
                         <div class="col-6">
-                            <label class="form-label text-dark fw-semibold small">Horario Cierre</label>
+                            <label for="horarioCierre" class="form-label text-dark fw-semibold small">Horario Cierre</label>
                             <input type="text" name="horario_cierre" id="horarioCierre"
                                 class="form-control form-control-pill text-muted"
                                 value="{{ sendero.horario_cierre|time:'H:i'|default:'' }}">
@@ -118,15 +119,15 @@
 
                 <div class="col-12 col-md-5">
                     <div class="mb-3">
-                        <label class="form-label text-dark fw-semibold small">Dificultad</label>
-                        <select name="dificultad" class="form-control form-control-pill text-muted">
+                        <label for="campoDificultad" class="form-label text-dark fw-semibold small">Dificultad</label>
+                        <select name="dificultad" id="campoDificultad" class="form-control form-control-pill text-muted">
                             <option value="baja" {% if sendero.dificultad == 'baja' %}selected{% endif %}>Baja</option>
                             <option value="media" {% if sendero.dificultad == 'media' %}selected{% endif %}>Media</option>
                             <option value="alta" {% if sendero.dificultad == 'alta' %}selected{% endif %}>Alta</option>
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label text-dark fw-semibold small">Geometria</label>
+                        <span class="form-label d-inline-block text-dark fw-semibold small">Geometria</span>
                         <p class="text-muted small mb-2">Dibuja la ruta en el mapa o escribe el WKT manualmente — ambos se sincronizan.</p>
 
                         <div id="mapaGeometria" class="mapa-geometria-container rounded-4 mb-2"></div>
@@ -139,6 +140,7 @@
                                 <i class="bi bi-geo-alt"></i> Fijar ubicación
                             </button>
 
+                            <label for="inputTraza" class="visually-hidden">Archivo de traza GPX o TCX</label>
                             <input type="file" id="inputTraza" accept=".gpx,.tcx" class="d-none">
                             <button type="button" id="btnSubirTraza" class="btn btn-sm btn-outline-success rounded-pill">
                                 <i class="bi bi-upload"></i> Cargar GPX/TCX
@@ -162,7 +164,7 @@
                             </button>
                         </div>
 
-                        <label class="form-label text-dark fw-semibold small d-block">
+                        <label for="geometriaWktInput" class="form-label text-dark fw-semibold small d-block">
                             Geometria (WKT)
                             <span class="text-muted fw-normal">— LINESTRING(lon lat, lon lat, ...)</span>
                         </label>
