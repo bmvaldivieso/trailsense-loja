@@ -32,7 +32,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 language: { search: "Buscar:", lengthMenu: "Mostrar _MENU_ registros", info: "Mostrando _START_ a _END_", paginate: { previous: "Anterior", next: "Siguiente" }, zeroRecords: "Sin resultados" },
             });
             resaltarDesdeUrl(tabla, data.senderistas);
-        });
+        })
+        .catch(e => console.error('Error cargando los senderistas:', e));
 
     document.getElementById('cuerpoTablaSenderistas').addEventListener('click', function (e) {
         const btn = e.target.closest('.btn-ver-senderista');
@@ -41,7 +42,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Llegada desde el buscador superior (?id=): filtra la tabla, resalta la fila y abre el detalle
     function resaltarDesdeUrl(tabla, lista) {
-        const id = parseInt(new URLSearchParams(window.location.search).get('id'), 10);
+        const id = Number.parseInt(new URLSearchParams(window.location.search).get('id'), 10);
         if (!id) return;
         const s = lista.find(x => Number(x.id) === id);
         if (!s) return;
@@ -81,7 +82,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     <input type="text" class="form-control form-control-pill mb-3" value="${s.reputacion_score}" readonly disabled>
                     <button type="button" class="btn btn-primary rounded-pill w-100 btn-cerrar-detalle-senderista">Cerrar</button>
                 `;
-            });
+            })
+            .catch(() => { contenido.innerHTML = '<div class="text-danger p-3">No se pudo cargar el senderista.</div>'; });
     }
 
     contenido.addEventListener('click', function (e) {

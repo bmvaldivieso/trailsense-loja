@@ -36,7 +36,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     zeroRecords: "No se encontraron incidencias",
                 },
             });
-        });
+        })
+        .catch(e => console.error('Error cargando las incidencias:', e));
 
     function capitalizar(texto) {
         return texto.charAt(0).toUpperCase() + texto.slice(1);

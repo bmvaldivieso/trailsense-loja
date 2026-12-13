@@ -37,7 +37,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function cargarDetalle() {
         fetch(URL_DETALLE, { credentials: 'same-origin' })
             .then(resp => resp.json())
-            .then(renderizarDetalle);
+            .then(renderizarDetalle)
+            .catch(e => console.error('Error cargando el detalle de la incidencia:', e));
     }
 
     function renderizarDetalle(data) {
@@ -86,7 +87,8 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(resp => resp.json())
             .then(geojson => {
                 L.geoJSON(geojson, { style: { color: '#94a3b8', weight: 3, opacity: 0.7 } }).addTo(mapa);
-            });
+            })
+            .catch(e => console.error('Error cargando los senderos de referencia:', e));
 
         setTimeout(() => mapa.invalidateSize(), 150);
     }
@@ -113,6 +115,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (!ok) { alert(data.message || 'No se pudo guardar.'); return; }
                 alert('Estado actualizado correctamente.');
             })
+            .catch(() => alert('Error de conexión.'))
             .finally(() => {
                 btnGuardar.disabled = false;
                 btnGuardar.textContent = 'Guardar';

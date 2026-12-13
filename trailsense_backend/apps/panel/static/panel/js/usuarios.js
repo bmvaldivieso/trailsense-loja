@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', function () {
         ],
     });
 
-    let idDesdeBuscador = parseInt(new URLSearchParams(window.location.search).get('id'), 10) || null;
+    let idDesdeBuscador = Number.parseInt(new URLSearchParams(window.location.search).get('id'), 10) || null;
 
     // Llegada desde el buscador superior (?id=): filtra, resalta la fila y abre la edición
     function resaltarAdmin(id, lista) {
@@ -60,11 +60,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 tabla.rows.add(data);
                 tabla.draw();
                 if (idDesdeBuscador) { resaltarAdmin(idDesdeBuscador, data); idDesdeBuscador = null; }
-            });
+            })
+            .catch(e => console.error('Error cargando los administradores:', e));
     }
 
     $('#tablaAdmins tbody').on('click', '.btn-editar-admin', function () {
-        abrirDetalle(parseInt($(this).data('id'), 10));
+        abrirDetalle(Number.parseInt($(this).data('id'), 10));
     });
 
     document.getElementById('btnNuevoAdmin').addEventListener('click', () => abrirDetalle(null));
@@ -77,7 +78,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (id === null) { renderizarFormulario({}); return; }
         fetch(`/api/auth/panel/admins/${id}/`, { credentials: 'same-origin' })
             .then(r => r.json())
-            .then(renderizarFormulario);
+            .then(renderizarFormulario)
+            .catch(() => { contenido.innerHTML = '<div class="text-danger p-3">No se pudo cargar el administrador.</div>'; });
     }
 
     function renderizarFormulario(a) {
@@ -175,7 +177,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function eliminarAdmin() {
         if (!confirm('¿Eliminar este administrador permanentemente?')) return;
         fetch(`/api/auth/panel/admins/${adminActualId}/`, { method: 'DELETE', credentials: 'same-origin', headers: { 'X-CSRFToken': obtenerCsrfToken() } })
-            .then(() => { cerrarDetalle(); cargarListado(); });
+            .then(() => { cerrarDetalle(); cargarListado(); })
+            .catch(() => alert('Error de conexión.'));
     }
 
     cargarListado();

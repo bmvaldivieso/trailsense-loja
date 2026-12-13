@@ -260,7 +260,7 @@ document.addEventListener('DOMContentLoaded', function () {
     el('listaSinActividad').addEventListener('click', function (e) {
         const item = e.target.closest('.alerta-item');
         if (!item) return;
-        sesionSenal = ultimaListaSinActividad[parseInt(item.dataset.i, 10)];
+        sesionSenal = ultimaListaSinActividad[Number.parseInt(item.dataset.i, 10)];
         if (!sesionSenal) return;
         el('modalSenalTitulo').textContent = sesionSenal.usuario;
         el('modalSenalSub').textContent = sesionSenal.sendero;
@@ -328,6 +328,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     iniciarMapa();
-    cargar(true);
+    void cargar(true);   // cargar() captura sus propios errores
     setInterval(() => cargar(false), INTERVALO_REFRESCO_MS);
 });

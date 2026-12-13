@@ -86,7 +86,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script>
     window.CARTO_API_KEY = "{{ carto_api_key }}";
-    window.REPORTE_ID = parseInt("{{ reporte_id }}", 10);
+    window.REPORTE_ID = Number.parseInt("{{ reporte_id }}", 10);
 </script>
 <script src="{% static 'panel/js/detalle_incidencia.js' %}"></script>
 {% endblock %}

@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(({ ok, data }) => {
                 if (!ok) { alert(data.message || 'No se pudo guardar.'); btn.disabled = false; btn.innerHTML = original; return; }
                 cerrar();
-                cargar();
+                cargar().catch(e => console.error('Error recargando las notificaciones:', e));
             })
             .catch(() => { alert('Error de conexión.'); btn.disabled = false; btn.innerHTML = original; });
     }
@@ -158,16 +158,20 @@ document.addEventListener('DOMContentLoaded', function () {
     function eliminar() {
         if (!confirm('¿Eliminar esta notificación? Dejará de verse en la app de los senderistas.')) return;
         fetch(`${API}${actual.id}/`, { method: 'DELETE', credentials: 'same-origin', headers: { 'X-CSRFToken': csrf() } })
-            .then(() => { cerrar(); cargar(); });
+            .then(() => { cerrar(); return cargar(); })
+            .catch(() => alert('Error de conexión.'));
     }
 
     // ------------------------------------------------------------------- eventos
     grid.addEventListener('click', e => {
         const btn = e.target.closest('.btn-editar-notif');
-        if (btn) abrir(lista.find(n => n.id === parseInt(btn.dataset.id, 10)));
+        if (btn) abrir(lista.find(n => n.id === Number.parseInt(btn.dataset.id, 10)));
     });
     document.getElementById('btnNuevaNotificacion').addEventListener('click', () => abrir(null));
 
-    fetch(API + 'opciones/', { credentials: 'same-origin' }).then(r => r.json()).then(o => { opciones = o; });
-    cargar();
+    fetch(API + 'opciones/', { credentials: 'same-origin' })
+        .then(r => r.json())
+        .then(o => { opciones = o; })
+        .catch(e => console.error('Error cargando las opciones de notificación:', e));
+    cargar().catch(e => console.error('Error cargando las notificaciones:', e));
 });

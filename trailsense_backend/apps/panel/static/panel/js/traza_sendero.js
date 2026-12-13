@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             avisar(`${archivo.name}: ${r.puntos_originales.toLocaleString('es')} → ${r.puntos_resultantes} puntos · ${r.longitud_km} km`);
             btnQuitar.classList.remove('d-none');
-            if (!direccion.value.trim()) calcularDireccion();
+            if (!direccion.value.trim()) void calcularDireccion();   // calcularDireccion() captura sus propios errores
         } catch (e) {
             input.value = '';
             avisar('Error de conexión al procesar el archivo.', true);

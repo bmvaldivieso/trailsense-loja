@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         buscador.addEventListener('input', actualizarAyuda);
         window.addEventListener('resize', actualizarAyuda);
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(actualizarAyuda);
+        if (document.fonts) void document.fonts.ready.then(actualizarAyuda);
         actualizarAyuda();
 
         let temporizador = null, ultima = 0;
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         campana.addEventListener('click', () => panel.classList.toggle('d-none'));
         cerrarAfuera(cont, panel);
-        cargarAlertas();
+        void cargarAlertas();   // cargarAlertas() captura sus propios errores
         setInterval(cargarAlertas, 60000);
     }
 });

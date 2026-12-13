@@ -265,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     listaUsuarios.addEventListener('click', function (e) {
         const btn = e.target.closest('.btn-detalle-recorrido');
-        if (btn) abrirDetalle(btn.dataset.id);
+        if (btn) void abrirDetalle(btn.dataset.id);   // abrirDetalle() captura sus propios errores
     });
 
     // El botón "Cerrar" se crea dinámicamente dentro de contenidoDetalle,
@@ -276,6 +276,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     overlayDetalle.addEventListener('click', cerrarDetalle);
 
-    cargarListado();
+    void cargarListado();   // cargarListado() captura sus propios errores
     setInterval(cargarListado, INTERVALO_REFRESCO_MS);
 });

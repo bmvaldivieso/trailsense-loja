@@ -65,7 +65,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // Re-aplica el filtro si el usuario ya tenía texto escrito al cambiar fechas/recargar
                 aplicarFiltroTexto();
-            });
+            })
+            .catch(e => console.error('Error cargando el historial:', e));
     }
 
     tbody.addEventListener('click', function (e) {

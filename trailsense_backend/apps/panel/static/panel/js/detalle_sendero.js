@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const partes = par.trim().split(/\s+/).map(Number);
                 const lon = partes[0];
                 const lat = partes[1];
-                if (isNaN(lon) || isNaN(lat)) throw new Error('coordenada inválida');
+                if (partes.length < 2 || Number.isNaN(lon) || Number.isNaN(lat)) throw new Error('coordenada inválida');
                 return [lat, lon];
             });
         } catch (e) {

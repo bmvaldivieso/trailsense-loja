@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function marcarListaActiva(desplazar) {
         lista.querySelectorAll('.item-mapa').forEach(it => {
-            const activo = esSel(tipoActivo, parseInt(it.dataset.id, 10));
+            const activo = esSel(tipoActivo, Number.parseInt(it.dataset.id, 10));
             it.classList.toggle('activo', activo);
             if (activo && desplazar) it.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         });
@@ -252,7 +252,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     lista.addEventListener('click', e => {
         const it = e.target.closest('.item-mapa');
-        if (it) seleccionar(tipoActivo, parseInt(it.dataset.id, 10));
+        if (it) seleccionar(tipoActivo, Number.parseInt(it.dataset.id, 10));
     });
 
     function renderTabs() {
@@ -523,8 +523,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function inicial() {
         const p = new URLSearchParams(window.location.search);
         const objetivo = [['sendero', 'senderos'], ['incidencia', 'incidencias'], ['recorrido', 'recorridos']]
-            .map(([param, tipo]) => [parseInt(p.get(param), 10), tipo])
-            .find(([id]) => !isNaN(id));
+            .map(([param, tipo]) => [Number.parseInt(p.get(param), 10), tipo])
+            .find(([id]) => !Number.isNaN(id));
 
         if (objetivo && datos[objetivo[1]].some(x => x.id === objetivo[0])) {
             seleccionar(objetivo[1], objetivo[0]);
@@ -563,6 +563,6 @@ document.addEventListener('DOMContentLoaded', function () {
     renderFiltros();
     renderDetalleActual();
     setTimeout(() => { mapa.invalidateSize(); actualizarAltoPanel(); }, 200);
-    cargar(true);
+    void cargar(true);   // cargar() captura sus propios errores
     setInterval(() => cargar(false), REFRESCO_MS);
 });

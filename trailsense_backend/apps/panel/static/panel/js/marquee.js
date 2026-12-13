@@ -19,4 +19,4 @@ window.addEventListener('resize', function () {
     temporizadorMarquee = setTimeout(() => window.activarMarquee(), 200);
 });
 document.addEventListener('DOMContentLoaded', () => window.activarMarquee());
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => window.activarMarquee());
+if (document.fonts) void document.fonts.ready.then(() => window.activarMarquee());
