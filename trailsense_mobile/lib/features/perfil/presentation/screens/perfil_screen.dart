@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../../core/widgets/app_bar_volver.dart';
 import '../controllers/perfil_controller.dart';
+import '../widgets/selector_genero.dart';
 
 class PerfilScreen extends GetView<PerfilController> {
   const PerfilScreen({super.key});
@@ -10,15 +12,7 @@ class PerfilScreen extends GetView<PerfilController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Colors.black, size: 24.r),
-          onPressed: () => Get.back(),
-        ),
-      ),
+      appBar: AppBarVolver(tamanoIcono: 24.r),
       body: SafeArea(
         child: Obx(() {
           if (controller.isLoading.value) {
@@ -60,65 +54,7 @@ class PerfilScreen extends GetView<PerfilController> {
                 SizedBox(height: 16.h),
 
                 // Género
-                Text(
-                  'Genero',
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
-                  ),
-                ),
-                SizedBox(height: 8.h),
-
-                Row(
-                  children: [
-                    Container(
-                      padding: EdgeInsets.all(8.r),
-                      decoration: BoxDecoration(
-                        color: controller.genero.value == 'M'
-                            ? const Color(0xFF3B82F6)
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(10.r),
-                        border: Border.all(
-                          color: controller.genero.value == 'M'
-                              ? const Color(0xFF3B82F6)
-                              : Colors.grey.shade400,
-                          width: 1.5,
-                        ),
-                      ),
-                      child: Icon(
-                        Icons.man,
-                        color: controller.genero.value == 'M'
-                            ? Colors.white
-                            : Colors.grey.shade600,
-                        size: 28.r,
-                      ),
-                    ),
-                    SizedBox(width: 16.w),
-                    Container(
-                      padding: EdgeInsets.all(8.r),
-                      decoration: BoxDecoration(
-                        color: controller.genero.value == 'F'
-                            ? const Color(0xFF3B82F6)
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(10.r),
-                        border: Border.all(
-                          color: controller.genero.value == 'F'
-                              ? const Color(0xFF3B82F6)
-                              : Colors.grey.shade400,
-                          width: 1.5,
-                        ),
-                      ),
-                      child: Icon(
-                        Icons.woman,
-                        color: controller.genero.value == 'F'
-                            ? Colors.white
-                            : Colors.grey.shade600,
-                        size: 28.r,
-                      ),
-                    ),
-                  ],
-                ),
+                SelectorGenero(seleccionado: controller.genero.value),
 
                 SizedBox(height: 24.h),
 

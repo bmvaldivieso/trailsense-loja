@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../../../core/widgets/app_bar_volver.dart';
 import '../controllers/register_controller.dart';
+import '../widgets/campos_auth.dart';
 
 class RegisterFormScreen extends GetView<RegisterController> {
   const RegisterFormScreen({super.key});
@@ -13,15 +15,7 @@ class RegisterFormScreen extends GetView<RegisterController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        surfaceTintColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Colors.black, size: 24.sp),
-          onPressed: () => Get.back(),
-        ),
-      ),
+      appBar: AppBarVolver(tamanoIcono: 24.sp),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -121,45 +115,24 @@ class RegisterFormScreen extends GetView<RegisterController> {
                 SizedBox(height: 40.h),
 
                 // =========================================================
-                // NOMBRE
+                // NOMBRE Y APELLIDO
                 // =========================================================
-                _buildUnderlineTextField(
+                CampoSubrayado(
                   controller: controller.nombreCtrl,
                   hintText: 'Nombre',
                   keyboardType: TextInputType.name,
                   textInputAction: TextInputAction.next,
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Ingresa tu nombre';
-                    }
-
-                    if (value.trim().length < 2) {
-                      return 'El nombre es demasiado corto';
-                    }
-
-                    return null;
-                  },
+                  validator: _validarTextoMinimo('nombre'),
                 ),
 
                 SizedBox(height: 24.h),
 
-                // =========================================================
-                // APELLIDO
-                // =========================================================
-                _buildUnderlineTextField(
+                CampoSubrayado(
                   controller: controller.apellidoCtrl,
                   hintText: 'Apellido',
                   keyboardType: TextInputType.name,
                   textInputAction: TextInputAction.next,
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Ingresa tu apellido';
-                    }
-                    if (value.trim().length < 2) {
-                      return 'El apellido es demasiado corto';
-                    }
-                    return null;
-                  },
+                  validator: _validarTextoMinimo('apellido'),
                 ),
 
                 SizedBox(height: 24.h),
@@ -167,92 +140,37 @@ class RegisterFormScreen extends GetView<RegisterController> {
                 // =========================================================
                 // EMAIL
                 // =========================================================
-                _buildUnderlineTextField(
+                CampoSubrayado(
                   controller: controller.emailCtrl,
                   hintText: 'Correo electrónico',
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return 'Ingresa tu correo';
-                    }
-
-                    final emailRegex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
-
-                    if (!emailRegex.hasMatch(value.trim())) {
-                      return 'Ingresa un correo válido';
-                    }
-
-                    return null;
-                  },
+                  validator: validarCorreo,
                 ),
 
                 SizedBox(height: 24.h),
 
                 // =========================================================
-                // PASSWORD
+                // PASSWORD Y CONFIRMACIÓN
                 // =========================================================
-                Obx(
-                  () => _buildUnderlineTextField(
-                    controller: controller.passwordCtrl,
-                    hintText: 'Contraseña',
-                    obscureText: !controller.mostrarPassword.value,
-                    textInputAction: TextInputAction.next,
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        controller.mostrarPassword.value
-                            ? Icons.visibility_off
-                            : Icons.visibility,
-                        color: Colors.grey,
-                      ),
-                      onPressed: controller.togglePassword,
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Ingresa una contraseña';
-                      }
-
-                      if (value.length < 8) {
-                        return 'Mínimo 8 caracteres';
-                      }
-
-                      return null;
-                    },
-                  ),
+                CampoContrasena(
+                  controller: controller.passwordCtrl,
+                  hintText: 'Contraseña',
+                  mostrar: controller.mostrarPassword,
+                  alternar: controller.togglePassword,
+                  textInputAction: TextInputAction.next,
+                  validator: validarContrasena,
                 ),
 
                 SizedBox(height: 24.h),
 
-                // =========================================================
-                // CONFIRMAR PASSWORD
-                // =========================================================
-                Obx(
-                  () => _buildUnderlineTextField(
-                    controller: controller.confirmPasswordCtrl,
-                    hintText: 'Confirmar Contraseña',
-                    obscureText: !controller.mostrarConfirmPassword.value,
-                    textInputAction: TextInputAction.done,
-                    suffixIcon: IconButton(
-                      icon: Icon(
-                        controller.mostrarConfirmPassword.value
-                            ? Icons.visibility_off
-                            : Icons.visibility,
-                        color: Colors.grey,
-                      ),
-                      onPressed: controller.toggleConfirmPassword,
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Confirma tu contraseña';
-                      }
-
-                      if (value != controller.passwordCtrl.text) {
-                        return 'Las contraseñas no coinciden';
-                      }
-
-                      return null;
-                    },
-                  ),
+                CampoContrasena(
+                  controller: controller.confirmPasswordCtrl,
+                  hintText: 'Confirmar Contraseña',
+                  mostrar: controller.mostrarConfirmPassword,
+                  alternar: controller.toggleConfirmPassword,
+                  textInputAction: TextInputAction.done,
+                  validator: validarConfirmacion(controller.passwordCtrl),
                 ),
 
                 SizedBox(height: 48.h),
@@ -260,41 +178,10 @@ class RegisterFormScreen extends GetView<RegisterController> {
                 // =========================================================
                 // BOTÓN REGISTRARSE
                 // =========================================================
-                Obx(
-                  () => SizedBox(
-                    width: double.infinity,
-                    height: 52.h,
-                    child: ElevatedButton(
-                      onPressed: controller.isLoading.value
-                          ? null
-                          : controller.registrar,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF4C8DFF),
-                        disabledBackgroundColor: const Color(0xFF9DBFFF),
-                        elevation: 0,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10.r),
-                        ),
-                      ),
-                      child: controller.isLoading.value
-                          ? SizedBox(
-                              width: 24.w,
-                              height: 24.h,
-                              child: const CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : Text(
-                              'Registrarse',
-                              style: TextStyle(
-                                fontSize: 18.sp,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.white,
-                              ),
-                            ),
-                    ),
-                  ),
+                BotonPrincipalCarga(
+                  texto: 'Registrarse',
+                  cargando: controller.isLoading,
+                  onPressed: controller.registrar,
                 ),
 
                 SizedBox(height: 32.h),
@@ -339,40 +226,16 @@ class RegisterFormScreen extends GetView<RegisterController> {
     );
   }
 
-  Widget _buildUnderlineTextField({
-    required TextEditingController controller,
-    required String hintText,
-    bool obscureText = false,
-    TextInputType keyboardType = TextInputType.text,
-    TextInputAction? textInputAction,
-    Widget? suffixIcon,
-    String? Function(String?)? validator,
-  }) {
-    return TextFormField(
-      controller: controller,
-      obscureText: obscureText,
-      keyboardType: keyboardType,
-      textInputAction: textInputAction,
-      validator: validator,
-      style: TextStyle(fontSize: 15.sp, color: Colors.black87),
-      decoration: InputDecoration(
-        hintText: hintText,
-        hintStyle: TextStyle(color: const Color(0xFFBDBDBD), fontSize: 15.sp),
-        contentPadding: EdgeInsets.symmetric(vertical: 10.h),
-        suffixIcon: suffixIcon,
-        enabledBorder: const UnderlineInputBorder(
-          borderSide: BorderSide(color: Color(0xFFE0E0E0)),
-        ),
-        focusedBorder: const UnderlineInputBorder(
-          borderSide: BorderSide(color: Color(0xFF4285F4)),
-        ),
-        errorBorder: const UnderlineInputBorder(
-          borderSide: BorderSide(color: Colors.red),
-        ),
-        focusedErrorBorder: const UnderlineInputBorder(
-          borderSide: BorderSide(color: Colors.red),
-        ),
-      ),
-    );
+  /// Validador para nombre y apellido: obligatorio y de al menos 2 caracteres.
+  String? Function(String?) _validarTextoMinimo(String campo) {
+    return (String? value) {
+      if (value == null || value.trim().isEmpty) {
+        return 'Ingresa tu $campo';
+      }
+      if (value.trim().length < 2) {
+        return 'El $campo es demasiado corto';
+      }
+      return null;
+    };
   }
 }
