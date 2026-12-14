@@ -26,7 +26,16 @@ ETIQUETA = re.compile(
     r'<(?P<tipo>script|link)\b(?P<attrs>[^>]*?\b(?:src|href)="(?P<url>https://[^"]+)"[^>]*?)(?P<cierre>/?>)',
     re.IGNORECASE,
 )
-VERSION_FIJA = re.compile(r'@\d+(\.\d+)*/|/\d+\.\d+(\.\d+)?/|-\d+\.\d+\.\d+(\.min)?\.(js|css)$')
+# Formas de versión fija aceptadas (una expresión por forma, sin alternativas ambiguas)
+PATRONES_VERSION_FIJA = (
+    re.compile(r'@\d+(?:\.\d+)*/'),                       # paquete@1.2.3/archivo.js
+    re.compile(r'/\d+\.\d+(?:\.\d+)?/'),                  # /1.13.8/archivo.js
+    re.compile(r'-\d+\.\d+\.\d+(?:\.min)?\.(?:js|css)$'),  # jquery-3.7.1.min.js
+)
+
+
+def tiene_version_fija(url):
+    return any(patron.search(url) for patron in PATRONES_VERSION_FIJA)
 
 
 def calcular_sri(url, cache):
@@ -47,7 +56,7 @@ def procesar(archivo, simulacion, cache, resumen):
             return m.group(0)
         if m.group('tipo').lower() == 'link' and 'stylesheet' not in attrs.lower():
             return m.group(0)
-        if not VERSION_FIJA.search(url):
+        if not tiene_version_fija(url):
             resumen['sin_version'].add(url)
             return m.group(0)
         sri = calcular_sri(url, cache)

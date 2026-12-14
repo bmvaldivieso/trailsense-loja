@@ -8,7 +8,6 @@ porcentaje. Este script separa ambos valores, porque el criterio de la
 Tabla 34 se evalúa con la cobertura de ramas de estos módulos.
 """
 import json
-import sys
 from pathlib import Path
 
 MODULOS_TABLA_26 = (
@@ -21,6 +20,8 @@ MODULOS_TABLA_26 = (
     'core/permissions/roles.py',
 )
 META_RAMAS = 70.0
+# Ruta fija: el informe se lee siempre de trailsense_backend/coverage.json (no se acepta una ruta externa).
+RUTA_INFORME = Path(__file__).resolve().parent.parent / 'coverage.json'
 
 
 def porcentaje(parte, total):
@@ -32,8 +33,8 @@ def fila(nombre, sentencias, cubiertas, ramas, ramas_cubiertas):
             f"{ramas:>8}{ramas_cubiertas:>10}{porcentaje(ramas_cubiertas, ramas):>10.1f}")
 
 
-def main(ruta='coverage.json'):
-    datos = json.loads(Path(ruta).read_text(encoding='utf-8'))
+def main():
+    datos = json.loads(RUTA_INFORME.read_text(encoding='utf-8'))
     archivos = {clave.replace('\\', '/'): valor['summary'] for clave, valor in datos['files'].items()}
 
     print(f"{'Módulo':<36}{'Sent.':>8}{'% sent.':>10}{'Ramas':>8}{'Cubiertas':>10}{'% ramas':>10}")
@@ -61,4 +62,4 @@ def main(ruta='coverage.json'):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:])
+    main()
