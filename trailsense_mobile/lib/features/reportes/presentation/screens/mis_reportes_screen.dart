@@ -11,6 +11,8 @@ import '../../../../core/widgets/marquee_text.dart';
 class MisReportesScreen extends GetView<MisReportesController> {
   const MisReportesScreen({super.key});
 
+  static const Color _azul = Color(0xFF3B82F6);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,13 +24,7 @@ class MisReportesScreen extends GetView<MisReportesController> {
         leading: Builder(
           builder: (context) => IconButton(
             icon: const Icon(Icons.arrow_back, color: Colors.black),
-            onPressed: () {
-              if (Navigator.of(context).canPop()) {
-                Get.back();
-              } else {
-                Get.offAllNamed('/main', arguments: 3);
-              }
-            },
+            onPressed: () => _volver(context),
           ),
         ),
         title: MarqueeText(
@@ -39,13 +35,13 @@ class MisReportesScreen extends GetView<MisReportesController> {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.search, color: Color(0xFF3B82F6)),
+            icon: const Icon(Icons.search, color: _azul),
             onPressed: controller.toggleBusqueda,
           ),
           IconButton(
             icon: const Icon(
               Icons.add_circle_outline,
-              color: Color(0xFF3B82F6),
+              color: _azul,
             ),
             onPressed: () => Get.toNamed('/crear-reporte'),
           ),
@@ -55,136 +51,160 @@ class MisReportesScreen extends GetView<MisReportesController> {
       body: Column(
         children: [
           SizedBox(height: 15.h),
-          Obx(
-            () => AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              height: controller.mostrarBusqueda.value ? 60.h : 0,
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              child: controller.mostrarBusqueda.value
-                  ? TextField(
-                      onChanged: controller.actualizarBusqueda,
-                      autofocus: true,
-                      decoration: InputDecoration(
-                        hintText: 'Buscar por sendero...',
-                        prefixIcon: const Icon(
-                          Icons.search,
-                          color: Color(0xFF3B82F6),
-                        ),
-                        filled: true,
-                        fillColor: Colors.white,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(30.r),
-                          borderSide: BorderSide.none,
-                        ),
-                      ),
-                    )
-                  : null,
-            ),
-          ),
+          Obx(() => _buildBuscador()),
           Expanded(
-            child: Obx(() {
-              if (controller.isLoading.value)
-                return const Center(child: CircularProgressIndicator());
-              final lista = controller.reportesFiltrados;
-              if (lista.isEmpty) {
-                return Center(
-                  child: Text(
-                    'Aún no has creado ningún reporte.',
-                    style: TextStyle(color: Colors.grey[600]),
-                  ),
-                );
-              }
-              return ListView.separated(
-                padding: EdgeInsets.all(20.w),
-                itemCount: lista.length,
-                separatorBuilder: (_, __) => SizedBox(height: 15.h),
-                itemBuilder: (context, index) {
-                  final reporte = lista[index];
-                  final cat = categoriaPorValor(reporte.categoria);
-                  return Container(
-                    padding: EdgeInsets.all(15.w),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(15.r),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.05),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(10.r),
-                          child: reporte.fotoPortadaUrl != null
-                              ? Image.network(
-                                  reporte.fotoPortadaUrl!,
-                                  width: 70.w,
-                                  height: 70.w,
-                                  fit: BoxFit.cover,
-                                )
-                              : Container(
-                                  width: 70.w,
-                                  height: 70.w,
-                                  color: cat.color.withOpacity(0.15),
-                                  child: Icon(cat.icono, color: cat.color),
-                                ),
-                        ),
-                        SizedBox(width: 15.w),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(cat.etiqueta, style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.bold)),
-                              Text(reporte.senderoNombre, style: TextStyle(fontSize: 13.sp, color: Colors.grey[500])),
-                              SizedBox(height: 2.h),
-                              MarqueeText(
-                                text: reporte.descripcion,
-                                style: TextStyle(fontSize: 11.sp, color: Colors.grey[500]),
-                                height: 14.h,
-                                umbral: 30,
-                              ),
-                              if (reporte.estado != 'pendiente')
-                                Padding(
-                                  padding: EdgeInsets.only(top: 4.h),
-                                  child: Text(
-                                    reporte.estado == 'aprobado' ? '✓ Aprobado' : '✗ Rechazado',
-                                    style: TextStyle(
-                                      fontSize: 11.sp,
-                                      fontWeight: FontWeight.bold,
-                                      color: reporte.estado == 'aprobado' ? Colors.green[700] : Colors.red[700],
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ),
-                        ElevatedButton(
-                          onPressed: () => Get.toNamed(
-                            '/detalle-reporte',
-                            arguments: reporte.id,
-                          ),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF3B82F6),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10.r),
-                            ),
-                          ),
-                          child: const Text(
-                            'Detalle',
-                            style: TextStyle(color: Colors.white),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              );
-            }),
+            child: Obx(() => _buildLista()),
           ),
         ],
+      ),
+    );
+  }
+
+  void _volver(BuildContext context) {
+    if (Navigator.of(context).canPop()) {
+      Get.back();
+    } else {
+      Get.offAllNamed('/main', arguments: 3);
+    }
+  }
+
+  Widget _buildBuscador() {
+    final bool visible = controller.mostrarBusqueda.value;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      height: visible ? 60.h : 0,
+      padding: EdgeInsets.symmetric(horizontal: 20.w),
+      child: visible
+          ? TextField(
+              onChanged: controller.actualizarBusqueda,
+              autofocus: true,
+              decoration: InputDecoration(
+                hintText: 'Buscar por sendero...',
+                prefixIcon: const Icon(
+                  Icons.search,
+                  color: _azul,
+                ),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(30.r),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            )
+          : null,
+    );
+  }
+
+  Widget _buildLista() {
+    if (controller.isLoading.value) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    final lista = controller.reportesFiltrados;
+    if (lista.isEmpty) {
+      return Center(
+        child: Text(
+          'Aún no has creado ningún reporte.',
+          style: TextStyle(color: Colors.grey[600]),
+        ),
+      );
+    }
+    return ListView.separated(
+      padding: EdgeInsets.all(20.w),
+      itemCount: lista.length,
+      separatorBuilder: (_, _) => SizedBox(height: 15.h),
+      itemBuilder: (context, index) => _buildTarjeta(lista[index]),
+    );
+  }
+
+  Widget _buildTarjeta(ReporteModel reporte) {
+    final CategoriaReporte cat = categoriaPorValor(reporte.categoria);
+    return Container(
+      padding: EdgeInsets.all(15.w),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(15.r),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          _buildMiniatura(reporte, cat),
+          SizedBox(width: 15.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(cat.etiqueta, style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.bold)),
+                Text(reporte.senderoNombre, style: TextStyle(fontSize: 13.sp, color: Colors.grey[500])),
+                SizedBox(height: 2.h),
+                MarqueeText(
+                  text: reporte.descripcion,
+                  style: TextStyle(fontSize: 11.sp, color: Colors.grey[500]),
+                  height: 14.h,
+                  umbral: 30,
+                ),
+                if (reporte.estado != 'pendiente') _buildEstado(reporte.estado),
+              ],
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () => Get.toNamed(
+              '/detalle-reporte',
+              arguments: reporte.id,
+            ),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: _azul,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+            ),
+            child: const Text(
+              'Detalle',
+              style: TextStyle(color: Colors.white),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMiniatura(ReporteModel reporte, CategoriaReporte cat) {
+    final String? portada = reporte.fotoPortadaUrl;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10.r),
+      child: portada != null
+          ? Image.network(
+              portada,
+              width: 70.w,
+              height: 70.w,
+              fit: BoxFit.cover,
+            )
+          : Container(
+              width: 70.w,
+              height: 70.w,
+              color: cat.color.withValues(alpha: 0.15),
+              child: Icon(cat.icono, color: cat.color),
+            ),
+    );
+  }
+
+  Widget _buildEstado(String estado) {
+    final bool aprobado = estado == 'aprobado';
+    return Padding(
+      padding: EdgeInsets.only(top: 4.h),
+      child: Text(
+        aprobado ? '✓ Aprobado' : '✗ Rechazado',
+        style: TextStyle(
+          fontSize: 11.sp,
+          fontWeight: FontWeight.bold,
+          color: aprobado ? Colors.green[700] : Colors.red[700],
+        ),
       ),
     );
   }

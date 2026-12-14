@@ -94,7 +94,6 @@ class SenderosController extends GetxController {
   /// Escucha el GPS hasta alcanzar la precisión objetivo o agotar el tiempo,
   /// y devuelve la MEJOR lectura. Mueve el punto del mapa mientras mejora.
   Future<Position> _lecturaPrecisa() async {
-    
     final LocationSettings ajustes = ajustesGpsAltaPrecision();
 
     final inicio = DateTime.now();
@@ -104,19 +103,13 @@ class SenderosController extends GetxController {
 
     final temporizador = Timer(_tiempoMaxLectura, () {
       suscripcion.cancel();
-      if (completer.isCompleted) return;
-      if (mejor != null) {
-        completer.complete(mejor);
-      } else {
-        completer.completeError(TimeoutException('Sin lectura de GPS'));
-      }
+      _completarConMejor(completer, mejor);
     });
 
     suscripcion = Geolocator.getPositionStream(locationSettings: ajustes).listen(
       (p) {
         // Descarta lecturas en caché anteriores a esta solicitud
-        final DateTime? ts = p.timestamp;
-        if (ts != null && ts.isBefore(inicio.subtract(const Duration(seconds: 2)))) return;
+        if (_esLecturaAnterior(p, inicio)) return;
 
         if (mejor == null || p.accuracy < mejor!.accuracy) {
           mejor = p;
@@ -128,7 +121,7 @@ class SenderosController extends GetxController {
         if (p.accuracy <= _precisionObjetivoM) {
           temporizador.cancel();
           suscripcion.cancel();
-          if (!completer.isCompleted) completer.complete(p);
+          _completar(completer, p);
         }
       },
       onError: (e) {
@@ -139,6 +132,25 @@ class SenderosController extends GetxController {
     );
 
     return completer.future;
+  }
+
+  static bool _esLecturaAnterior(Position p, DateTime inicio) {
+    final DateTime? ts = p.timestamp;
+    return ts != null && ts.isBefore(inicio.subtract(const Duration(seconds: 2)));
+  }
+
+  static void _completar(Completer<Position> completer, Position p) {
+    if (!completer.isCompleted) completer.complete(p);
+  }
+
+  /// Al agotarse el tiempo: entrega la mejor lectura obtenida o un error si no hubo ninguna.
+  static void _completarConMejor(Completer<Position> completer, Position? mejor) {
+    if (completer.isCompleted) return;
+    if (mejor != null) {
+      completer.complete(mejor);
+    } else {
+      completer.completeError(TimeoutException('Sin lectura de GPS'));
+    }
   }
 
   Future<void> centrarEnMiUbicacion() async {

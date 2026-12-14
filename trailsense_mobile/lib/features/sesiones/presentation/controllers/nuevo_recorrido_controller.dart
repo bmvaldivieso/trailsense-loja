@@ -223,36 +223,44 @@ class NuevoRecorridoController extends GetxController {
     verificando.value = true;
     try {
       gpsActivo.value = await Geolocator.isLocationServiceEnabled();
-
-      PermissionStatus ubicacion = await Permission.locationWhenInUse.status;
-      if (solicitar && ubicacion.isDenied && !_ubicacionSinDialogo) {
-        final ({PermissionStatus estado, bool sinDialogo}) r = await _solicitar(Permission.locationWhenInUse);
-        ubicacion = r.estado;
-        if (r.sinDialogo) _ubicacionSinDialogo = true;
-      }
-      permisoUbicacion.value = ubicacion.isGranted || ubicacion.isLimited;
-      if (permisoUbicacion.value) _ubicacionSinDialogo = false;
-      ubicacionBloqueada.value = !permisoUbicacion.value &&
-          (ubicacion.isPermanentlyDenied || ubicacion.isRestricted || _ubicacionSinDialogo);
-
-      ubicacionPrecisa.value = permisoUbicacion.value &&
-          await Geolocator.getLocationAccuracy() == LocationAccuracyStatus.precise;
-
-      PermissionStatus actividad = await Permission.activityRecognition.status;
-      if (solicitar && actividad.isDenied && !_actividadSinDialogo) {
-        final ({PermissionStatus estado, bool sinDialogo}) r = await _solicitar(Permission.activityRecognition);
-        actividad = r.estado;
-        if (r.sinDialogo) _actividadSinDialogo = true;
-      }
-      permisoActividad.value = actividad.isGranted;
-      if (permisoActividad.value) _actividadSinDialogo = false;
-      actividadBloqueada.value =
-          !permisoActividad.value && (actividad.isPermanentlyDenied || actividad.isRestricted || _actividadSinDialogo);
+      await _verificarUbicacion(solicitar);
+      await _verificarActividad(solicitar);
     } catch (e) {
       debugPrint('Error verificando requisitos: $e');
     } finally {
       verificando.value = false;
     }
+  }
+
+  /// Permiso de ubicación y ubicación precisa.
+  Future<void> _verificarUbicacion(bool solicitar) async {
+    PermissionStatus ubicacion = await Permission.locationWhenInUse.status;
+    if (solicitar && ubicacion.isDenied && !_ubicacionSinDialogo) {
+      final ({PermissionStatus estado, bool sinDialogo}) r = await _solicitar(Permission.locationWhenInUse);
+      ubicacion = r.estado;
+      if (r.sinDialogo) _ubicacionSinDialogo = true;
+    }
+    permisoUbicacion.value = ubicacion.isGranted || ubicacion.isLimited;
+    if (permisoUbicacion.value) _ubicacionSinDialogo = false;
+    ubicacionBloqueada.value = !permisoUbicacion.value &&
+        (ubicacion.isPermanentlyDenied || ubicacion.isRestricted || _ubicacionSinDialogo);
+
+    ubicacionPrecisa.value = permisoUbicacion.value &&
+        await Geolocator.getLocationAccuracy() == LocationAccuracyStatus.precise;
+  }
+
+  /// Permiso de actividad física (contador de pasos).
+  Future<void> _verificarActividad(bool solicitar) async {
+    PermissionStatus actividad = await Permission.activityRecognition.status;
+    if (solicitar && actividad.isDenied && !_actividadSinDialogo) {
+      final ({PermissionStatus estado, bool sinDialogo}) r = await _solicitar(Permission.activityRecognition);
+      actividad = r.estado;
+      if (r.sinDialogo) _actividadSinDialogo = true;
+    }
+    permisoActividad.value = actividad.isGranted;
+    if (permisoActividad.value) _actividadSinDialogo = false;
+    actividadBloqueada.value =
+        !permisoActividad.value && (actividad.isPermanentlyDenied || actividad.isRestricted || _actividadSinDialogo);
   }
 
   /// Pide un permiso y detecta si Android lo negó sin mostrar ninguna ventana.

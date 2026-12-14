@@ -212,10 +212,10 @@ class _BotonObturadorState extends State<_BotonObturador> with SingleTickerProvi
           height: 76.h,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Colors.black.withOpacity(0.06),
+            color: Colors.black.withValues(alpha: 0.06),
             border: Border.all(color: Colors.white, width: 4.w),
             boxShadow: [
-              BoxShadow(color: Colors.black.withOpacity(0.15), blurRadius: 8, offset: const Offset(0, 2)),
+              BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 8, offset: const Offset(0, 2)),
             ],
           ),
           child: Center(
@@ -301,58 +301,70 @@ class _PanelRequisitos extends GetView<NuevoRecorridoController> {
                 style: TextStyle(fontSize: 12.sp, color: Colors.black54),
               ),
               SizedBox(height: 12.h),
-              _FilaRequisito(
-                ok: controller.gpsActivo.value,
-                titulo: 'GPS del teléfono',
-                detalle: 'Activa el GPS: es obligatorio para grabar un recorrido.',
-                accion: 'Activar GPS',
-                onTap: controller.resolverGps,
-                habilitado: !controller.resolviendo.value,
-              ),
-              _FilaRequisito(
-                ok: controller.permisoUbicacion.value,
-                titulo: 'Permiso de ubicación',
-                detalle: controller.ubicacionBloqueada.value
-                    ? 'Fue negado antes. Actívalo en Ajustes > Permisos > Ubicación.'
-                    : 'Permite que TrailSense use tu ubicación mientras usas la app.',
-                accion: controller.ubicacionBloqueada.value ? 'Abrir ajustes' : 'Permitir',
-                onTap: controller.resolverUbicacion,
-                habilitado: !controller.resolviendo.value,
-              ),
-              if (controller.permisoUbicacion.value)
-                _FilaRequisito(
-                  ok: controller.ubicacionPrecisa.value,
-                  titulo: 'Ubicación precisa',
-                  detalle: 'Elige "Ubicación precisa": la aproximada desvía el recorrido cientos de metros.',
-                  accion: 'Activar',
-                  onTap: controller.resolverPrecision,
-                  habilitado: !controller.resolviendo.value,
-                ),
-              _FilaRequisito(
-                ok: controller.permisoActividad.value,
-                titulo: 'Actividad física',
-                detalle: controller.actividadBloqueada.value
-                    ? 'Fue negado antes. Actívalo en Ajustes > Permisos > Actividad física.'
-                    : 'Necesario para contar tus pasos durante el recorrido.',
-                accion: controller.actividadBloqueada.value ? 'Abrir ajustes' : 'Permitir',
-                onTap: controller.resolverActividad,
-                habilitado: !controller.resolviendo.value,
-              ),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton.icon(
-                  onPressed: controller.comprobando.value || controller.resolviendo.value
-                      ? null
-                      : controller.comprobarManualmente,
-                  icon: controller.comprobando.value
-                      ? SizedBox(width: 16.r, height: 16.r, child: const CircularProgressIndicator(strokeWidth: 2))
-                      : const Icon(Icons.refresh_rounded),
-                  label: Text(controller.comprobando.value ? 'Comprobando…' : 'Volver a comprobar'),
-                ),
-              ),
+              ..._filasRequisitos(),
+              _botonComprobar(),
             ],
           ),
         ));
+  }
+
+  List<Widget> _filasRequisitos() {
+    final bool habilitado = !controller.resolviendo.value;
+    final bool ubicacionBloqueada = controller.ubicacionBloqueada.value;
+    final bool actividadBloqueada = controller.actividadBloqueada.value;
+    return [
+      _FilaRequisito(
+        ok: controller.gpsActivo.value,
+        titulo: 'GPS del teléfono',
+        detalle: 'Activa el GPS: es obligatorio para grabar un recorrido.',
+        accion: 'Activar GPS',
+        onTap: controller.resolverGps,
+        habilitado: habilitado,
+      ),
+      _FilaRequisito(
+        ok: controller.permisoUbicacion.value,
+        titulo: 'Permiso de ubicación',
+        detalle: ubicacionBloqueada
+            ? 'Fue negado antes. Actívalo en Ajustes > Permisos > Ubicación.'
+            : 'Permite que TrailSense use tu ubicación mientras usas la app.',
+        accion: ubicacionBloqueada ? 'Abrir ajustes' : 'Permitir',
+        onTap: controller.resolverUbicacion,
+        habilitado: habilitado,
+      ),
+      if (controller.permisoUbicacion.value)
+        _FilaRequisito(
+          ok: controller.ubicacionPrecisa.value,
+          titulo: 'Ubicación precisa',
+          detalle: 'Elige "Ubicación precisa": la aproximada desvía el recorrido cientos de metros.',
+          accion: 'Activar',
+          onTap: controller.resolverPrecision,
+          habilitado: habilitado,
+        ),
+      _FilaRequisito(
+        ok: controller.permisoActividad.value,
+        titulo: 'Actividad física',
+        detalle: actividadBloqueada
+            ? 'Fue negado antes. Actívalo en Ajustes > Permisos > Actividad física.'
+            : 'Necesario para contar tus pasos durante el recorrido.',
+        accion: actividadBloqueada ? 'Abrir ajustes' : 'Permitir',
+        onTap: controller.resolverActividad,
+        habilitado: habilitado,
+      ),
+    ];
+  }
+
+  Widget _botonComprobar() {
+    final bool comprobando = controller.comprobando.value;
+    return Align(
+      alignment: Alignment.centerRight,
+      child: TextButton.icon(
+        onPressed: comprobando || controller.resolviendo.value ? null : controller.comprobarManualmente,
+        icon: comprobando
+            ? SizedBox(width: 16.r, height: 16.r, child: const CircularProgressIndicator(strokeWidth: 2))
+            : const Icon(Icons.refresh_rounded),
+        label: Text(comprobando ? 'Comprobando…' : 'Volver a comprobar'),
+      ),
+    );
   }
 }
 

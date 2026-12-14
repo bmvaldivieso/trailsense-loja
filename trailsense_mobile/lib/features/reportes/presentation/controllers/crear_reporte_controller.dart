@@ -65,6 +65,12 @@ class CrearReporteController extends GetxController {
 
   // Obtiene la mejor ubicación posible dentro de un tiempo límite
   Future<Position> _obtenerUbicacionPrecisa() async {
+    await _verificarUbicacionDisponible();
+    return _esperarMejorLectura();
+  }
+
+  /// Lanza una excepción si falta el permiso de ubicación o si el GPS está apagado.
+  Future<void> _verificarUbicacionDisponible() async {
     final permiso = await Geolocator.checkPermission();
     if (permiso == LocationPermission.denied) {
       final solicitado = await Geolocator.requestPermission();
@@ -80,20 +86,17 @@ class CrearReporteController extends GetxController {
     if (!servicioActivo) {
       throw Exception('El GPS del dispositivo está desactivado');
     }
+  }
 
+  /// Escucha el GPS hasta alcanzar la precisión deseada o agotar el tiempo, y devuelve la mejor lectura.
+  Future<Position> _esperarMejorLectura() {
     Position? mejorLectura;
     final completer = Completer<Position>();
     late StreamSubscription<Position> subscripcion;
 
     final timer = Timer(_tiempoMaximoGps, () {
       subscripcion.cancel();
-      if (!completer.isCompleted) {
-        if (mejorLectura != null) {
-          completer.complete(mejorLectura);
-        } else {
-          completer.completeError(Exception('No se pudo obtener la ubicación'));
-        }
-      }
+      _completarConMejor(completer, mejorLectura);
     });
 
     subscripcion = Geolocator.getPositionStream(
@@ -107,7 +110,7 @@ class CrearReporteController extends GetxController {
       if (posicion.accuracy <= _precisionDeseadaM) {
         timer.cancel();
         subscripcion.cancel();
-        if (!completer.isCompleted) completer.complete(posicion);
+        _completar(completer, posicion);
       }
     }, onError: (e) {
       timer.cancel();
@@ -115,6 +118,20 @@ class CrearReporteController extends GetxController {
     });
 
     return completer.future;
+  }
+
+  static void _completar(Completer<Position> completer, Position posicion) {
+    if (!completer.isCompleted) completer.complete(posicion);
+  }
+
+  /// Al agotarse el tiempo: entrega la mejor lectura obtenida o un error si no hubo ninguna.
+  static void _completarConMejor(Completer<Position> completer, Position? mejor) {
+    if (completer.isCompleted) return;
+    if (mejor != null) {
+      completer.complete(mejor);
+    } else {
+      completer.completeError(Exception('No se pudo obtener la ubicación'));
+    }
   }
 
   Future<void> _cargarSenderosDisponibles() async {
@@ -149,39 +166,32 @@ class CrearReporteController extends GetxController {
 
   void quitarFoto(int index) => fotos.removeAt(index);
 
+  /// Devuelve el mensaje del primer dato que falta, o null si el formulario está completo.
+  String? _mensajeValidacion(int? senderoId) {
+    if (senderoId == null) return 'Selecciona el sendero relacionado.';
+    if (fotos.isEmpty) return 'Debes adjuntar al menos una foto.';
+    if (descripcionCtrl.text.trim().isEmpty) return 'Describe el incidente.';
+    return null;
+  }
+
   Future<void> enviarReporte() async {
     final senderoId = senderoIdFijo.value ?? senderoSeleccionado.value;
+    final mensaje = _mensajeValidacion(senderoId);
+    if (mensaje != null) {
+      Get.snackbar('Falta información', mensaje);
+      return;
+    }
+    await _enviar(senderoId!);
+  }
 
-    if (senderoId == null) {
-      Get.snackbar('Falta información', 'Selecciona el sendero relacionado.');
-      return;
-    }
-    if (fotos.isEmpty) {
-      Get.snackbar('Falta información', 'Debes adjuntar al menos una foto.');
-      return;
-    }
-    if (descripcionCtrl.text.trim().isEmpty) {
-      Get.snackbar('Falta información', 'Describe el incidente.');
-      return;
-    }
-
+  Future<void> _enviar(int senderoId) async {
     try {
       isLoading.value = true;
       estadoUbicacion.value = 'Obteniendo ubicación precisa...';
 
       final posicion = await _obtenerUbicacionPrecisa();
 
-      // ¿Ya existe esta incidencia? Si el chequeo falla, no bloquea el reporte.
-      List<ReporteModel> similares = [];
-      try {
-        similares = await _repository.buscarSimilares(
-          senderoId: senderoId,
-          categoria: categoriaSeleccionada.value,
-          lat: posicion.latitude,
-          lon: posicion.longitude,
-        );
-      } catch (_) {}
-
+      final similares = await _buscarSimilares(senderoId, posicion);
       if (similares.isNotEmpty) {
         final terminado = await _resolverSimilares(similares, posicion);
         if (terminado) return; // votó o canceló; el finally restablece el botón
@@ -201,22 +211,40 @@ class CrearReporteController extends GetxController {
       _refrescarListados();
 
       Get.offNamed('/reporte-enviado');
-      } catch (e) {
-        if (e is DioException) {
-          final data = e.response?.data;
-          if (data is Map<String, dynamic> && data['message'] != null) {
-            Get.snackbar('No se pudo enviar el reporte', data['message']);
-            return;
-          }
-        }
-        Get.snackbar('Error', 'No se pudo enviar el reporte. Intenta nuevamente.');
-      } finally {
-        isLoading.value = false;
-        estadoUbicacion.value = '';
-      }
+    } catch (e) {
+      _mostrarErrorEnvio(e);
+    } finally {
+      isLoading.value = false;
+      estadoUbicacion.value = '';
+    }
   }
 
-    void _refrescarListados() {
+  /// ¿Ya existe esta incidencia? Si el chequeo falla, no bloquea el reporte.
+  Future<List<ReporteModel>> _buscarSimilares(int senderoId, Position posicion) async {
+    try {
+      return await _repository.buscarSimilares(
+        senderoId: senderoId,
+        categoria: categoriaSeleccionada.value,
+        lat: posicion.latitude,
+        lon: posicion.longitude,
+      );
+    } catch (_) {
+      return <ReporteModel>[];
+    }
+  }
+
+  void _mostrarErrorEnvio(Object e) {
+    if (e is DioException) {
+      final data = e.response?.data;
+      if (data is Map<String, dynamic> && data['message'] != null) {
+        Get.snackbar('No se pudo enviar el reporte', data['message']);
+        return;
+      }
+    }
+    Get.snackbar('Error', 'No se pudo enviar el reporte. Intenta nuevamente.');
+  }
+
+  void _refrescarListados() {
     if (Get.isRegistered<MisReportesController>()) {
       Get.find<MisReportesController>().cargarMisReportes();
     }

@@ -28,13 +28,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
         title: Text('Métricas Personales', style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: Colors.black87)),
         centerTitle: true,
         actions: [
-          if (_mostrarBotonPdf)
-            Obx(() => IconButton(
-                  icon: controller.isDescargando.value
-                      ? SizedBox(width: 20.w, height: 20.h, child: const CircularProgressIndicator(strokeWidth: 2))
-                      : const Icon(Icons.picture_as_pdf_outlined, color: Color(0xFF3B82F6)),
-                  onPressed: controller.isDescargando.value ? null : () => _mostrarSelectorPeriodo(context),
-                )),
+          if (_mostrarBotonPdf) _buildBotonPdf(context),
         ],
       ),
       body: Obx(() {
@@ -53,26 +47,43 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
               ),
             ),
             SizedBox(height: 8.h),
-            Obx(() => Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(2, (i) {
-                    final activo = controller.paginaActual.value == i;
-                    return AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      margin: EdgeInsets.symmetric(horizontal: 4.w),
-                      width: activo ? 22.w : 8.w,
-                      height: 8.h,
-                      decoration: BoxDecoration(
-                        color: activo ? const Color(0xFF3B82F6) : Colors.grey.shade300,
-                        borderRadius: BorderRadius.circular(4.r),
-                      ),
-                    );
-                  }),
-                )),
+            Obx(() => _buildIndicadorPaginas()),
             SizedBox(height: 16.h),
           ],
         );
       }),
+    );
+  }
+
+  Widget _buildBotonPdf(BuildContext context) {
+    return Obx(() {
+      final bool descargando = controller.isDescargando.value;
+      return IconButton(
+        icon: descargando
+            ? SizedBox(width: 20.w, height: 20.h, child: const CircularProgressIndicator(strokeWidth: 2))
+            : const Icon(Icons.picture_as_pdf_outlined, color: Color(0xFF3B82F6)),
+        onPressed: descargando ? null : () => _mostrarSelectorPeriodo(context),
+      );
+    });
+  }
+
+  Widget _buildIndicadorPaginas() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: List.generate(2, (i) => _puntoPagina(controller.paginaActual.value == i)),
+    );
+  }
+
+  Widget _puntoPagina(bool activo) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      margin: EdgeInsets.symmetric(horizontal: 4.w),
+      width: activo ? 22.w : 8.w,
+      height: 8.h,
+      decoration: BoxDecoration(
+        color: activo ? const Color(0xFF3B82F6) : Colors.grey.shade300,
+        borderRadius: BorderRadius.circular(4.r),
+      ),
     );
   }
 
@@ -296,7 +307,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
         children: [
           Container(
             width: 36.w, height: 36.h,
-            decoration: BoxDecoration(color: color.withOpacity(0.12), borderRadius: BorderRadius.circular(10.r)),
+            decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(10.r)),
             child: Icon(icono, color: color, size: 18.sp),
           ),
           SizedBox(width: 12.w),

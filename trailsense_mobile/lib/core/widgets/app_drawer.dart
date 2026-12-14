@@ -9,11 +9,13 @@ import '../../features/perfil/presentation/controllers/perfil_controller.dart';
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
 
+  static const String _textoCerrarSesion = 'Cerrar Sesión';
+
   void _cerrarSesion() async {
     final confirmado = await Get.dialog<bool>(
       AlertDialog(
         backgroundColor: Colors.white,
-        title: const Text('Cerrar Sesión'),
+        title: const Text(_textoCerrarSesion),
         content: const Text('¿Estás seguro de que deseas cerrar sesión?'),
         actions: [
           TextButton(
@@ -26,7 +28,7 @@ class AppDrawer extends StatelessWidget {
           TextButton(
             onPressed: () => Get.back(result: true),
             child: const Text(
-              'Cerrar Sesión',
+              _textoCerrarSesion,
               style: TextStyle(color: Colors.redAccent),
             ),
           ),
@@ -148,7 +150,7 @@ class AppDrawer extends StatelessWidget {
                 contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
                 leading: Icon(Icons.logout_rounded, color: iconColor, size: 26.r),
                 title: Text(
-                  'Cerrar Sesión',
+                  _textoCerrarSesion,
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.w500,
