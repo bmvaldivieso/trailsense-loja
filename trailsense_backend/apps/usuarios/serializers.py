@@ -4,6 +4,8 @@ from .models import CodigoVerificacion
 
 Usuario = get_user_model()
 
+MENSAJE_NO_COINCIDEN = "Las contraseñas no coinciden."
+
 class LoginSerializer(serializers.Serializer):
     """
     Serializer utilizado para iniciar sesión.
@@ -64,7 +66,7 @@ class RegisterSerializer(serializers.ModelSerializer):
         password2 = attrs.get("password2")
         if password != password2:
             raise serializers.ValidationError({
-                "password2": "Las contraseñas no coinciden."
+                "password2": MENSAJE_NO_COINCIDEN
             })
         return attrs
 
@@ -154,7 +156,7 @@ class ResetPasswordSerializer(serializers.Serializer):
     def validate(self, attrs):
         if attrs.get("password") != attrs.get("password2"):
             raise serializers.ValidationError({
-                "password2": "Las contraseñas no coinciden."
+                "password2": MENSAJE_NO_COINCIDEN
             })
         return attrs
 
@@ -199,7 +201,7 @@ class CambiarPasswordSerializer(serializers.Serializer):
 
     def validate(self, attrs):
         if attrs["password_nueva"] != attrs["password_nueva2"]:
-            raise serializers.ValidationError({"password_nueva2": "Las contraseñas no coinciden."})
+            raise serializers.ValidationError({"password_nueva2": MENSAJE_NO_COINCIDEN})
         return attrs
         
 

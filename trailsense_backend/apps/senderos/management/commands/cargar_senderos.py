@@ -78,8 +78,8 @@ class Command(BaseCommand):
         inicio_fin = haversine_m(puntos[0], puntos[-1])
         return obs, inicio_fin
 
-    # ------------------------------------------------------------------ principal
-    def handle(self, *args, **o):
+    @staticmethod
+    def _rutas(o):
         carpeta = Path(o['carpeta']).expanduser().resolve()
         if not carpeta.is_dir():
             raise CommandError(f'No existe la carpeta: {carpeta}')
@@ -87,115 +87,152 @@ class Command(BaseCommand):
         indice = indice if indice.is_absolute() else carpeta / indice
         if not indice.is_file():
             raise CommandError(f'No existe el archivo índice: {indice}')
+        return carpeta, indice
 
-        usuario = get_user_model().objects.filter(email__iexact=o['usuario']).first()
+    @staticmethod
+    def _superusuario(correo):
+        usuario = get_user_model().objects.filter(email__iexact=correo).first()
         if usuario is None:
-            raise CommandError(f'No existe un usuario con el correo {o["usuario"]}.')
+            raise CommandError(f'No existe un usuario con el correo {correo}.')
         if not (usuario.is_superuser or usuario.rol == 'superusuario'):
             raise CommandError(f'{usuario.email} no es superusuario.')
+        return usuario
+
+    @staticmethod
+    def _validar_entrada(e):
+        """Devuelve (nombre, dificultad) o lanza ValueError si la entrada del índice está incompleta."""
+        faltan = [c for c in CAMPOS_OBLIGATORIOS if not str(e.get(c) or '').strip()]
+        if faltan:
+            raise ValueError(f'faltan campos en el índice: {", ".join(faltan)}')
+        nombre = e['nombre'].strip()[:150]
+        dificultad = e['dificultad'].strip().lower()
+        if dificultad not in DIFICULTADES:
+            raise ValueError(f'dificultad no válida: {e["dificultad"]}')
+        return nombre, dificultad
+
+    def _motivo_omision(self, nombre):
+        """Devuelve el motivo para omitir el sendero, o None si se debe cargar."""
+        clave = nombre.lower()
+        if clave in self._nombres_vistos:
+            return 'nombre repetido dentro del índice'
+        self._nombres_vistos.add(clave)
+        if Sendero.objects.filter(nombre__iexact=nombre).exists():
+            return 'ya existe un sendero con ese nombre'
+        return None
+
+    @staticmethod
+    def _descripcion(e):
+        texto = (e.get('descripcion') or '').strip()
+        credito = f'Información obtenida de Wikiloc. Autor original de la ruta: {e["autor_wikiloc"].strip()}.'
+        return f'{texto}\n\n{credito}' if texto else credito
+
+    def _guardar(self, sendero, etiqueta, detalle):
+        completar_direccion(sendero)      # Nominatim; si falla, queda vacía
+        if not sendero.direccion:
+            self._totales['sin_direccion'] += 1
+        with transaction.atomic():
+            sendero.save()
+            if not self._sin_historial:
+                registrar_actividad(self._usuario, 'sendero_creado',
+                                    f'Sendero: {sendero.nombre} (carga Wikiloc)')
+        self._totales['insertados'] += 1
+        self._escribir(f'{etiqueta}\n    INSERTADO (id {sendero.pk})\n{detalle}\n'
+                       f'    Dirección: {sendero.direccion or "(sin resultado)"}', self.style.SUCCESS)
+
+    def _procesar_entrada(self, e, etiqueta):
+        nombre, dificultad = self._validar_entrada(e)
+
+        motivo = self._motivo_omision(nombre)
+        if motivo:
+            self._totales['omitidos'] += 1
+            self._escribir(f'{etiqueta}\n    OMITIDO: {motivo}', self.style.WARNING)
+            return
+
+        ruta_gpx = self._gpx_disponibles.get(e['gpx'].strip().lower())
+        if ruta_gpx is None:
+            raise ValueError(f'no se encontró el archivo {e["gpx"]}')
+        contenido = ruta_gpx.read_bytes()
+        traza = procesar_traza(contenido, ruta_gpx.name)
+        geometria = GEOSGeometry(traza['wkt'], srid=4326)
+        if not geometria.valid:
+            raise ValueError(f'geometría no válida: {geometria.valid_reason}')
+
+        obs, inicio_fin = self._revisar_gpx(contenido, ruta_gpx.name, traza['longitud_km'],
+                                            e.get('longitud_wikiloc_km'))
+
+        sendero = Sendero(
+            nombre=nombre, descripcion=self._descripcion(e), canton=e['canton'].strip()[:100],
+            dificultad=dificultad, estado='bueno', longitud_km=traza['longitud_km'],
+            geometria=geometria, creado_por=self._usuario,
+        )
+
+        detalle = (f'    GPX: {ruta_gpx.parent.name}/{ruta_gpx.name}\n'
+                   f'    Puntos: {traza["puntos_originales"]} -> {traza["puntos_resultantes"]} '
+                   f'(tolerancia {traza["tolerancia_m"]} m)  |  Longitud: {traza["longitud_km"]} km '
+                   f'(Wikiloc: {e.get("longitud_wikiloc_km", "-")} km)  |  Inicio-fin: {inicio_fin:.0f} m\n'
+                   f'    Cantón: {sendero.canton}  |  Dificultad: {dificultad}')
+
+        if self._simulacion:
+            self._totales['validos_simulacion'] += 1
+            self._escribir(f'{etiqueta}\n    VÁLIDO (simulación)\n{detalle}', self.style.SUCCESS)
+        else:
+            self._guardar(sendero, etiqueta, detalle)
+
+        for ob in obs:
+            self._escribir(f'    REVISAR: {ob}', self.style.WARNING)
+
+    def _procesar_con_control_de_errores(self, e, etiqueta):
+        try:
+            self._procesar_entrada(e, etiqueta)
+        except (ArchivoTrazaError, ValueError, OSError, ET.ParseError) as ex:
+            self._totales['errores'] += 1
+            self._escribir(f'{etiqueta}\n    ERROR: {ex}', self.style.ERROR)
+        except Exception as ex:  # cualquier error inesperado no detiene la carga del resto
+            self._totales['errores'] += 1
+            self._escribir(f'{etiqueta}\n    ERROR inesperado: {type(ex).__name__}: {ex}', self.style.ERROR)
+
+    def _escribir_resumen(self, ruta_log):
+        t = self._totales
+        self._escribir('=' * 78)
+        if self._simulacion:
+            self._escribir(f'RESUMEN SIMULACIÓN: válidos {t["validos_simulacion"]} | '
+                           f'omitidos {t["omitidos"]} | errores {t["errores"]}')
+        else:
+            self._escribir(f'RESUMEN: insertados {t["insertados"]} | omitidos {t["omitidos"]} | '
+                           f'errores {t["errores"]} | sin dirección {t["sin_direccion"]}')
+            self._escribir(f'Total de senderos en la base de datos: {Sendero.objects.count()}')
+        self._escribir(f'Fin: {datetime.now():%d/%m/%Y %H:%M:%S}')
+        self._escribir(f'Log guardado en: {ruta_log}')
+        self._escribir('=' * 78)
+
+    # ------------------------------------------------------------------ principal
+    def handle(self, *args, **o):
+        carpeta, indice = self._rutas(o)
+        self._usuario = self._superusuario(o['usuario'])
 
         with open(indice, encoding='utf-8') as f:
             entradas = json.load(f)
 
-        gpx_disponibles = {p.name.lower(): p for p in carpeta.rglob('*.gpx')}
-        simulacion = o['simulacion']
-        marca = datetime.now().strftime('%Y%m%d_%H%M%S')
-        ruta_log = Path(o['log']) if o['log'] else carpeta / f'carga_senderos_{"simulacion" if simulacion else "real"}_{marca}.log'
+        self._gpx_disponibles = {p.name.lower(): p for p in carpeta.rglob('*.gpx')}
+        self._simulacion = o['simulacion']
+        self._sin_historial = o['sin_historial']
+        self._totales = {'insertados': 0, 'validos_simulacion': 0, 'omitidos': 0, 'errores': 0, 'sin_direccion': 0}
+        self._nombres_vistos = set()
 
-        totales = {'insertados': 0, 'validos_simulacion': 0, 'omitidos': 0, 'errores': 0, 'sin_direccion': 0}
-        nombres_vistos = set()
+        marca = datetime.now().strftime('%Y%m%d_%H%M%S')
+        tipo = 'simulacion' if self._simulacion else 'real'
+        ruta_log = Path(o['log']) if o['log'] else carpeta / f'carga_senderos_{tipo}_{marca}.log'
 
         with open(ruta_log, 'w', encoding='utf-8') as self._log:
             self._escribir('=' * 78)
-            self._escribir(f'CARGA DE SENDEROS WIKILOC - {"SIMULACIÓN (no se guarda nada)" if simulacion else "CARGA REAL"}')
+            self._escribir(f'CARGA DE SENDEROS WIKILOC - {"SIMULACIÓN (no se guarda nada)" if self._simulacion else "CARGA REAL"}')
             self._escribir(f'Inicio: {datetime.now():%d/%m/%Y %H:%M:%S}')
-            self._escribir(f'Base de datos: {Sendero.objects.db}  |  Usuario: {usuario.email}')
-            self._escribir(f'Índice: {indice}  |  Entradas: {len(entradas)}  |  GPX encontrados: {len(gpx_disponibles)}')
+            self._escribir(f'Base de datos: {Sendero.objects.db}  |  Usuario: {self._usuario.email}')
+            self._escribir(f'Índice: {indice}  |  Entradas: {len(entradas)}  |  GPX encontrados: {len(self._gpx_disponibles)}')
             self._escribir('=' * 78)
 
             for n, e in enumerate(entradas, start=1):
                 etiqueta = f'[{n:02d}/{len(entradas)}] {e.get("nombre", "(sin nombre)")}'
-                try:
-                    faltan = [c for c in CAMPOS_OBLIGATORIOS if not str(e.get(c) or '').strip()]
-                    if faltan:
-                        raise ValueError(f'faltan campos en el índice: {", ".join(faltan)}')
-                    nombre = e['nombre'].strip()[:150]
-                    dificultad = e['dificultad'].strip().lower()
-                    if dificultad not in DIFICULTADES:
-                        raise ValueError(f'dificultad no válida: {e["dificultad"]}')
+                self._procesar_con_control_de_errores(e, etiqueta)
 
-                    if nombre.lower() in nombres_vistos:
-                        totales['omitidos'] += 1
-                        self._escribir(f'{etiqueta}\n    OMITIDO: nombre repetido dentro del índice', self.style.WARNING)
-                        continue
-                    nombres_vistos.add(nombre.lower())
-                    if Sendero.objects.filter(nombre__iexact=nombre).exists():
-                        totales['omitidos'] += 1
-                        self._escribir(f'{etiqueta}\n    OMITIDO: ya existe un sendero con ese nombre', self.style.WARNING)
-                        continue
-
-                    ruta_gpx = gpx_disponibles.get(e['gpx'].strip().lower())
-                    if ruta_gpx is None:
-                        raise ValueError(f'no se encontró el archivo {e["gpx"]}')
-                    contenido = ruta_gpx.read_bytes()
-                    traza = procesar_traza(contenido, ruta_gpx.name)
-                    geometria = GEOSGeometry(traza['wkt'], srid=4326)
-                    if not geometria.valid:
-                        raise ValueError(f'geometría no válida: {geometria.valid_reason}')
-
-                    obs, inicio_fin = self._revisar_gpx(contenido, ruta_gpx.name, traza['longitud_km'],
-                                                        e.get('longitud_wikiloc_km'))
-
-                    texto = (e.get('descripcion') or '').strip()
-                    credito = f'Información obtenida de Wikiloc. Autor original de la ruta: {e["autor_wikiloc"].strip()}.'
-                    descripcion = f'{texto}\n\n{credito}' if texto else credito
-
-                    sendero = Sendero(
-                        nombre=nombre, descripcion=descripcion, canton=e['canton'].strip()[:100],
-                        dificultad=dificultad, estado='bueno', longitud_km=traza['longitud_km'],
-                        geometria=geometria, creado_por=usuario,
-                    )
-
-                    detalle = (f'    GPX: {ruta_gpx.parent.name}/{ruta_gpx.name}\n'
-                               f'    Puntos: {traza["puntos_originales"]} -> {traza["puntos_resultantes"]} '
-                               f'(tolerancia {traza["tolerancia_m"]} m)  |  Longitud: {traza["longitud_km"]} km '
-                               f'(Wikiloc: {e.get("longitud_wikiloc_km", "-")} km)  |  Inicio-fin: {inicio_fin:.0f} m\n'
-                               f'    Cantón: {sendero.canton}  |  Dificultad: {dificultad}')
-
-                    if simulacion:
-                        totales['validos_simulacion'] += 1
-                        self._escribir(f'{etiqueta}\n    VÁLIDO (simulación)\n{detalle}', self.style.SUCCESS)
-                    else:
-                        completar_direccion(sendero)      # Nominatim; si falla, queda vacía
-                        if not sendero.direccion:
-                            totales['sin_direccion'] += 1
-                        with transaction.atomic():
-                            sendero.save()
-                            if not o['sin_historial']:
-                                registrar_actividad(usuario, 'sendero_creado',
-                                                    f'Sendero: {sendero.nombre} (carga Wikiloc)')
-                        totales['insertados'] += 1
-                        self._escribir(f'{etiqueta}\n    INSERTADO (id {sendero.pk})\n{detalle}\n'
-                                       f'    Dirección: {sendero.direccion or "(sin resultado)"}', self.style.SUCCESS)
-
-                    for ob in obs:
-                        self._escribir(f'    REVISAR: {ob}', self.style.WARNING)
-
-                except (ArchivoTrazaError, ValueError, OSError, ET.ParseError) as ex:
-                    totales['errores'] += 1
-                    self._escribir(f'{etiqueta}\n    ERROR: {ex}', self.style.ERROR)
-                except Exception as ex:  # cualquier error inesperado no detiene la carga del resto
-                    totales['errores'] += 1
-                    self._escribir(f'{etiqueta}\n    ERROR inesperado: {type(ex).__name__}: {ex}', self.style.ERROR)
-
-            self._escribir('=' * 78)
-            if simulacion:
-                self._escribir(f'RESUMEN SIMULACIÓN: válidos {totales["validos_simulacion"]} | '
-                               f'omitidos {totales["omitidos"]} | errores {totales["errores"]}')
-            else:
-                self._escribir(f'RESUMEN: insertados {totales["insertados"]} | omitidos {totales["omitidos"]} | '
-                               f'errores {totales["errores"]} | sin dirección {totales["sin_direccion"]}')
-                self._escribir(f'Total de senderos en la base de datos: {Sendero.objects.count()}')
-            self._escribir(f'Fin: {datetime.now():%d/%m/%Y %H:%M:%S}')
-            self._escribir(f'Log guardado en: {ruta_log}')
-            self._escribir('=' * 78)
+            self._escribir_resumen(ruta_log)

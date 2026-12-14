@@ -1,4 +1,4 @@
-from django.contrib.gis.geos import GEOSGeometry, GEOSException
+from django.contrib.gis.geos import GEOSGeometry
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.views import LoginView as DjangoLoginView
 from django.shortcuts import render, redirect, get_object_or_404
@@ -17,6 +17,10 @@ from apps.notificaciones.servicios import notificar_cambio_estado
 
 from apps.senderos.servicios_geo import completar_direccion
 
+URL_DASHBOARD_SUPERUSUARIO = "panel:superusuario-dashboard"
+URL_SENDEROS = "panel:senderos"
+TEMPLATE_DETALLE_SENDERO = "panel/detalle_sendero.html"
+
 
 class PanelLoginView(View):
     """
@@ -28,7 +32,7 @@ class PanelLoginView(View):
     def get(self, request):
         if request.user.is_authenticated:
             if request.user.rol == "superusuario":
-                return redirect("panel:superusuario-dashboard")
+                return redirect(URL_DASHBOARD_SUPERUSUARIO)
             if request.user.rol == "administrador":
                 return redirect("panel:dashboard")
         return render(request, self.template_name)
@@ -54,7 +58,7 @@ class PanelLoginView(View):
         login(request, usuario)
 
         if usuario.rol == "superusuario":
-            return redirect("panel:superusuario-dashboard")
+            return redirect(URL_DASHBOARD_SUPERUSUARIO)
         return redirect("panel:dashboard")
 
 
@@ -74,7 +78,7 @@ class DashboardView(PanelAccesoMixin, TemplateView):
     # El superusuario nunca debe ver el dashboard del administrador
     def get(self, request, *args, **kwargs):
         if request.user.rol == "superusuario":
-            return redirect("panel:superusuario-dashboard")
+            return redirect(URL_DASHBOARD_SUPERUSUARIO)
         return super().get(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs):
@@ -98,8 +102,41 @@ class SenderosPanelView(PermisoSenderosMixin, View):
         })
 
 
+def _asignar_campos_sendero(sendero, datos):
+    """Copia al sendero los campos del formulario (sin la geometría)."""
+    sendero.nombre = datos.get("nombre", "").strip()
+    sendero.descripcion = datos.get("descripcion", "").strip()
+    sendero.canton = datos.get("canton", "Loja").strip()
+    sendero.dificultad = datos.get("dificultad", "media")
+    sendero.estado = datos.get("estado", "bueno")
+    sendero.longitud_km = datos.get("longitud_km") or 0
+    sendero.horario_apertura = datos.get("horario_apertura") or None
+    sendero.horario_cierre = datos.get("horario_cierre") or None
+    sendero.direccion = datos.get("direccion", "").strip()
+
+
+def _geometria_desde_wkt(wkt):
+    """Devuelve el LINESTRING del texto WKT, o None si no es válido."""
+    try:
+        # Limpia cualquier salto de línea o espacio oculto
+        geom = GEOSGeometry(" ".join(wkt.split()), srid=4326)
+    except Exception:
+        return None
+    return geom if geom.geom_type == "LineString" else None
+
+
+def _actualizar_direccion(request, sendero, direccion_anterior, geometria_anterior):
+    # Si el trazado cambió y el admin no tocó la dirección, la anterior ya no corresponde: se recalcula
+    if (geometria_anterior is not None and sendero.direccion == direccion_anterior
+            and not sendero.geometria.equals_exact(geometria_anterior, 1e-7)):
+        sendero.direccion = ""
+    completar_direccion(sendero)            # solo actúa si la dirección quedó vacía
+    if not sendero.direccion:
+        messages.warning(request, "No se pudo calcular la dirección automáticamente. Puedes escribirla al editar el sendero.")
+
+
 class DetalleSenderoPanelView(PermisoSenderosMixin, View):
-    template_name = "panel/detalle_sendero.html"
+    template_name = TEMPLATE_DETALLE_SENDERO
 
     def get(self, request, pk=None):
         sendero = get_object_or_404(Sendero, pk=pk) if pk else None
@@ -115,28 +152,12 @@ class DetalleSenderoPanelView(PermisoSenderosMixin, View):
         sendero = get_object_or_404(Sendero, pk=pk) if pk else Sendero()
         estado_anterior = sendero.estado
         direccion_anterior = sendero.direccion
-        geometria_anterior = sendero.geometria if not es_creacion else None 
+        geometria_anterior = None if es_creacion else sendero.geometria
 
-        sendero.nombre = request.POST.get("nombre", "").strip()
-        sendero.descripcion = request.POST.get("descripcion", "").strip()
-        sendero.canton = request.POST.get("canton", "Loja").strip()
-        sendero.dificultad = request.POST.get("dificultad", "media")
-        sendero.estado = request.POST.get("estado", "bueno")
-        sendero.longitud_km = request.POST.get("longitud_km") or 0
-        sendero.horario_apertura = request.POST.get("horario_apertura") or None
-        sendero.horario_cierre = request.POST.get("horario_cierre") or None
-        sendero.direccion = request.POST.get("direccion", "").strip()
+        _asignar_campos_sendero(sendero, request.POST)
 
-        wkt = request.POST.get("geometria_wkt", "").strip()
-        try:
-            # Esta línea limpia automáticamente cualquier salto de línea o espacio oculto
-            wkt_limpio = " ".join(wkt.split())
-
-            geom = GEOSGeometry(wkt_limpio, srid=4326)
-            if geom.geom_type != "LineString":
-                raise GEOSException("La geometría debe ser un LINESTRING.")
-            sendero.geometria = geom
-        except (GEOSException, ValueError, Exception):
+        geom = _geometria_desde_wkt(request.POST.get("geometria_wkt", "").strip())
+        if geom is None:
             messages.error(
                 request,
                 "La geometría no es válida. Usa el formato: LINESTRING(lon lat, lon lat, ...)"
@@ -147,20 +168,15 @@ class DetalleSenderoPanelView(PermisoSenderosMixin, View):
                 "sendero": sendero if pk else None,
                 "carto_api_key": settings.CARTO_BASEMAPS_API_KEY,
             })
-            
-        # Si el trazado cambió y el admin no tocó la dirección, la anterior ya no corresponde: se recalcula
-        if (geometria_anterior is not None and sendero.direccion == direccion_anterior
-                and not sendero.geometria.equals_exact(geometria_anterior, 1e-7)):
-            sendero.direccion = ""
-        completar_direccion(sendero)            # solo actúa si la dirección quedó vacía
-        if not sendero.direccion:
-            messages.warning(request, "No se pudo calcular la dirección automáticamente. Puedes escribirla al editar el sendero.")    
+        sendero.geometria = geom
+
+        _actualizar_direccion(request, sendero, direccion_anterior, geometria_anterior)
 
         if "imagen_portada" in request.FILES:
             sendero.imagen_portada = request.FILES["imagen_portada"]
 
         if es_creacion:
-            sendero.creado_por = request.user    
+            sendero.creado_por = request.user
 
         sendero.save()
 
@@ -174,7 +190,7 @@ class DetalleSenderoPanelView(PermisoSenderosMixin, View):
         )
 
         messages.success(request, "Sendero guardado correctamente.")
-        return redirect("panel:senderos")
+        return redirect(URL_SENDEROS)
 
 
 class EliminarSenderoPanelView(PermisoSenderosMixin, View):
@@ -184,7 +200,7 @@ class EliminarSenderoPanelView(PermisoSenderosMixin, View):
         sendero.delete()
         registrar_actividad(request.user, 'sendero_eliminado', f"Sendero: {nombre}")
         messages.success(request, "Sendero eliminado correctamente.")
-        return redirect("panel:senderos")
+        return redirect(URL_SENDEROS)
 
 
 

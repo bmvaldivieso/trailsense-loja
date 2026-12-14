@@ -55,6 +55,8 @@ logger = logging.getLogger(__name__)
 
 Usuario = get_user_model()
 
+MENSAJE_USUARIO_NO_EXISTE = "No existe un usuario registrado con ese correo."
+
 class LoginView(APIView):
     permission_classes = [AllowAny]
     
@@ -199,7 +201,7 @@ class VerifyCodeView(APIView):
         except Usuario.DoesNotExist:
             return Response(
                 {
-                    "detail": "No existe un usuario registrado con ese correo."
+                    "detail": MENSAJE_USUARIO_NO_EXISTE
                 },
                 status=status.HTTP_404_NOT_FOUND,
             )
@@ -284,7 +286,7 @@ class ResendCodeView(APIView):
         except Usuario.DoesNotExist:
             return Response(
                 {
-                    "detail": "No existe un usuario registrado con ese correo."
+                    "detail": MENSAJE_USUARIO_NO_EXISTE
                 },
                 status=status.HTTP_404_NOT_FOUND,
             )
@@ -373,7 +375,7 @@ class RequestPasswordResetView(APIView):
             return Response(
                 {
                     "error": "user_not_found",
-                    "message": "No existe un usuario registrado con ese correo.",
+                    "message": MENSAJE_USUARIO_NO_EXISTE,
                 },
                 status=status.HTTP_404_NOT_FOUND,
             )
@@ -445,7 +447,7 @@ class ResetPasswordView(APIView):
             return Response(
                 {
                     "error": "user_not_found",
-                    "message": "No existe un usuario registrado con ese correo.",
+                    "message": MENSAJE_USUARIO_NO_EXISTE,
                 },
                 status=status.HTTP_404_NOT_FOUND,
             )

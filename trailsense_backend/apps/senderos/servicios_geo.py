@@ -35,6 +35,39 @@ def _agregar(puntos, lat, lon):
             puntos.append((lat, lon))
 
 
+def _puntos_gpx(raiz):
+    puntos = []
+    for etiqueta in ('trkpt', 'rtept'):             # primero tracks; si no hay, rutas
+        for el in raiz.iter():
+            if _local(el.tag) == etiqueta:
+                _agregar(puntos, el.get('lat'), el.get('lon'))
+        if puntos:
+            break
+    return puntos
+
+
+def _coordenadas_trackpoint(trackpoint):
+    lat = lon = None
+    for hijo in trackpoint.iter():
+        t = _local(hijo.tag)
+        if t == 'LatitudeDegrees':
+            lat = hijo.text
+        elif t == 'LongitudeDegrees':
+            lon = hijo.text
+    return lat, lon
+
+
+def _puntos_tcx(raiz):
+    puntos = []
+    for el in raiz.iter():
+        if _local(el.tag) != 'Trackpoint':
+            continue
+        lat, lon = _coordenadas_trackpoint(el)
+        if lat is not None and lon is not None:
+            _agregar(puntos, lat, lon)
+    return puntos
+
+
 def extraer_puntos(contenido, nombre):
     extension = nombre.lower().rsplit('.', 1)[-1] if '.' in nombre else ''
     if extension not in ('gpx', 'tcx'):
@@ -43,28 +76,7 @@ def extraer_puntos(contenido, nombre):
         raiz = ET.fromstring(contenido)
     except Exception:
         raise ArchivoTrazaError('El archivo está dañado o no es un XML válido.')
-
-    puntos = []
-    if extension == 'gpx':
-        for etiqueta in ('trkpt', 'rtept'):             # primero tracks; si no hay, rutas
-            for el in raiz.iter():
-                if _local(el.tag) == etiqueta:
-                    _agregar(puntos, el.get('lat'), el.get('lon'))
-            if puntos:
-                break
-    else:
-        for el in raiz.iter():
-            if _local(el.tag) == 'Trackpoint':
-                lat = lon = None
-                for hijo in el.iter():
-                    t = _local(hijo.tag)
-                    if t == 'LatitudeDegrees':
-                        lat = hijo.text
-                    elif t == 'LongitudeDegrees':
-                        lon = hijo.text
-                if lat is not None and lon is not None:
-                    _agregar(puntos, lat, lon)
-    return puntos
+    return _puntos_gpx(raiz) if extension == 'gpx' else _puntos_tcx(raiz)
 
 
 # ----------------------------------------------------------------- geometría
@@ -188,6 +200,21 @@ def _muestrear(puntos, n=5):
     return elegidos
 
 
+def _primer_valor(addr, claves):
+    return next((addr[k] for k in claves if addr.get(k)), None)
+
+
+def _mas_frecuente(valores):
+    return Counter(valores).most_common(1)[0][0] if valores else ''
+
+
+def _texto_direccion(calles, zona):
+    if calles:
+        texto = ', '.join(calles[:4])
+        return f'{texto} (sector {zona})' if zona else texto
+    return f'Sector {zona}' if zona else ''
+
+
 def direccion_desde_puntos(puntos):
     """puntos: lista de (lat, lon). Devuelve {'texto','calles','zona','canton'}."""
     calles, zonas, cantones = [], [], []
@@ -195,27 +222,18 @@ def direccion_desde_puntos(puntos):
         addr = _reverse(lat, lon)
         if not addr:
             continue
-        calle = next((addr[k] for k in CLAVES_CALLE if addr.get(k)), None)
+        calle = _primer_valor(addr, CLAVES_CALLE)
         if calle and calle not in calles:
             calles.append(calle)
-        zona = next((addr[k] for k in CLAVES_ZONA if addr.get(k)), None)
+        zona = _primer_valor(addr, CLAVES_ZONA)
         if zona:
             zonas.append(zona)
         if addr.get('county'):
             cantones.append(addr['county'].replace('Cantón ', '').strip())
 
-    zona = Counter(zonas).most_common(1)[0][0] if zonas else ''
-    canton = Counter(cantones).most_common(1)[0][0] if cantones else ''
-
-    if calles:
-        texto = ', '.join(calles[:4])
-        if zona:
-            texto += f' (sector {zona})'
-    elif zona:
-        texto = f'Sector {zona}'
-    else:
-        texto = ''
-    return {'texto': texto[:255], 'calles': calles[:4], 'zona': zona, 'canton': canton}
+    zona = _mas_frecuente(zonas)
+    texto = _texto_direccion(calles, zona)
+    return {'texto': texto[:255], 'calles': calles[:4], 'zona': zona, 'canton': _mas_frecuente(cantones)}
 
 
 def completar_direccion(sendero):

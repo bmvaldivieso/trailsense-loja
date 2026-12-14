@@ -42,32 +42,53 @@ def _dict_panel(n, request):
     }
 
 
-def _guardar(request, n):
-    d = request.data
-    titulo = (d.get('titulo') or '').strip()
-    mensaje = (d.get('mensaje') or '').strip()
-    tipo = d.get('tipo')
-    destino = d.get('destino', 'todos')
-
+def _validar_textos(titulo, mensaje, tipo):
+    """Devuelve la respuesta de error del primer campo de texto no válido, o None."""
     if not titulo or len(titulo) > 120:
         return _error('titulo_invalido', 'El título es obligatorio (máximo 120 caracteres).')
     if not mensaje or len(mensaje) > 1000:
         return _error('mensaje_invalido', 'El mensaje es obligatorio (máximo 1000 caracteres).')
     if tipo not in Notificacion.TIPOS_MANUALES:
         return _error('tipo_invalido', 'Selecciona un tipo de notificación válido.')
+    return None
 
-    destinatario = None
-    if destino == 'usuario':
-        destinatario = Usuario.objects.filter(pk=_entero(d.get('destinatario')) or 0, rol='ciudadano').first()
-        if destinatario is None:
-            return _error('destinatario_invalido', 'Selecciona el senderista que recibirá la notificación.')
 
-    sendero = None
+def _obtener_destinatario(d):
+    """Devuelve (destinatario, error). Destinatario None significa 'todos los senderistas'."""
+    if d.get('destino', 'todos') != 'usuario':
+        return None, None
+    destinatario = Usuario.objects.filter(pk=_entero(d.get('destinatario')) or 0, rol='ciudadano').first()
+    if destinatario is None:
+        return None, _error('destinatario_invalido', 'Selecciona el senderista que recibirá la notificación.')
+    return destinatario, None
+
+
+def _obtener_sendero(d):
+    """Devuelve (sendero, error). El sendero es opcional."""
     sendero_id = _entero(d.get('sendero'))
-    if sendero_id:
-        sendero = Sendero.objects.filter(pk=sendero_id).first()
-        if sendero is None:
-            return _error('sendero_invalido', 'El sendero seleccionado no existe.')
+    if not sendero_id:
+        return None, None
+    sendero = Sendero.objects.filter(pk=sendero_id).first()
+    if sendero is None:
+        return None, _error('sendero_invalido', 'El sendero seleccionado no existe.')
+    return sendero, None
+
+
+def _guardar(request, n):
+    d = request.data
+    titulo = (d.get('titulo') or '').strip()
+    mensaje = (d.get('mensaje') or '').strip()
+    tipo = d.get('tipo')
+
+    error = _validar_textos(titulo, mensaje, tipo)
+    if error is not None:
+        return error
+    destinatario, error = _obtener_destinatario(d)
+    if error is not None:
+        return error
+    sendero, error = _obtener_sendero(d)
+    if error is not None:
+        return error
 
     imagen = request.FILES.get('imagen')
     if imagen and not (imagen.content_type or '').startswith('image/'):

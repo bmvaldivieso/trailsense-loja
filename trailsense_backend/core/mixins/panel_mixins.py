@@ -1,12 +1,14 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 
+URL_LOGIN_PANEL = "panel:login"
+
 
 class PanelAccesoMixin(LoginRequiredMixin, UserPassesTestMixin):
     """
     Restringe el acceso al panel administrativo únicamente a
     usuarios con rol 'administrador' o 'superusuario'.
     """
-    login_url = "panel:login"
+    login_url = URL_LOGIN_PANEL
 
     def test_func(self):
         return self.request.user.rol in ("administrador", "superusuario")
@@ -24,11 +26,11 @@ class PanelAccesoMixin(LoginRequiredMixin, UserPassesTestMixin):
             )
             logout(self.request)
 
-        return redirect("panel:login")
+        return redirect(URL_LOGIN_PANEL)
 
 
 class SuperusuarioAccesoMixin(LoginRequiredMixin, UserPassesTestMixin):
-    login_url = "panel:login"
+    login_url = URL_LOGIN_PANEL
 
     def test_func(self):
         return self.request.user.rol == "superusuario"
@@ -41,7 +43,7 @@ class SuperusuarioAccesoMixin(LoginRequiredMixin, UserPassesTestMixin):
         if self.request.user.is_authenticated:
             messages.error(self.request, "Solo el superusuario puede acceder a esta sección.")
             logout(self.request)
-        return redirect("panel:login")
+        return redirect(URL_LOGIN_PANEL)
 
 
 class PermisoSenderosMixin(PanelAccesoMixin):

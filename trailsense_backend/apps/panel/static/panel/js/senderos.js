@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const filtro = this.value.trim().toLowerCase();
 
         items.forEach(function (item) {
-            const nombre = item.getAttribute('data-nombre') || '';
+            const nombre = item.dataset.nombre || '';
             item.style.display = nombre.includes(filtro) ? '' : 'none';
         });
     });
