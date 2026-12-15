@@ -82,10 +82,20 @@ class CrearReporteScreen extends GetView<CrearReporteController> {
       padding: EdgeInsets.all(15.w),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15.r)),
       child: DropdownButtonFormField<int>(
+        // Ocupa todo el ancho disponible: los nombres largos se recortan en lugar de desbordar
+        isExpanded: true,
         decoration: const InputDecoration(border: InputBorder.none, labelText: 'Selecciona el sendero'),
-        value: controller.senderoSeleccionado.value,
+        initialValue: controller.senderoSeleccionado.value,
+        // Opciones de la lista desplegable: hasta 2 líneas por nombre
         items: controller.senderosDisponibles
-            .map((s) => DropdownMenuItem(value: s.id, child: Text(s.nombre)))
+            .map((s) => DropdownMenuItem(
+                  value: s.id,
+                  child: Text(s.nombre, maxLines: 2, overflow: TextOverflow.ellipsis),
+                ))
+            .toList(),
+        // Sendero elegido, mostrado en el campo cerrado: una sola línea
+        selectedItemBuilder: (context) => controller.senderosDisponibles
+            .map((s) => Text(s.nombre, maxLines: 1, overflow: TextOverflow.ellipsis))
             .toList(),
         onChanged: (valor) => controller.senderoSeleccionado.value = valor,
       ),

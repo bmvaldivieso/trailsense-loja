@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import '../controllers/sesiones_controller.dart';
 import '../../data/models/sesion_model.dart';
 
+import '../../../../core/utils/fechas.dart';
 import '../../../../core/widgets/panel_deslizable.dart';
 
 class SesionesScreen extends GetView<SesionesController> {
@@ -70,7 +71,7 @@ class SesionesScreen extends GetView<SesionesController> {
                     return ListView.separated(
                       padding: EdgeInsets.symmetric(vertical: 8.h),
                       itemCount: controller.sesiones.length,
-                      separatorBuilder: (_, __) => Divider(height: 1.h, color: Colors.grey[200]),
+                      separatorBuilder: (_, _) => Divider(height: 1.h, color: Colors.grey[200]),
                       itemBuilder: (context, index) => _buildRecorridoCard(controller.sesiones[index]),
                     );
                   }),
@@ -109,7 +110,7 @@ class SesionesScreen extends GetView<SesionesController> {
   }
 
   Widget _buildRecorridoCard(SesionModel sesion) {
-    final fecha = '${sesion.iniciadoEn.day.toString().padLeft(2, '0')}/${sesion.iniciadoEn.month.toString().padLeft(2, '0')}';
+    final fecha = fechaHoraEcuador(sesion.iniciadoEn);
 
     return InkWell(
       onTap: () => controller.seleccionarSesion(sesion),
@@ -139,7 +140,7 @@ class SesionesScreen extends GetView<SesionesController> {
                     children: [
                       _buildMetricItem('Distancia', '${sesion.distanciaKm.toStringAsFixed(2)} km'),
                       SizedBox(width: 16.w),
-                      _buildMetricItem('Duración', _formatearDuracion(sesion.duracionSegundos)),
+                      _buildMetricItem('Duración', formatearDuracion(sesion.duracionSegundos)),
                     ],
                   ),
                 ],
@@ -163,10 +164,5 @@ class SesionesScreen extends GetView<SesionesController> {
         Text(value, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold, color: const Color(0xFF2D3142))),
       ],
     );
-  }
-
-  String _formatearDuracion(int segundos) {
-    final d = Duration(seconds: segundos);
-    return '${d.inMinutes.toString().padLeft(2, '0')}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
   }
 }

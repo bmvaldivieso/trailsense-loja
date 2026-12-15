@@ -9,6 +9,7 @@ import '../controllers/detalle_recorrido_controller.dart';
 
 import 'package:marquee/marquee.dart';
 
+import '../../../../core/utils/fechas.dart';
 import '../../../../core/widgets/panel_deslizable.dart';
 
 class DetalleRecorridoScreen extends GetView<DetalleRecorridoController> {
@@ -89,12 +90,11 @@ class DetalleRecorridoScreen extends GetView<DetalleRecorridoController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: 6.h),
-                  Text('${sesion.iniciadoEn.day.toString().padLeft(2, '0')}/${sesion.iniciadoEn.month.toString().padLeft(2, '0')}/${sesion.iniciadoEn.year}',
-                      style: TextStyle(fontSize: 14.sp, color: Colors.grey)),
+                  Text(fechaHoraEcuador(sesion.iniciadoEn), style: TextStyle(fontSize: 14.sp, color: Colors.grey)),
                   SizedBox(height: 24.h),
                   Row(children: [
                     Expanded(child: _MetricItem(icon: Icons.straighten, text: '${sesion.distanciaKm.toStringAsFixed(2)} km', iconColor: Colors.redAccent)),
-                    Expanded(child: _MetricItem(icon: Icons.timer_outlined, text: _formatearDuracion(sesion.duracionSegundos), iconColor: Colors.redAccent)),
+                    Expanded(child: _MetricItem(icon: Icons.timer_outlined, text: formatearDuracion(sesion.duracionSegundos), iconColor: Colors.redAccent)),
                   ]),
                   SizedBox(height: 14.h),
                   Row(children: [
@@ -109,14 +109,6 @@ class DetalleRecorridoScreen extends GetView<DetalleRecorridoController> {
         );
       }),
     );
-  }
-
-  String _formatearDuracion(int segundos) {
-    final d = Duration(seconds: segundos);
-    final h = d.inHours;
-    final m = (d.inMinutes % 60).toString().padLeft(2, '0');
-    final s = (d.inSeconds % 60).toString().padLeft(2, '0');
-    return h > 0 ? '${h}h $m' : '$m:$s';
   }
 }
 
