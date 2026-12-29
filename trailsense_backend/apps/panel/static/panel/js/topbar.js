@@ -9,9 +9,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Cierra un desplegable al hacer clic fuera de su contenedor o con Esc (sin interferir con otros)
-    function cerrarAfuera(contenedor, panel) {
-        document.addEventListener('click', e => { if (!contenedor.contains(e.target)) panel.classList.add('d-none'); });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') panel.classList.add('d-none'); });
+    function cerrarAfuera(contenedor, panel, alCerrar = () => {}) {
+        const cerrar = () => { panel.classList.add('d-none'); alCerrar(); };
+        document.addEventListener('click', e => { if (!contenedor.contains(e.target)) cerrar(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
     }
 
     // ------------------------------------------------------------- buscador
@@ -88,6 +89,10 @@ document.addEventListener('DOMContentLoaded', function () {
                 const d = await resp.json();
                 insignia.textContent = d.total > 99 ? '99+' : d.total;
                 insignia.classList.toggle('d-none', d.total === 0);
+                // El nombre accesible incluye el número visible del contador
+                campana.setAttribute('aria-label', d.total
+                    ? `Notificaciones pendientes: ${insignia.textContent}`
+                    : 'Notificaciones pendientes');
                 panel.innerHTML = '<div class="topbar-grupo">Pendientes</div>' + (d.items.length
                     ? d.items.map(i => `<a class="topbar-item d-flex gap-2" href="${esc(i.url)}">
                         <i class="bi ${i.icono}" style="color:${i.color}"></i>
@@ -97,8 +102,11 @@ document.addEventListener('DOMContentLoaded', function () {
             } catch (e) { /* se reintenta en el siguiente ciclo */ }
         }
 
-        campana.addEventListener('click', () => panel.classList.toggle('d-none'));
-        cerrarAfuera(cont, panel);
+        campana.addEventListener('click', () => {
+            const oculto = panel.classList.toggle('d-none');
+            campana.setAttribute('aria-expanded', String(!oculto));
+        });
+        cerrarAfuera(cont, panel, () => campana.setAttribute('aria-expanded', 'false'));
         void cargarAlertas();   // cargarAlertas() captura sus propios errores
         setInterval(cargarAlertas, 60000);
     }

@@ -7,10 +7,19 @@ body {
 .logo-sidebar { width: 100%; max-width: 170px; height: auto; }
 
 .nav-link { color: #6b7280; font-weight: 500; }
-.nav-link.active { color: #3b82f6 !important; background-color: #eff6ff; }
+.nav-link.active { color: #1d4ed8 !important; background-color: #eff6ff; }
 
-.btn-logout { background-color: #c084fc; border: none; border-radius: 12px; }
-.btn-logout:hover { background-color: #a855f7; }
+.btn-logout { background-color: #7e22ce; border: none; border-radius: 12px; }
+.btn-logout:hover,
+.btn-logout:focus-visible { background-color: #6b21a8; }
+
+/* Foco visible con teclado (shadow-sm ocultaba el anillo de Bootstrap) */
+.btn-icon:focus-visible,
+.btn-logout:focus-visible,
+#btnPerfilTopbar:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
 
 .bg-search { background-color: #f0f2f5; }
 .avatar-img { width: 40px; height: 40px; object-fit: cover; }
@@ -64,7 +73,7 @@ html, body {
 .topbar-item:hover { background: #f1f5f9; }
 .topbar-insignia {
     position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px;
-    border-radius: 9px; background: #ef4444; color: #fff; font-size: .68rem; font-weight: 700;
+    border-radius: 9px; background: #b91c1c; color: #fff; font-size: .68rem; font-weight: 700;
     display: flex; align-items: center; justify-content: center;
 }
 
@@ -73,7 +82,7 @@ html, body {
 .search-input-group .buscador-ayuda {
     position: absolute; left: 3rem; right: 1rem; top: 50%; transform: translateY(-50%);
     overflow: hidden; white-space: nowrap; pointer-events: none;
-    color: #6c757d; font-size: .9rem;
+    color: #5c636a; font-size: .9rem;
 }
 .search-input-group .buscador-ayuda-texto { display: inline-block; }
 .search-input-group .buscador-ayuda.desplazando .buscador-ayuda-texto {

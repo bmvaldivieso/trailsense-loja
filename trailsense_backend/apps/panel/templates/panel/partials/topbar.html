@@ -17,12 +17,11 @@
                 aria-label="{{ ayuda_buscador }}" title="{{ ayuda_buscador }}">
             <span class="buscador-ayuda" aria-hidden="true"><span class="buscador-ayuda-texto">{{ ayuda_buscador }}</span></span>
         </div>
-        <button class="btn btn-icon rounded-circle bg-white border-0 shadow-sm"><i
-                class="bi bi-gear text-muted"></i></button>
         <div class="position-relative">
             <button type="button" id="btnNotificaciones" data-url="{% url 'panel:alertas' %}"
-                class="btn btn-icon rounded-circle bg-white border-0 shadow-sm" title="Pendientes">
-                <i class="bi bi-bell text-muted"></i>
+                class="btn btn-icon rounded-circle bg-white border-0 shadow-sm" title="Pendientes"
+                aria-label="Notificaciones pendientes" aria-expanded="false">
+                <i class="bi bi-bell text-muted" aria-hidden="true"></i>
             </button>
         </div>
         <div class="perfil-topbar position-relative">
