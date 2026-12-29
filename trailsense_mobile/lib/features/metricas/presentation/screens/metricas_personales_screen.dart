@@ -149,6 +149,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
               label: Text(e.value),
               selected: sel,
               selectedColor: Colores.azul,
+              checkmarkColor: Colors.white,
               labelStyle: TextStyle(color: sel ? Colors.white : Colors.black87, fontSize: 12.sp),
               backgroundColor: Colors.white,
               onSelected: (_) => controller.cambiarPeriodo(e.key),
@@ -160,6 +161,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
             label: Text(esMesEspecifico ? controller.etiquetaMesSeleccionado : 'Elegir mes'),
             selected: esMesEspecifico,
             selectedColor: Colores.azul,
+            checkmarkColor: Colors.white,
             labelStyle: TextStyle(color: esMesEspecifico ? Colors.white : Colors.black87, fontSize: 12.sp),
             backgroundColor: Colors.white,
             onSelected: (_) => _mostrarSelectorMes(onSeleccion: controller.seleccionarMes),
@@ -211,32 +213,43 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
   }
 
   Widget _buildFila(String label, String valor) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 6.h),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(label, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600, color: const Color(0xFF2D3142))),
-          Text(valor, style: TextStyle(fontSize: 14.sp, color: Colors.grey[700])),
-        ],
+    // TalkBack lee la etiqueta y el valor juntos
+    return MergeSemantics(
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 6.h),
+        child: SizedBox(
+          width: double.infinity,
+          // Con la letra grande, el valor baja a la siguiente línea
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 12.w,
+            children: [
+              Text(label, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600, color: const Color(0xFF2D3142))),
+              Text(valor, style: TextStyle(fontSize: 14.sp, color: Colors.grey[700])),
+            ],
+          ),
+        ),
       ),
     );
   }
 
   Widget _buildFilaEstado(String estado) {
     final colores = {'Excelente': Colores.verde, 'Regular': Colores.ambar, 'Inactivo': Colores.grisOscuro};
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 6.h),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text('Status', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600, color: const Color(0xFF2D3142))),
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
-            decoration: BoxDecoration(color: colores[estado] ?? Colores.grisOscuro, borderRadius: BorderRadius.circular(20.r)),
-            child: Text(estado, style: TextStyle(fontSize: 12.sp, color: Colors.white, fontWeight: FontWeight.bold)),
-          ),
-        ],
+    return MergeSemantics(
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 6.h),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Status', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600, color: const Color(0xFF2D3142))),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+              decoration: BoxDecoration(color: colores[estado] ?? Colores.grisOscuro, borderRadius: BorderRadius.circular(20.r)),
+              child: Text(estado, style: TextStyle(fontSize: 12.sp, color: Colors.white, fontWeight: FontWeight.bold)),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -307,19 +320,21 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
   }
 
   Widget _buildFilaVitalicia(IconData icono, String label, String valor, Color color) {
-    return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.h),
-      child: Row(
-        children: [
-          Container(
-            width: 36.w, height: 36.h,
-            decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(10.r)),
-            child: Icon(icono, color: color, size: 18.sp),
-          ),
-          SizedBox(width: 12.w),
-          Expanded(child: Text(label, style: TextStyle(fontSize: 13.sp, color: const Color(0xFF2D3142)))),
-          Text(valor, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold, color: color)),
-        ],
+    return MergeSemantics(
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 8.h),
+        child: Row(
+          children: [
+            Container(
+              width: 36.w, height: 36.h,
+              decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(10.r)),
+              child: Icon(icono, color: color, size: 18.sp),
+            ),
+            SizedBox(width: 12.w),
+            Expanded(child: Text(label, style: TextStyle(fontSize: 13.sp, color: const Color(0xFF2D3142)))),
+            Text(valor, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold, color: color)),
+          ],
+        ),
       ),
     );
   }

@@ -187,6 +187,7 @@ class NotificacionesScreen extends GetView<NotificacionesController> {
                         label: Text(t.etiqueta),
                         selected: sel,
                         selectedColor: Colores.azul,
+                        checkmarkColor: Colors.white,
                         backgroundColor: const Color(0xFFF0F2F5),
                         labelStyle: TextStyle(color: sel ? Colors.white : Colors.black87, fontSize: 12.sp),
                         onSelected: (_) => controller.filtroTipo.value = sel ? '' : t.valor,

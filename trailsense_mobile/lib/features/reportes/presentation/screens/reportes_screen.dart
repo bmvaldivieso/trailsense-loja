@@ -241,6 +241,7 @@ class ReportesScreen extends GetView<ReportesController> {
                     label: Text(c.etiqueta),
                     selected: seleccionado,
                     selectedColor: Colores.azul,
+                    checkmarkColor: Colors.white,
                     backgroundColor: Colors.white,
                     labelStyle: TextStyle(color: seleccionado ? Colors.white : Colors.black87),
                     onSelected: (_) {

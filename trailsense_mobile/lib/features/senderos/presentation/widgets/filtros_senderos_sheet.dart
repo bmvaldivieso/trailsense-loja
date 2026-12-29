@@ -50,6 +50,7 @@ void mostrarFiltrosSenderos(
                 label: Text(d),
                 selected: seleccionado,
                 selectedColor: Colores.azul,
+                checkmarkColor: Colors.white,
                 labelStyle: TextStyle(
                   color: seleccionado ? Colors.white : Colors.black87,
                 ),
@@ -75,6 +76,7 @@ void mostrarFiltrosSenderos(
                 label: Text(e),
                 selected: seleccionado,
                 selectedColor: Colores.azul,
+                checkmarkColor: Colors.white,
                 labelStyle: TextStyle(
                   color: seleccionado ? Colors.white : Colors.black87,
                 ),
