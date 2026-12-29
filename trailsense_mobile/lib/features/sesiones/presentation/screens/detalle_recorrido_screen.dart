@@ -40,6 +40,7 @@ class DetalleRecorridoScreen extends GetView<DetalleRecorridoController> {
               child: Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
                 child: CircleAvatar(
+                  radius: 24,
                   backgroundColor: Colors.white,
                   child: IconButton(
                     tooltip: 'Atrás',

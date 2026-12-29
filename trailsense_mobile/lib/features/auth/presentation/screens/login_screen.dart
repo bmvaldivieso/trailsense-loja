@@ -172,13 +172,17 @@ class LoginScreen extends GetView<LoginController> {
                 ),
               ),
 
-              SizedBox(height: 12.h),
+              SizedBox(height: 2.h),
 
               // Enlace a recuperación de contraseña
               Align(
                 alignment: Alignment.centerRight,
-                child: GestureDetector(
-                  onTap: () => Get.toNamed('/forgot-password'),
+                child: TextButton(
+                  onPressed: () => Get.toNamed('/forgot-password'),
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(48, 48),
+                  ),
                   child: Text(
                     '¿Olvidaste tu contraseña?',
                     style: TextStyle(
@@ -190,7 +194,7 @@ class LoginScreen extends GetView<LoginController> {
                 ),
               ),
               
-              SizedBox(height: 16.h),
+              SizedBox(height: 2.h),
 
               // 7. Mensaje de Error Reactivo
               Obx(
@@ -251,14 +255,18 @@ class LoginScreen extends GetView<LoginController> {
                 ),
               ),
 
-              SizedBox(height: 32.h),
+              SizedBox(height: 18.h),
 
               // 9. Enlace hacia Registrarse
               Center(
-                child: GestureDetector(
-                  onTap: () {
+                child: TextButton(
+                  onPressed: () {
                     Get.toNamed('/register');
                   },
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,
+                    minimumSize: const Size(48, 48),
+                  ),
                   child: RichText(
                     text: TextSpan(
                       style: TextStyle(

@@ -85,23 +85,26 @@ class ReportesScreen extends GetView<ReportesController> {
                   children: [
                     Obx(() {
                       final bool vacio = controller.busqueda.value.isEmpty;
-                      return TextField(
-                        controller: controller.busquedaCtrl,
-                        onChanged: controller.actualizarBusqueda,
-                        textInputAction: TextInputAction.search,
-                        decoration: InputDecoration(
-                          prefixIcon: const Icon(Icons.search, color: Color(0xFF3B82F6)),
-                          suffixIcon: vacio
-                              ? null
-                              : IconButton(
-                                  icon: const Icon(Icons.close, color: Colors.grey),
-                                  tooltip: 'Limpiar búsqueda',
-                                  onPressed: controller.limpiarBusqueda,
-                                ),
-                          filled: true,
-                          fillColor: const Color(0xFFF0F2F5),
-                          contentPadding: EdgeInsets.symmetric(vertical: 0, horizontal: 12.w),
-                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(30.r), borderSide: BorderSide.none),
+                      return Semantics(
+                        label: 'Buscar reportes por tipo, descripción, fecha, autor o sendero',
+                        child: TextField(
+                          controller: controller.busquedaCtrl,
+                          onChanged: controller.actualizarBusqueda,
+                          textInputAction: TextInputAction.search,
+                          decoration: InputDecoration(
+                            prefixIcon: const Icon(Icons.search, color: Color(0xFF3B82F6)),
+                            suffixIcon: vacio
+                                ? null
+                                : IconButton(
+                                    icon: const Icon(Icons.close, color: Colors.grey),
+                                    tooltip: 'Limpiar búsqueda',
+                                    onPressed: controller.limpiarBusqueda,
+                                  ),
+                            filled: true,
+                            fillColor: const Color(0xFFF0F2F5),
+                            contentPadding: EdgeInsets.symmetric(vertical: 0, horizontal: 12.w),
+                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(30.r), borderSide: BorderSide.none),
+                          ),
                         ),
                       );
                     }),
@@ -110,12 +113,14 @@ class ReportesScreen extends GetView<ReportesController> {
                       left: 48,   // ancho reservado del prefixIcon
                       right: 16.w,
                       child: Obx(() => controller.busqueda.value.isEmpty
-                          ? IgnorePointer(
-                              child: MarqueeText(
-                                text: 'Busca por tipo, descripción, fecha (dd/mm/aaaa), autor o sendero',
-                                style: TextStyle(fontSize: 13.sp, color: Colors.grey),
-                                height: 18.h,
-                                umbral: 38,
+                          ? ExcludeSemantics(
+                              child: IgnorePointer(
+                                child: MarqueeText(
+                                  text: 'Busca por tipo, descripción, fecha (dd/mm/aaaa), autor o sendero',
+                                  style: TextStyle(fontSize: 13.sp, color: Colors.grey),
+                                  height: 18.h,
+                                  umbral: 38,
+                                ),
                               ),
                             )
                           : const SizedBox.shrink()),
@@ -150,12 +155,17 @@ class ReportesScreen extends GetView<ReportesController> {
                 Divider(height: 1.h),
 
                 Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8.h),
+                  padding: EdgeInsets.zero,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      GestureDetector(
-                        onTap: () => _mostrarFiltros(context),
+                      TextButton(
+                        onPressed: () => _mostrarFiltros(context),
+                        style: TextButton.styleFrom(
+                          foregroundColor: Colors.black87,
+                          padding: EdgeInsets.zero,
+                          minimumSize: const Size(48, 48),
+                        ),
                         child: const Row(children: [Text('Filtros', style: TextStyle(fontWeight: FontWeight.bold)), Icon(Icons.chevron_right, size: 18)]),
                       ),
                       Obx(() => controller.filtroCategoria.value.isNotEmpty
@@ -186,7 +196,7 @@ class ReportesScreen extends GetView<ReportesController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(cat.etiqueta, style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold)),
+                  Text(cat.etiqueta, semanticsLabel: '${cat.etiqueta}, reporte ${reporte.id}', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold)),
                   Text(reporte.senderoNombre, style: TextStyle(fontSize: 12.sp, color: Colors.grey[600])),
                   SizedBox(height: 2.h),
                   MarqueeText(                                   // NUEVO
@@ -199,7 +209,7 @@ class ReportesScreen extends GetView<ReportesController> {
               ),
             ),
             IconButton(
-              tooltip: 'Ver detalle del reporte de ${reporte.senderoNombre}',
+              tooltip: 'Ver detalle del reporte ${reporte.id}, ${reporte.senderoNombre}',
               icon: const Icon(Icons.chevron_right, color: Colors.black54),
               onPressed: () => Get.toNamed('/detalle-reporte', arguments: reporte.id),
             ),

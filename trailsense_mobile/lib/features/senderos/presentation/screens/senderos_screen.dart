@@ -219,12 +219,17 @@ class SenderosScreen extends GetView<SenderosController> {
 
   Widget _buildBarraFiltros(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8.h),
+      padding: EdgeInsets.zero,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          GestureDetector(
-            onTap: () => mostrarFiltrosSenderos(context, controller),
+          TextButton(
+            onPressed: () => mostrarFiltrosSenderos(context, controller),
+            style: TextButton.styleFrom(
+              foregroundColor: Colors.black87,
+              padding: EdgeInsets.zero,
+              minimumSize: const Size(48, 48),
+            ),
             child: const Row(
               children: [
                 Text('Filtros', style: TextStyle(fontWeight: FontWeight.bold)),

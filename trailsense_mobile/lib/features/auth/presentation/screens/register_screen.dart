@@ -140,32 +140,40 @@ class RegisterScreen extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(height: 32.h),
+              SizedBox(height: 16.h),
 
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    '¿Ya tienes cuenta? ',
-                    style: TextStyle(
-                      fontSize: 15.sp,
-                      color: Colors.black87,
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      Get.offAllNamed('/login');
-                    },
-                    child: Text(
-                      'Iniciar Sesión',
+              SizedBox(
+                width: double.infinity,
+                child: Wrap(
+                  alignment: WrapAlignment.center,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      '¿Ya tienes cuenta? ',
                       style: TextStyle(
                         fontSize: 15.sp,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFFCC0000),
+                        color: Colors.black87,
                       ),
                     ),
-                  ),
-                ],
+                    TextButton(
+                      onPressed: () {
+                        Get.offAllNamed('/login');
+                      },
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        minimumSize: const Size(48, 48),
+                      ),
+                      child: Text(
+                        'Iniciar Sesión',
+                        style: TextStyle(
+                          fontSize: 15.sp,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFFCC0000),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
 
               const Spacer(),

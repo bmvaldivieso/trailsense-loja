@@ -48,6 +48,7 @@ class DetalleNotificacionScreen extends GetView<DetalleNotificacionController> {
                         child: Row(
                           children: [
                             CircleAvatar(
+                              radius: 24,
                               backgroundColor: Colors.white,
                               child: IconButton(tooltip: 'Atrás', icon: const Icon(Icons.arrow_back, color: Colors.black, size: 20), onPressed: () => Get.back()),
                             ),

@@ -183,7 +183,7 @@ class CrearReporteScreen extends GetView<CrearReporteController> {
 
   Widget _buildCategorias() {
     return Container(
-      padding: EdgeInsets.all(15.w),
+      padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 6.h),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15.r)),
       child: Column(
         children: categoriasReporte.map((cat) => Obx(() => _buildOpcionCategoria(cat))).toList(),
@@ -193,26 +193,37 @@ class CrearReporteScreen extends GetView<CrearReporteController> {
 
   Widget _buildOpcionCategoria(CategoriaReporte cat) {
     final bool seleccionada = controller.categoriaSeleccionada.value == cat.valor;
-    return Padding(
-      padding: EdgeInsets.only(bottom: 12.h),
-      child: GestureDetector(
-        onTap: () => controller.seleccionarCategoria(cat.valor),
-        child: Row(
-          children: [
-            Icon(cat.icono, color: cat.color, size: 20.r),
-            SizedBox(width: 10.w),
-            Expanded(child: Text(cat.etiqueta, style: TextStyle(fontSize: 14.sp))),
-            Container(
-              width: 20.w, height: 20.w,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: seleccionada ? _colorPrincipal : Colors.grey, width: 2),
-              ),
-              child: seleccionada
-                  ? Center(child: Container(width: 10.w, height: 10.w, decoration: const BoxDecoration(shape: BoxShape.circle, color: _colorPrincipal)))
-                  : null,
+    // Fila de al menos 48 dp; el lector la anuncia como opción marcada o no marcada
+    return Semantics(
+      checked: seleccionada,
+      inMutuallyExclusiveGroup: true,
+      label: cat.etiqueta,
+      excludeSemantics: true,
+      onTap: () => controller.seleccionarCategoria(cat.valor),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () => controller.seleccionarCategoria(cat.valor),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Row(
+              children: [
+                Icon(cat.icono, color: cat.color, size: 20.r),
+                SizedBox(width: 10.w),
+                Expanded(child: Text(cat.etiqueta, style: TextStyle(fontSize: 14.sp))),
+                Container(
+                  width: 20.w, height: 20.w,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: seleccionada ? _colorPrincipal : Colors.grey, width: 2),
+                  ),
+                  child: seleccionada
+                      ? Center(child: Container(width: 10.w, height: 10.w, decoration: const BoxDecoration(shape: BoxShape.circle, color: _colorPrincipal)))
+                      : null,
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

@@ -75,6 +75,7 @@ class DetalleSenderoScreen extends GetView<DetalleSenderoController> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       CircleAvatar(
+                        radius: 24,
                         backgroundColor: Colors.white,
                         child: IconButton(
                           tooltip: 'Atrás',

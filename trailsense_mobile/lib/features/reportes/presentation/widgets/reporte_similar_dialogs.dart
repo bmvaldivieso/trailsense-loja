@@ -160,7 +160,6 @@ class _TarjetaSimilar extends StatelessWidget {
                 style: OutlinedButton.styleFrom(
                   foregroundColor: const Color(0xFF3B82F6),
                   side: const BorderSide(color: Color(0xFF3B82F6)),
-                  visualDensity: VisualDensity.compact,
                   padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                 ),
@@ -172,7 +171,6 @@ class _TarjetaSimilar extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF3B82F6),
                   elevation: 0,
-                  visualDensity: VisualDensity.compact,
                   padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                 ),

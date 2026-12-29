@@ -248,7 +248,7 @@ class EditarPerfilScreen extends GetView<PerfilController> {
             style: TextStyle(fontSize: 16.sp, color: Colors.black87),
             decoration: const InputDecoration(
               isDense: true,
-              contentPadding: EdgeInsets.symmetric(vertical: 6),
+              contentPadding: EdgeInsets.symmetric(vertical: 14),
               enabledBorder: UnderlineInputBorder(
                 borderSide: BorderSide(color: Colors.black38),
               ),
@@ -316,7 +316,7 @@ class EditarPerfilScreen extends GetView<PerfilController> {
           decoration: const InputDecoration(
             isDense: true,
             counterText: '',
-            contentPadding: EdgeInsets.symmetric(vertical: 6),
+            contentPadding: EdgeInsets.symmetric(vertical: 14),
             enabledBorder: UnderlineInputBorder(
               borderSide: BorderSide(color: Colors.black38),
             ),

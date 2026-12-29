@@ -426,7 +426,6 @@ class _FilaRequisito extends StatelessWidget {
               onPressed: habilitado ? onTap : null,
               style: TextButton.styleFrom(
                 foregroundColor: const Color(0xFF3B82F6),
-                visualDensity: VisualDensity.compact,
               ),
               child: Text(accion, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold)),
             ),

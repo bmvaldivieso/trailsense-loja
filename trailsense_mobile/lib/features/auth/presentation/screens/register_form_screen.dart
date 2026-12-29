@@ -196,8 +196,9 @@ class RegisterFormScreen extends GetView<RegisterController> {
                 // LOGIN
                 // =========================================================
                 Center(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
+                  child: Wrap(
+                    alignment: WrapAlignment.center,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
                         '¿Ya tienes cuenta? ',
@@ -206,10 +207,14 @@ class RegisterFormScreen extends GetView<RegisterController> {
                           color: Colors.black87,
                         ),
                       ),
-                      GestureDetector(
-                        onTap: () {
+                      TextButton(
+                        onPressed: () {
                           Get.offAllNamed('/login');
                         },
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          minimumSize: const Size(48, 48),
+                        ),
                         child: Text(
                           'Iniciar Sesión',
                           style: TextStyle(
