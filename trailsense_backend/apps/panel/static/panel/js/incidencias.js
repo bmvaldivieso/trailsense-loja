@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     search: "Buscar:",
                     lengthMenu: "Mostrar _MENU_ registros",
                     info: "Mostrando _START_ a _END_ de _TOTAL_ registros",
-                    paginate: { previous: "Anterior", next: "Siguiente" },
+                    paginate: { previous: "Anterior", next: "Siguiente" }, aria: { paginate: { previous: 'Anterior', next: 'Siguiente' } },
                     zeroRecords: "No se encontraron incidencias",
                 },
             });

@@ -17,6 +17,7 @@ body {
 
 .profile-sendero-img { width: 130px; height: 130px; object-fit: cover; }
 .edit-img-btn { width: 32px; height: 32px; border: 2px solid white; padding: 0 !important; display: flex; align-items: center; justify-content: center; line-height: 1; }
+.edit-img-btn:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 
 .form-control-pill {
     border-radius: 12px;
@@ -47,5 +48,6 @@ body {
 
 /* Desplaza el círculo de la imagen un poco a la derecha */
 .profile-sendero-wrapper {
-    margin-left: 70px;
+    /* se reduce si la columna es angosta, para no tapar los campos */
+    margin-left: clamp(0px, calc(100% - 140px), 70px);
 }

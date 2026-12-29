@@ -87,6 +87,7 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
         `;
         div.appendChild(scrollDiv);
+        div.querySelector(`#${inputId}`).setAttribute('aria-label', `Buscar recorridos de ${usuario.usuario_nombre}`);
 
         div.querySelector(`#${inputId}`).addEventListener('input', function () {
             const filtro = this.value.trim().toLowerCase();
@@ -184,7 +185,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div id="mapaDetalleRecorrido" class="mapa-detalle-recorrido rounded-4 mb-3"></div>
 
             <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
-                <img src="${data.usuario_foto || IMG_AVATAR_DEFAULT}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+                <img src="${data.usuario_foto || IMG_AVATAR_DEFAULT}" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
                 <div class="fw-bold">${data.usuario_nombre}</div>
             </div>
 

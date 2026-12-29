@@ -5,6 +5,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const contBanner = document.getElementById('heroBannerSendero');     // solo existe al editar
     if (!input || !circulo) return;
 
+    const boton = document.getElementById('btnImagenPortada');
+    if (boton) boton.addEventListener('click', () => input.click());
+
     // Estado original, para restaurar si el usuario cancela la selección
     const srcCirculoOriginal = circulo.getAttribute('src');
     const srcBannerOriginal = banner ? banner.getAttribute('src') : '';

@@ -41,12 +41,10 @@
                     <div class="position-relative d-inline-block profile-sendero-wrapper">
                         <img id="imgCirculo" src="{% if sendero and sendero.imagen_portada %}{{ sendero.imagen_portada.url }}{% else %}https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=300&q=80{% endif %}"
                             alt="Portada" class="rounded-circle profile-sendero-img shadow-sm">
-                        <label for="inputImagenPortada" class="btn btn-primary rounded-circle position-absolute bottom-0 end-0 p-2 edit-img-btn"
-                            style="cursor:pointer;">
+                        <button type="button" id="btnImagenPortada" class="btn btn-primary rounded-circle position-absolute bottom-0 end-0 p-2 edit-img-btn" aria-label="Cambiar imagen de portada">
                             <i class="bi bi-pencil-fill fs-6" aria-hidden="true"></i>
-                            <span class="visually-hidden">Cambiar imagen de portada</span>
-                            <input type="file" id="inputImagenPortada" name="imagen_portada" accept="image/*" hidden>
-                        </label>
+                        </button>
+                        <input type="file" id="inputImagenPortada" aria-label="Archivo de imagen de portada" name="imagen_portada" accept="image/*" hidden>
                     </div>
                 </div>
 

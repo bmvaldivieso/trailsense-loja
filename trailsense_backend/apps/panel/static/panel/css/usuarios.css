@@ -20,6 +20,7 @@
 .overlay-detalle { position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 1040; }
 .detalle-header-accent { width: 70px; height: 4px; background-color: #3b82f6; border-radius: 4px; margin: 0 auto; }
 
+.btn-camara-perfil:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
 .btn-camara-perfil {
     width: 34px;
     height: 34px;

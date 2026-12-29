@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
     const IMG_PLACEHOLDER = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png';
+    const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
     const sidebar = document.getElementById('sidebarDetalleAdmin');
     const overlay = document.getElementById('overlayDetalleAdmin');
@@ -19,11 +20,11 @@ document.addEventListener('DOMContentLoaded', function () {
             search: "Buscar:",
             lengthMenu: "Mostrar _MENU_ registros",
             info: "Mostrando _START_ a _END_ de _TOTAL_ registros",
-            paginate: { previous: "Anterior", next: "Siguiente" },
+            paginate: { previous: "Anterior", next: "Siguiente" }, aria: { paginate: { previous: 'Anterior', next: 'Siguiente' } },
             zeroRecords: "No se encontraron administradores",
         },
         columns: [
-            { data: 'foto', render: foto => `<img src="${foto || IMG_PLACEHOLDER}" class="foto-tabla">` },
+            { data: 'foto', render: (foto, tipo, admin) => `<img src="${foto || IMG_PLACEHOLDER}" alt="Foto de ${esc(admin.nombre)}" class="foto-tabla">` },
             { data: 'nombre' },
             { data: 'total_notificaciones' },
             { data: 'total_senderos' },
@@ -86,40 +87,40 @@ document.addEventListener('DOMContentLoaded', function () {
         contenido.innerHTML = `
             <div class="text-center mb-3">
                 <div class="position-relative d-inline-block">
-                    <img id="previewFotoAdmin" src="${a.foto || IMG_PLACEHOLDER}" class="foto-perfil-detalle">
-                    <label class="btn btn-primary btn-camara-perfil position-absolute bottom-0 end-0" style="cursor:pointer;">
-                        <i class="bi bi-camera-fill"></i>
-                        <input type="file" id="inputFotoAdmin" accept="image/*" hidden>
-                    </label>
+                    <img id="previewFotoAdmin" alt="Foto de perfil" src="${a.foto || IMG_PLACEHOLDER}" class="foto-perfil-detalle">
+                    <button type="button" class="btn btn-primary btn-camara-perfil position-absolute bottom-0 end-0" aria-label="Cambiar foto de perfil">
+                        <i class="bi bi-camera-fill" aria-hidden="true"></i>
+                    </button>
+                    <input type="file" id="inputFotoAdmin" aria-label="Archivo de foto de perfil" accept="image/*" hidden>
                 </div>
             </div>
-            <label class="form-label small fw-semibold">Nombres</label>
+            <label for="fAdminNombre" class="form-label small fw-semibold">Nombres</label>
             <input type="text" id="fAdminNombre" class="form-control form-control-pill mb-2" value="${a.first_name || ''}">
-            <label class="form-label small fw-semibold">Apellidos</label>
+            <label for="fAdminApellido" class="form-label small fw-semibold">Apellidos</label>
             <input type="text" id="fAdminApellido" class="form-control form-control-pill mb-2" value="${a.last_name || ''}">
-            <label class="form-label small fw-semibold">Correo</label>
+            <label for="fAdminCorreo" class="form-label small fw-semibold">Correo</label>
             <input type="email" id="fAdminCorreo" class="form-control form-control-pill mb-2" value="${a.email || ''}" ${adminActualId ? 'readonly' : ''}>
             ${!adminActualId ? `
-            <label class="form-label small fw-semibold">Contraseña</label>
+            <label for="fAdminPassword" class="form-label small fw-semibold">Contraseña</label>
             <input type="password" id="fAdminPassword" class="form-control form-control-pill mb-2" placeholder="Mínimo 8 caracteres">` : ''}
-            <label class="form-label small fw-semibold">Rol</label>
-            <input type="text" class="form-control form-control-pill mb-2" value="Administrador" readonly disabled>
-            <label class="form-label small fw-semibold">Fecha Registro</label>
-            <input type="text" class="form-control form-control-pill mb-2" value="${a.fecha_registro || 'Se asigna al crear'}" readonly disabled>
-            <label class="form-label small fw-semibold">Activo</label>
+            <label for="fAdminRol" class="form-label small fw-semibold">Rol</label>
+            <input type="text" id="fAdminRol" class="form-control form-control-pill mb-2" value="Administrador" readonly disabled>
+            <label for="fAdminFecha" class="form-label small fw-semibold">Fecha Registro</label>
+            <input type="text" id="fAdminFecha" class="form-control form-control-pill mb-2" value="${a.fecha_registro || 'Se asigna al crear'}" readonly disabled>
+            <label for="fAdminActivo" class="form-label small fw-semibold">Activo</label>
             <select id="fAdminActivo" class="form-select form-control-pill mb-2">
                 <option value="true" ${a.is_active !== false ? 'selected' : ''}>Sí</option>
                 <option value="false" ${a.is_active === false ? 'selected' : ''}>No</option>
             </select>
-            <label class="form-label small fw-semibold">Permiso Senderos</label>
+            <label for="fAdminPermisoSenderos" class="form-label small fw-semibold">Permiso Senderos</label>
             <select id="fAdminPermisoSenderos" class="form-select form-control-pill mb-2">
                 <option value="true" ${a.is_staff ? 'selected' : ''}>Sí</option>
                 <option value="false" ${!a.is_staff ? 'selected' : ''}>No</option>
             </select>
-            <label class="form-label small fw-semibold">Cedula</label>
+            <label for="fAdminCedula" class="form-label small fw-semibold">Cedula</label>
             <input type="text" id="fAdminCedula" class="form-control form-control-pill mb-2" value="${a.cedula || ''}">
-            <label class="form-label small fw-semibold">Reputacion</label>
-            <input type="text" class="form-control form-control-pill mb-3" value="${a.reputacion_score ?? 0}" readonly disabled>
+            <label for="fAdminReputacion" class="form-label small fw-semibold">Reputacion</label>
+            <input type="text" id="fAdminReputacion" class="form-control form-control-pill mb-3" value="${a.reputacion_score ?? 0}" readonly disabled>
             <div class="d-flex gap-2">
                 ${adminActualId ? `<button type="button" id="btnEliminarAdmin" class="btn btn-eliminar rounded-pill flex-fill">Eliminar</button>` : ''}
                 <button type="button" id="btnGuardarAdmin" class="btn btn-primary rounded-pill flex-fill">Guardar</button>
@@ -129,6 +130,7 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('btnGuardarAdmin').addEventListener('click', guardarAdmin);
         const btnEliminar = document.getElementById('btnEliminarAdmin');
         if (btnEliminar) btnEliminar.addEventListener('click', eliminarAdmin);
+        contenido.querySelector('.btn-camara-perfil').addEventListener('click', () => document.getElementById('inputFotoAdmin').click());
         document.getElementById('inputFotoAdmin').addEventListener('change', function (e) {
             const file = e.target.files[0];
             if (file) document.getElementById('previewFotoAdmin').src = URL.createObjectURL(file);

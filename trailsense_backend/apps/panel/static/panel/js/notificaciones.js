@@ -76,29 +76,30 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="notif-preview mb-3">
                 <img id="imgPreviewNotif" src="${esc(n && n.imagen ? n.imagen : '')}" class="${n && n.imagen ? '' : 'd-none'}" alt="">
                 <div id="vacioPreviewNotif" class="notif-preview-vacio ${n && n.imagen ? 'd-none' : ''}"><i class="bi bi-image"></i></div>
-                <label class="btn-camara-notif"><i class="bi bi-camera-fill"></i><input type="file" id="inputImagenNotif" accept="image/*" hidden></label>
+                <button type="button" class="btn-camara-notif" aria-label="Adjuntar imagen"><i class="bi bi-camera-fill" aria-hidden="true"></i></button>
+                <input type="file" id="inputImagenNotif" aria-label="Archivo de imagen adjunta" accept="image/*" hidden>
             </div>
             <div class="small text-muted mb-3">La imagen es opcional.</div>
 
-            <label class="form-label small fw-semibold">Título</label>
+            <label for="fNotifTitulo" class="form-label small fw-semibold">Título</label>
             <input type="text" id="fNotifTitulo" maxlength="120" class="form-control form-control-pill mb-3" placeholder="Agregar título" value="${esc(n ? n.titulo : '')}">
 
-            <label class="form-label small fw-semibold">Mensaje</label>
+            <label for="fNotifMensaje" class="form-label small fw-semibold">Mensaje</label>
             <textarea id="fNotifMensaje" maxlength="1000" rows="4" class="form-control form-control-pill mb-3" placeholder="Escribe el mensaje para los senderistas">${esc(n ? n.mensaje : '')}</textarea>
 
-            <label class="form-label small fw-semibold d-block">Tipo</label>
-            <div class="mb-2">${tipos}</div>
+            <span id="etqTipoNotif" class="form-label small fw-semibold d-block">Tipo</span>
+            <div class="mb-2" role="group" aria-labelledby="etqTipoNotif">${tipos}</div>
 
-            <label class="form-label small fw-semibold d-block">Destinatarios</label>
-            <div class="d-flex gap-3 mb-2">
+            <span id="etqDestinoNotif" class="form-label small fw-semibold d-block">Destinatarios</span>
+            <div class="d-flex gap-3 mb-2" role="group" aria-labelledby="etqDestinoNotif">
                 <div class="form-check"><input class="form-check-input" type="radio" name="destinoNotif" id="destTodos" value="todos" ${paraUno ? '' : 'checked'}><label class="form-check-label small" for="destTodos">Todos los senderistas</label></div>
                 <div class="form-check"><input class="form-check-input" type="radio" name="destinoNotif" id="destUno" value="usuario" ${paraUno ? 'checked' : ''}><label class="form-check-label small" for="destUno">Un senderista</label></div>
             </div>
-            <select id="fNotifDestinatario" class="form-select form-control-pill mb-3 ${paraUno ? '' : 'd-none'}">
+            <select id="fNotifDestinatario" aria-label="Senderista destinatario" class="form-select form-control-pill mb-3 ${paraUno ? '' : 'd-none'}">
                 <option value="">Selecciona un senderista...</option>${optSenderistas}
             </select>
 
-            <label class="form-label small fw-semibold">Sendero relacionado (opcional)</label>
+            <label for="fNotifSendero" class="form-label small fw-semibold">Sendero relacionado (opcional)</label>
             <select id="fNotifSendero" class="form-select form-control-pill mb-4"><option value="">Ninguno</option>${optSenderos}</select>
 
             <div class="d-flex gap-2">
@@ -108,6 +109,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         contenido.querySelectorAll('input[name="destinoNotif"]').forEach(r =>
             r.addEventListener('change', () => document.getElementById('fNotifDestinatario').classList.toggle('d-none', r.value !== 'usuario' || !r.checked)));
+
+        contenido.querySelector('.btn-camara-notif').addEventListener('click', () => document.getElementById('inputImagenNotif').click());
 
         document.getElementById('inputImagenNotif').addEventListener('change', function () {
             const f = this.files[0];

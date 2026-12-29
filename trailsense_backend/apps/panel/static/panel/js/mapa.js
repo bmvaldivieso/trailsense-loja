@@ -159,7 +159,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function selectHtml(clave, opciones, valor) {
-        return `<select class="form-select form-select-sm" data-filtro="${clave}">` +
+        const nombre = { estado: 'estado', categoria: 'categoría', vinculo: 'vínculo' }[clave];
+        return `<select class="form-select form-select-sm" data-filtro="${clave}" aria-label="Filtrar por ${nombre}">` +
             opciones.map(([v, t]) => `<option value="${v}" ${v === valor ? 'selected' : ''}>${esc(t)}</option>`).join('') + '</select>';
     }
 
@@ -175,7 +176,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <input type="checkbox" data-filtro="solo" ${f.solo ? 'checked' : ''}> Solo el seleccionado
                 </label>`;
         }
-        contFiltros.innerHTML = `<input type="text" class="form-control form-control-sm" data-filtro="q" placeholder="${marcador}" value="${esc(f.q)}">${extra}`;
+        contFiltros.innerHTML = `<input type="text" class="form-control form-control-sm" data-filtro="q" placeholder="${marcador}" aria-label="${marcador.replace('...', '')}" value="${esc(f.q)}">${extra}`;
     }
 
     contFiltros.addEventListener('input', e => {

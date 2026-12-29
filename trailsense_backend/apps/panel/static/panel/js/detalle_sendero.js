@@ -202,7 +202,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (typeof flatpickr !== 'undefined') {
         const configHora = { enableTime: true, noCalendar: true, dateFormat: 'H:i', altInput: true, altFormat: 'h:i K', time_24hr: false };
-        flatpickr('#horarioApertura', configHora);
-        flatpickr('#horarioCierre', configHora);
+        ['horarioApertura', 'horarioCierre'].forEach(id => {
+            const fp = flatpickr('#' + id, configHora);
+            // flatpickr muestra un campo nuevo: se le pasa la etiqueta del original
+            const visible = fp.altInput || fp.mobileInput;
+            const etiqueta = document.querySelector(`label[for="${id}"]`);
+            if (visible && etiqueta) {
+                visible.id = id + 'Visible';
+                etiqueta.htmlFor = visible.id;
+            }
+        });
     }
 });

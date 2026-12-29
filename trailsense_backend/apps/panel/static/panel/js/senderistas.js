@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
     const IMG_PLACEHOLDER = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png';
+    const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const sidebar = document.getElementById('sidebarDetalleSenderista');
     const overlay = document.getElementById('overlayDetalleSenderista');
     const contenido = document.getElementById('contenidoDetalleSenderista');
@@ -18,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
             data.senderistas.forEach(s => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td><img src="${s.foto || IMG_PLACEHOLDER}" class="foto-tabla"></td>
+                    <td><img src="${s.foto || IMG_PLACEHOLDER}" alt="Foto de ${esc(s.nombre)}" class="foto-tabla"></td>
                     <td>${s.nombre}</td>
                     <td>${s.total_reportes}</td>
                     <td>${s.total_recorridos}</td>
@@ -29,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             const tabla = $('#tablaSenderistas').DataTable({
-                language: { search: "Buscar:", lengthMenu: "Mostrar _MENU_ registros", info: "Mostrando _START_ a _END_", paginate: { previous: "Anterior", next: "Siguiente" }, zeroRecords: "Sin resultados" },
+                language: { search: "Buscar:", lengthMenu: "Mostrar _MENU_ registros", info: "Mostrando _START_ a _END_", paginate: { previous: "Anterior", next: "Siguiente" }, aria: { paginate: { previous: 'Anterior', next: 'Siguiente' } }, zeroRecords: "Sin resultados" },
             });
             resaltarDesdeUrl(tabla, data.senderistas);
         })
@@ -63,23 +64,23 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(r => r.json())
             .then(s => {
                 contenido.innerHTML = `
-                    <div class="text-center mb-3"><img src="${s.foto || IMG_PLACEHOLDER}" class="foto-perfil-detalle"></div>
-                    <label class="form-label small fw-semibold">Nombres</label>
-                    <input type="text" class="form-control form-control-pill mb-2" value="${s.nombre || ''}" readonly disabled>
-                    <label class="form-label small fw-semibold">Apellidos</label>
-                    <input type="text" class="form-control form-control-pill mb-2" value="${s.apellido || ''}" readonly disabled>
-                    <label class="form-label small fw-semibold">Correo</label>
-                    <input type="text" class="form-control form-control-pill mb-2" value="${s.email}" readonly disabled>
-                    <label class="form-label small fw-semibold">Fecha Registro</label>
-                    <input type="text" class="form-control form-control-pill mb-2" value="${s.fecha_registro}" readonly disabled>
-                    <label class="form-label small fw-semibold">Activo</label>
-                    <input type="text" class="form-control form-control-pill mb-2" value="${s.is_active ? 'Sí' : 'No'}" readonly disabled>
-                    <label class="form-label small fw-semibold">Cedula</label>
-                    <input type="text" class="form-control form-control-pill mb-2" value="${s.cedula || 'No registrada'}" readonly disabled>
-                    <label class="form-label small fw-semibold">Kilómetros recorridos</label>
-                    <input type="text" class="form-control form-control-pill mb-2" value="${s.kilometros_recorridos} km" readonly disabled>
-                    <label class="form-label small fw-semibold">Reputacion</label>
-                    <input type="text" class="form-control form-control-pill mb-3" value="${s.reputacion_score}" readonly disabled>
+                    <div class="text-center mb-3"><img src="${s.foto || IMG_PLACEHOLDER}" alt="Foto de perfil" class="foto-perfil-detalle"></div>
+                    <label for="fSendNombre" class="form-label small fw-semibold">Nombres</label>
+                    <input type="text" id="fSendNombre" class="form-control form-control-pill mb-2" value="${s.nombre || ''}" readonly disabled>
+                    <label for="fSendApellido" class="form-label small fw-semibold">Apellidos</label>
+                    <input type="text" id="fSendApellido" class="form-control form-control-pill mb-2" value="${s.apellido || ''}" readonly disabled>
+                    <label for="fSendCorreo" class="form-label small fw-semibold">Correo</label>
+                    <input type="text" id="fSendCorreo" class="form-control form-control-pill mb-2" value="${s.email}" readonly disabled>
+                    <label for="fSendFecha" class="form-label small fw-semibold">Fecha Registro</label>
+                    <input type="text" id="fSendFecha" class="form-control form-control-pill mb-2" value="${s.fecha_registro}" readonly disabled>
+                    <label for="fSendActivo" class="form-label small fw-semibold">Activo</label>
+                    <input type="text" id="fSendActivo" class="form-control form-control-pill mb-2" value="${s.is_active ? 'Sí' : 'No'}" readonly disabled>
+                    <label for="fSendCedula" class="form-label small fw-semibold">Cedula</label>
+                    <input type="text" id="fSendCedula" class="form-control form-control-pill mb-2" value="${s.cedula || 'No registrada'}" readonly disabled>
+                    <label for="fSendKm" class="form-label small fw-semibold">Kilómetros recorridos</label>
+                    <input type="text" id="fSendKm" class="form-control form-control-pill mb-2" value="${s.kilometros_recorridos} km" readonly disabled>
+                    <label for="fSendReputacion" class="form-label small fw-semibold">Reputacion</label>
+                    <input type="text" id="fSendReputacion" class="form-control form-control-pill mb-3" value="${s.reputacion_score}" readonly disabled>
                     <button type="button" class="btn btn-primary rounded-pill w-100 btn-cerrar-detalle-senderista">Cerrar</button>
                 `;
             })
