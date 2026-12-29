@@ -19,9 +19,9 @@
 
     <div class="p-4 p-md-5">
         <div class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom">
-            <h5 class="fw-bold text-primary mb-0">
+            <h2 class="h5 fw-bold text-primary mb-0">
                 {% if sendero %}Editar {{ sendero.nombre }}{% else %}Nuevo Sendero{% endif %}
-            </h5>
+            </h2>
             {% if sendero %}
             <form method="post" action="{% url 'panel:sendero-eliminar' sendero.pk %}"
                 onsubmit="return confirm('¿Eliminar este sendero permanentemente?');">

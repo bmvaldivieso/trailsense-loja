@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!btn) return;
         const a = JSON.parse(btn.dataset.json);
         tarjeta.innerHTML = `
-            <h5 class="fw-bold mb-3">${a.tipo_display}</h5>
+            <h2 class="h5 fw-bold mb-3">${a.tipo_display}</h2>
             <p class="mb-1"><strong>Usuario:</strong> ${a.usuario_nombre}</p>
             <p class="mb-1"><strong>Fecha y hora:</strong> ${a.fecha}</p>
             <p class="mb-3"><strong>Detalle:</strong> ${a.descripcion || 'Sin detalle adicional'}</p>

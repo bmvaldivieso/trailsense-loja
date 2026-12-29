@@ -9,7 +9,7 @@
 <div class="row g-3 mb-4">
     <div class="col-12 col-lg-7">
         <div class="card-dash h-100">
-            <h6 class="titulo-seccion">Aportes de los Senderistas</h6>
+            <h2 class="titulo-seccion">Aportes de los Senderistas</h2>
             <div class="row g-3">
                 <div class="col-12 col-md-6">
                     <div class="bloque-sensado">
@@ -30,7 +30,7 @@
     </div>
     <div class="col-12 col-lg-5">
         <div class="card-dash h-100">
-            <h6 class="titulo-seccion">Indicadores de la Comunidad</h6>
+            <h2 class="titulo-seccion">Indicadores de la Comunidad</h2>
             <div id="listaComunidad"></div>
         </div>
     </div>
@@ -41,16 +41,16 @@
     <div class="col-12 col-lg-8 d-flex flex-column">
         <div class="d-flex justify-content-between align-items-center mb-2">
             {% if es_superusuario %}
-            <h6 class="titulo-seccion mb-0">Incidencias</h6>
+            <h2 class="titulo-seccion mb-0">Incidencias</h2>
             {% else %}
-            <h6 class="titulo-seccion mb-0">Senderos</h6>
+            <h2 class="titulo-seccion mb-0">Senderos</h2>
             <a href="{{ url_senderos }}" class="small fw-semibold text-dark text-decoration-none">Ver Todo</a>
             {% endif %}
         </div>
         <div class="row g-3 flex-grow-1" id="{% if es_superusuario %}listaIncidenciasRecientes{% else %}listaSenderosDestacados{% endif %}"></div>
     </div>
     <div class="col-12 col-lg-4">
-        <h6 class="titulo-seccion">{% if es_superusuario %}Actividad Reciente Admins{% else %}Actividad Reciente{% endif %}</h6>
+        <h2 class="titulo-seccion">{% if es_superusuario %}Actividad Reciente Admins{% else %}Actividad Reciente{% endif %}</h2>
         <div class="card-dash" id="listaActividad"></div>
     </div>
 </div>
@@ -58,11 +58,11 @@
 <!-- Actividad semanal + categorías -->
 <div class="row g-3 mb-4">
     <div class="col-12 col-lg-8">
-        <h6 class="titulo-seccion">Actividad Semanal</h6>
+        <h2 class="titulo-seccion">Actividad Semanal</h2>
         <div class="card-dash"><div class="grafico-contenedor"><canvas id="graficoSemanal"></canvas></div></div>
     </div>
     <div class="col-12 col-lg-4">
-        <h6 class="titulo-seccion">Estadísticas de Incidencias</h6>
+        <h2 class="titulo-seccion">Estadísticas de Incidencias</h2>
         <div class="card-dash"><div class="grafico-contenedor"><canvas id="graficoCategorias"></canvas></div></div>
     </div>
 </div>
@@ -77,7 +77,7 @@
         {% endif %}
     </div>
     <div class="col-12 col-lg-7">
-        <h6 class="titulo-seccion">Historial de balance de Incidencias</h6>
+        <h2 class="titulo-seccion">Historial de balance de Incidencias</h2>
         <div class="card-dash"><div class="grafico-contenedor"><canvas id="graficoBalance"></canvas></div></div>
     </div>
 </div>
@@ -89,7 +89,7 @@
         {% include "panel/partials/dashboard_carrusel.html" with cid="carruselSenderistas" titulo="Senderistas" %}
     </div>
     <div class="col-12 col-lg-7">
-        <h6 class="titulo-seccion">Actividad Reciente Senderistas</h6>
+        <h2 class="titulo-seccion">Actividad Reciente Senderistas</h2>
         <div class="card-dash" id="listaActividadSenderistas"></div>
     </div>
 </div>
@@ -98,11 +98,11 @@
 <!-- Tendencias de uso (indicador pedido por el director de tesis) -->
 <div class="row g-3 mb-4">
     <div class="col-12 col-lg-6">
-        <h6 class="titulo-seccion">Nuevos Senderistas por Mes</h6>
+        <h2 class="titulo-seccion">Nuevos Senderistas por Mes</h2>
         <div class="card-dash"><div class="grafico-contenedor"><canvas id="graficoRegistros"></canvas></div></div>
     </div>
     <div class="col-12 col-lg-6">
-        <h6 class="titulo-seccion">Actividad de Senderismo por Mes</h6>
+        <h2 class="titulo-seccion">Actividad de Senderismo por Mes</h2>
         <div class="card-dash"><div class="grafico-contenedor"><canvas id="graficoRecorridos"></canvas></div></div>
     </div>
 </div>
@@ -110,11 +110,11 @@
 <!-- Salud de senderos + sin actividad reciente -->
 <div class="row g-3 mb-4">
     <div class="col-12 col-lg-4">
-        <h6 class="titulo-seccion">Estado de los Senderos</h6>
+        <h2 class="titulo-seccion">Estado de los Senderos</h2>
         <div class="card-dash"><div class="grafico-contenedor"><canvas id="graficoSalud"></canvas></div></div>
     </div>
     <div class="col-12 col-lg-8">
-        <h6 class="titulo-seccion">Recorridos sin Señal GPS</h6>
+        <h2 class="titulo-seccion">Recorridos sin Señal GPS</h2>
         <div class="card-dash">
             <div class="small text-muted mb-2">
                 Recorridos en curso sin puntos GPS recibidos en los últimos <strong id="umbralSinActividad">30</strong> min.
@@ -126,7 +126,7 @@
 </div>
 
 <!-- Mapa de calor -->
-<h6 class="titulo-seccion">Mapa de Calor de Incidencias</h6>
+<h2 class="titulo-seccion">Mapa de Calor de Incidencias</h2>
 <div class="small text-muted mb-2">Reportes no rechazados, representados como mapa de calor.</div>
 <div id="mapaCalor" class="mapa-calor mb-4"></div>
 

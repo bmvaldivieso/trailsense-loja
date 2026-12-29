@@ -191,7 +191,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="text-center mb-1">
                 <span class="badge-recorrido-numero">Recorrido #${data.numero_usuario ?? '—'}</span>
             </div>
-            <h5 class="fw-bold text-dark text-center mb-3">${nombreSendero}</h5>
+            <h2 class="h5 fw-bold text-dark text-center mb-3">${nombreSendero}</h2>
 
             <div class="stats-grid-detalle">
                 <div class="stat-item">

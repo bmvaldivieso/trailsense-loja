@@ -269,7 +269,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function renderDetalle(tipo, x) {
         if (tipo === 'senderos') {
             detalle.innerHTML = `
-                <h5 class="detalle-titulo">${esc(x.nombre)}</h5>
+                <h2 class="h5 detalle-titulo">${esc(x.nombre)}</h2>
                 <div class="d-flex gap-3 align-items-start">
                     <div class="metricas-detalle flex-grow-1">
                         ${metrica('bi-circle-fill', x.estado_display, COLOR_ESTADO_SENDERO[x.estado])}
@@ -289,7 +289,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         if (tipo === 'incidencias') {
             detalle.innerHTML = `
-                <h5 class="detalle-titulo">Incidencia ${x.id}</h5>
+                <h2 class="h5 detalle-titulo">Incidencia ${x.id}</h2>
                 <div class="metricas-detalle">
                     ${metrica('bi-tag-fill', x.categoria_display, COLOR_CATEGORIA[x.categoria])}
                     ${metrica('bi-circle-fill', x.estado_display, COLOR_ESTADO_REPORTE[x.estado])}
@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
         detalle.innerHTML = `
-            <h5 class="detalle-titulo">Recorrido #${x.numero_usuario ?? x.id}</h5>
+            <h2 class="h5 detalle-titulo">Recorrido #${x.numero_usuario ?? x.id}</h2>
             <div class="metricas-detalle">
                 ${metrica('bi-person', x.usuario_nombre)}
                 ${metrica('bi-signpost-split', x.sendero_nombre || 'Recorrido libre')}
