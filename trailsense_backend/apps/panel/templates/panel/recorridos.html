@@ -3,7 +3,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"/>
-<link rel="stylesheet" href="{% static 'panel/css/recorridos.css' %}">
+<link rel="stylesheet" href="{% static 'panel/css/recorridos.css' %}?v=5">
 {% endblock %}
 
 {% block content %}
@@ -38,5 +38,5 @@
 {% block extra_js %}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 <script>window.CARTO_API_KEY = "{{ carto_api_key }}";</script>
-<script src="{% static 'panel/js/recorridos.js' %}"></script>
+<script src="{% static 'panel/js/recorridos.js' %}?v=5"></script>
 {% endblock %}

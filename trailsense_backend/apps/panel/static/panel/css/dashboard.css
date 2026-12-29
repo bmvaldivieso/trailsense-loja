@@ -31,7 +31,8 @@
     border-radius: 20px; overflow: hidden;
     background: #fff; border: 1px solid #eef0f4; color: #1e2a44;
 }
-.sendero-card-dash.primero { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+.sendero-card-dash.primero { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+.sendero-card-dash.primero .opacity-75 { opacity: 1 !important; }
 
 .sendero-card-cuerpo { flex: 1 1 auto; display: flex; flex-direction: column; gap: 12px; padding: 14px; min-height: 0; }
 
@@ -51,7 +52,7 @@
 .carrusel-personas { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 8px; min-height: 110px; }
 .persona-item { flex: 0 0 96px; text-align: center; }
 .persona-item img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #eee; }
-.total-pill { background: #eef2f7; border-radius: 30px; padding: 8px 28px; font-weight: 700; color: #64748b; }
+.total-pill { background: #eef2f7; border-radius: 30px; padding: 8px 28px; font-weight: 700; color: #475569; }
 
 /* ---------- Sin señal GPS ---------- */
 .alerta-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; cursor: pointer; border-left: 4px solid #ef4444; background: #fef2f2; margin-bottom: 8px; }
@@ -64,12 +65,12 @@
 .btn-ayuda-flotante {
     position: fixed; bottom: 24px; right: 24px;
     width: 56px; height: 56px; border-radius: 50%; border: none;
-    background: #3b82f6; color: #fff; font-size: 1.5rem;
+    background: #2563eb; color: #fff; font-size: 1.5rem;
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 6px 18px rgba(59, 130, 246, 0.45);
     z-index: 1030;
 }
-.btn-ayuda-flotante:hover { background: #2563eb; }
+.btn-ayuda-flotante:hover { background: #1d4ed8; }
 
 .guia-dashboard h3 { font-size: 1rem; color: #1e2a44; font-weight: 700; margin-top: 18px; margin-bottom: 4px; }
 .guia-dashboard p { color: #475569; font-size: 0.93rem; line-height: 1.55; margin-bottom: 6px; }

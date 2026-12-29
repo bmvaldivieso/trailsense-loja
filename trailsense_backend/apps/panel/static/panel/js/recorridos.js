@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <span class="badge-recorrido-numero">#${recorrido.numero_usuario ?? '—'}</span>
                 <span>${recorrido.fecha}</span>
             </div>
-            <div class="fw-semibold text-primary small mb-1">${recorrido.distancia_km ?? 0} km</div>
+            <div class="fw-semibold recorrido-distancia small mb-1">${recorrido.distancia_km ?? 0} km</div>
             ${etiquetaEstado}
             <div class="recorrido-card-img-wrapper">
                 <img src="${IMG_GENERICA}" alt="Recorrido">

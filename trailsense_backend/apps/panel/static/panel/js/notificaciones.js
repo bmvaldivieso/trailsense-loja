@@ -27,11 +27,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 </div>
                 <div class="notif-card-pie">
                     <div style="min-width:0">
-                        <div class="small opacity-75">Título</div>
+                        <div class="small ${i === 0 ? '' : 'text-muted'}">Título</div>
                         <div class="fw-semibold text-truncate">${esc(n.titulo)}</div>
-                        <div class="small opacity-75 text-truncate">${esc(n.fecha)} · ${esc(n.destinatario_nombre)}</div>
+                        <div class="small ${i === 0 ? '' : 'text-muted'} text-truncate">${esc(n.fecha)} · ${esc(n.destinatario_nombre)}</div>
                     </div>
-                    <button type="button" class="btn ${i === 0 ? 'btn-light text-primary' : 'btn-primary'} px-4 btn-editar-notif" data-id="${n.id}">Editar</button>
+                    <button type="button" class="btn ${i === 0 ? 'btn-light' : 'btn-primary'} px-4 btn-editar-notif" data-id="${n.id}">Editar</button>
                 </div>
             </div>
         </div>`;

@@ -8,8 +8,8 @@
     display: block;
 }
 .form-control-pill { border-radius: 12px; border: 1px solid #e5e7eb; padding: 0.5rem 0.9rem; font-size: 0.9rem; background-color: #fafafa; }
-.btn-eliminar { background-color: #c084fc; color: white; border: none; }
-.btn-eliminar:hover { background-color: #a855f7; color: white; }
+.btn-eliminar { background-color: #7e22ce; color: white; border: none; }
+.btn-eliminar:hover { background-color: #6b21a8; color: white; }
 
 .sidebar-detalle {
     position: fixed; top: 0; right: -420px; width: 400px; max-width: 90vw; height: 100vh;
@@ -31,3 +31,5 @@
     line-height: 1;
     border-radius: 50% !important;
 }
+
+.btn-eliminar:focus-visible { background-color: #6b21a8; color: #fff; outline: 3px solid #2563eb; outline-offset: 2px; }

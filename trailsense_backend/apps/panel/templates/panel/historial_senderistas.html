@@ -1,6 +1,6 @@
 {% extends "panel/base.html" %}
 {% load static %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'panel/css/historial.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'panel/css/historial.css' %}?v=5">{% endblock %}
 {% block content %}
 <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
     <h2 class="fw-bold text-dark mb-0 fs-5">Historial de Actividad — Senderistas</h2>
@@ -35,5 +35,5 @@
 {% endblock %}
 {% block extra_js %}
 <script>window.HISTORIAL_API = '/api/actividad/senderistas/'; window.HISTORIAL_PDF = '/api/actividad/senderistas/pdf/';</script>
-<script src="{% static 'panel/js/historial.js' %}"></script>
+<script src="{% static 'panel/js/historial.js' %}?v=5"></script>
 {% endblock %}

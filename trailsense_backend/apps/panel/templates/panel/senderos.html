@@ -3,7 +3,7 @@
 {% load l10n %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'panel/css/senderos.css' %}">
+<link rel="stylesheet" href="{% static 'panel/css/senderos.css' %}?v=5">
 {% endblock %}
 
 {% block content %}
@@ -21,15 +21,15 @@
     {% for sendero in senderos %}
     <div class="col-12 col-md-6 col-xl-4 sendero-item" data-id="{{ sendero.pk }}" data-estado="{{ sendero.estado }}"
          data-nombre="{{ sendero.nombre|lower }} {{ sendero.canton|lower }} {{ sendero.direccion|lower }}">
-        <div class="card border-0 rounded-4 shadow-sm {% if forloop.first %}bg-primary text-white{% else %}bg-white{% endif %} h-100 p-3">
+        <div class="card border-0 rounded-4 shadow-sm {% if forloop.first %}sendero-destacado text-white{% else %}bg-white{% endif %} h-100 p-3">
             <div class="d-flex justify-content-between mb-3">
                 <div class="flex-grow-1" style="min-width:0">
-                    <span class="small {% if forloop.first %}opacity-75{% else %}text-muted{% endif %}">Nombre:</span>
+                    <span class="small {% if not forloop.first %}text-muted{% endif %}">Nombre:</span>
                     <h2 class="h5 fw-bold {% if not forloop.first %}text-dark{% endif %} mb-3">{{ sendero.nombre }}</h2>
-                    <span class="small {% if forloop.first %}opacity-75{% else %}text-muted{% endif %}">Longitud:</span>
+                    <span class="small {% if not forloop.first %}text-muted{% endif %}">Longitud:</span>
                     <p class="h6 fw-bold {% if not forloop.first %}text-dark{% endif %} mb-0">{{ sendero.longitud_km|unlocalize }} Km</p>
 
-                    <span class="small {% if forloop.first %}opacity-75{% else %}text-muted{% endif %} d-block mt-2">Ubicación:</span>
+                    <span class="small {% if not forloop.first %}text-muted{% endif %} d-block mt-2">Ubicación:</span>
                     <p class="h6 fw-bold {% if not forloop.first %}text-dark{% endif %} mb-0 small marquee">
                         <span class="marquee-texto">{{ sendero.canton }}{% if sendero.direccion %} · {{ sendero.direccion }}{% endif %}</span>
                     </p>
@@ -46,7 +46,7 @@
                     Editar
                 </a>
                 <a href="{% url 'panel:mapa-interactivo' %}?sendero={{ sendero.pk }}"
-                    class="btn {% if forloop.first %}btn-light text-primary{% else %}btn-primary{% endif %} w-50 fw-semibold rounded-3 py-2 text-decoration-none text-center">
+                    class="btn {% if forloop.first %}btn-light btn-ver-destacado{% else %}btn-primary{% endif %} w-50 fw-semibold rounded-3 py-2 text-decoration-none text-center">
                     Ver Mapa
                 </a>
             </div>
@@ -72,6 +72,6 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'panel/js/marquee.js' %}"></script>
-<script src="{% static 'panel/js/senderos.js' %}"></script>
+<script src="{% static 'panel/js/marquee.js' %}?v=5"></script>
+<script src="{% static 'panel/js/senderos.js' %}?v=5"></script>
 {% endblock %}

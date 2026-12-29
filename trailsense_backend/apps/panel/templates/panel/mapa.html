@@ -59,6 +59,6 @@
     window.CARTO_API_KEY = "{{ carto_api_key }}";
     window.MAPA_API = "{% url 'panel:mapa-datos' %}";
 </script>
-<script src="{% static 'panel/js/marquee.js' %}"></script>
+<script src="{% static 'panel/js/marquee.js' %}?v=5"></script>
 <script src="{% static 'panel/js/mapa.js' %}?v={% now 'U' %}"></script>
 {% endblock %}

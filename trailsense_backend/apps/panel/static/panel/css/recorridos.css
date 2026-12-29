@@ -46,7 +46,7 @@
 
 .badge-recorrido-numero {
     background-color: #eef2ff;
-    color: #3b82f6;
+    color: #1d4ed8;
     font-weight: 700;
     font-size: 0.75rem;
     padding: 3px 10px;
@@ -170,3 +170,5 @@
 .recorridos-search-floating input {
     border: none;
 }
+
+.recorrido-distancia { color: #0a58ca; }

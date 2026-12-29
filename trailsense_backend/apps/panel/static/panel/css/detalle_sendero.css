@@ -12,8 +12,8 @@ body {
 .avatar-img { width: 40px; height: 40px; object-fit: cover; }
 
 .hero-banner-sendero { height: 220px; }
-.btn-eliminar { background-color: #c084fc; color: white; border: none; }
-.btn-eliminar:hover { background-color: #a855f7; color: white; }
+.btn-eliminar { background-color: #7e22ce; color: white; border: none; }
+.btn-eliminar:hover { background-color: #6b21a8; color: white; }
 
 .profile-sendero-img { width: 130px; height: 130px; object-fit: cover; }
 .edit-img-btn { width: 32px; height: 32px; border: 2px solid white; padding: 0 !important; display: flex; align-items: center; justify-content: center; line-height: 1; }
@@ -27,8 +27,8 @@ body {
     background-color: #fafafa;
 }
 
-.btn-primary-soft { background-color: #4b8df8; color: white; border: none; }
-.btn-primary-custom { background-color: #3b82f6; color: white; border: none; }
+.btn-primary-soft { background-color: #2563eb; color: white; border: none; }
+.btn-primary-custom { background-color: #2563eb; color: white; border: none; }
 
 /* Contenedor del mapa de dibujo */
 .mapa-geometria-container {
@@ -51,3 +51,9 @@ body {
     /* se reduce si la columna es angosta, para no tapar los campos */
     margin-left: clamp(0px, calc(100% - 140px), 70px);
 }
+
+.btn-eliminar:focus-visible { background-color: #6b21a8; color: #fff; outline: 3px solid #2563eb; outline-offset: 2px; }
+
+/* Sin esto, Bootstrap deja el fondo transparente al pasar el cursor o recibir el foco */
+.btn-primary-soft:hover, .btn-primary-soft:focus-visible,
+.btn-primary-custom:hover, .btn-primary-custom:focus-visible { background-color: #1d4ed8; color: #fff; }
