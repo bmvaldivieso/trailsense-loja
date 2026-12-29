@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function htmlItem(tipo, x) {
         const activo = esSel(tipo, x.id) ? ' activo' : '';
         if (tipo === 'senderos') {
-            return `<div class="item-mapa${activo}" data-id="${x.id}">
+            return `<div class="item-mapa${activo}" data-id="${x.id}" role="button" tabindex="0" aria-current="${esSel(tipo, x.id)}">
                 <div style="min-width:0">
                     <div class="item-titulo text-truncate">${esc(x.nombre)}</div>
                     <div class="item-sub marquee"><span class="marquee-texto">${esc([x.canton, x.direccion].filter(Boolean).join(' · '))}</span></div>
@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 </div>${miniatura(x.imagen, 'bi-signpost-split')}</div>`;
         }
         if (tipo === 'incidencias') {
-            return `<div class="item-mapa${activo}" data-id="${x.id}">
+            return `<div class="item-mapa${activo}" data-id="${x.id}" role="button" tabindex="0" aria-current="${esSel(tipo, x.id)}">
                 <div style="min-width:0">
                     <div class="item-titulo text-truncate">Incidencia ${x.id}</div>
                     <div class="item-sub text-truncate">${esc(x.sendero_nombre)}</div>
@@ -222,7 +222,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     </div>
                 </div>${miniatura(x.fotos[0], 'bi-megaphone')}</div>`;
         }
-        return `<div class="item-mapa${activo}" data-id="${x.id}">
+        return `<div class="item-mapa${activo}" data-id="${x.id}" role="button" tabindex="0" aria-current="${esSel(tipo, x.id)}">
             <div style="min-width:0">
                 <div class="item-titulo text-truncate">Recorrido #${x.numero_usuario ?? x.id}</div>
                 <div class="item-sub text-truncate">${esc(x.usuario_nombre)}</div>
@@ -239,7 +239,10 @@ document.addEventListener('DOMContentLoaded', function () {
             lista.innerHTML = `<div class="text-muted small p-3">${datos[tipoActivo].length ? 'Ningún resultado con los filtros actuales.' : MENSAJE_VACIO[tipoActivo]}</div>`;
             return;
         }
+        // Si la lista se vuelve a pintar (refresco automático), se conserva el foco del teclado
+        const conFoco = lista.contains(document.activeElement) ? document.activeElement.dataset.id : null;
         lista.innerHTML = items.map(x => htmlItem(tipoActivo, x)).join('');
+        if (conFoco) lista.querySelector(`.item-mapa[data-id="${conFoco}"]`)?.focus({ preventScroll: true });
         window.activarMarquee(lista);
     }
 
@@ -247,6 +250,7 @@ document.addEventListener('DOMContentLoaded', function () {
         lista.querySelectorAll('.item-mapa').forEach(it => {
             const activo = esSel(tipoActivo, Number.parseInt(it.dataset.id, 10));
             it.classList.toggle('activo', activo);
+            it.setAttribute('aria-current', activo);
             if (activo && desplazar) it.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         });
     }
@@ -254,6 +258,13 @@ document.addEventListener('DOMContentLoaded', function () {
     lista.addEventListener('click', e => {
         const it = e.target.closest('.item-mapa');
         if (it) seleccionar(tipoActivo, Number.parseInt(it.dataset.id, 10));
+    });
+
+    lista.addEventListener('keydown', e => {
+        const it = e.target.closest('.item-mapa');
+        if (!it || (e.key !== 'Enter' && e.key !== ' ')) return;
+        e.preventDefault();
+        seleccionar(tipoActivo, Number.parseInt(it.dataset.id, 10));
     });
 
     function renderTabs() {
@@ -282,7 +293,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         ${metrica('bi-signpost-split', x.recorridos + ' recorridos finalizados')}
                         ${metrica('bi-megaphone', x.reportes + ' incidencias reportadas')}
                     </div>
-                    ${x.imagen ? `<img class="detalle-imagen foto-ampliable" src="${esc(x.imagen)}" alt="" title="Clic para ampliar">` : ''}
+                    ${x.imagen ? `<button type="button" class="btn-foto flex-shrink-0" aria-label="Ampliar foto del sendero"><img class="detalle-imagen foto-ampliable" src="${esc(x.imagen)}" alt="" title="Clic para ampliar"></button>` : ''}
                 </div>
                 <div class="detalle-subtitulo">DESCRIPCIÓN:</div>
                 <div class="detalle-texto">${esc(x.descripcion || 'Sin descripción registrada.')}</div>`;
@@ -304,7 +315,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <div class="detalle-subtitulo">DESCRIPCIÓN:</div>
                 <div class="detalle-texto">${esc(x.descripcion)}</div>
                 ${x.fotos.length ? `<div class="detalle-subtitulo">FOTOS:</div>
-                    <div class="grilla-fotos-mapa">${x.fotos.map(f => `<img class="foto-ampliable" src="${esc(f)}" alt="" title="Clic para ampliar">`).join('')}</div>` : ''}`;
+                    <div class="grilla-fotos-mapa">${x.fotos.map((f, i) => `<button type="button" class="btn-foto" aria-label="Ampliar foto ${i + 1}"><img class="foto-ampliable" src="${esc(f)}" alt="" title="Clic para ampliar"></button>`).join('')}</div>` : ''}`;
             return;
         }
         detalle.innerHTML = `
@@ -322,8 +333,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function renderDetalleActual() {
         const item = seleccion && seleccion.tipo === tipoActivo ? datos[tipoActivo].find(x => x.id === seleccion.id) : null;
+        const fotoConFoco = [...detalle.querySelectorAll('.btn-foto')].indexOf(document.activeElement);
         if (item) renderDetalle(tipoActivo, item);
         else detalle.innerHTML = '<div class="text-muted small">Selecciona un elemento de la lista o del mapa para ver su detalle.</div>';
+        if (fotoConFoco >= 0) detalle.querySelectorAll('.btn-foto')[fotoConFoco]?.focus({ preventScroll: true });
     }
 
     // -------------------------------------------------------------------- popup
@@ -464,18 +477,26 @@ document.addEventListener('DOMContentLoaded', function () {
         visorImg.style.cursor = escala > 1 ? 'grab' : 'default';
     }
 
+    let fotoOrigen = -1;   // posición de la miniatura que abrió el visor
+
     function abrirVisor(src) {
         visorImg.src = src;
         escala = 1; offX = 0; offY = 0;
         aplicarTransform();
         visor.classList.remove('d-none');
+        visor.focus();
     }
 
-    function cerrarVisor() { visor.classList.add('d-none'); }
+    function cerrarVisor() {
+        visor.classList.add('d-none');
+        detalle.querySelectorAll('.btn-foto')[fotoOrigen]?.focus();
+    }
 
     detalle.addEventListener('click', e => {
-        const img = e.target.closest('.foto-ampliable');
-        if (img) abrirVisor(img.src);
+        const boton = e.target.closest('.btn-foto');
+        if (!boton) return;
+        fotoOrigen = [...detalle.querySelectorAll('.btn-foto')].indexOf(boton);
+        abrirVisor(boton.querySelector('img').src);
     });
 
     // Clic fuera de la imagen = cerrar (salvo que se acabe de arrastrar)
@@ -485,7 +506,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && !visor.classList.contains('d-none')) cerrarVisor();
+        if (visor.classList.contains('d-none')) return;
+        if (e.key === 'Escape') cerrarVisor();
+        if (e.key === 'Tab') e.preventDefault();   // el foco se queda en el visor
     });
 
     visor.addEventListener('wheel', e => {

@@ -76,3 +76,6 @@
 .guia-dashboard p { color: #475569; font-size: 0.93rem; line-height: 1.55; margin-bottom: 6px; }
 
 #mapaSenal { height: 60vh; min-height: 380px; width: 100%; }
+
+/* ---------- Teclado ---------- */
+.carrusel-personas:focus-visible, .alerta-item:focus-visible { outline: 3px solid #2563eb; outline-offset: -3px; }

@@ -17,7 +17,7 @@
 </button>
 
 <section id="panelMapa" class="panel-mapa">
-    <div id="visorFoto" class="visor-foto d-none">
+    <div id="visorFoto" class="visor-foto d-none" role="dialog" aria-modal="true" aria-label="Foto ampliada" tabindex="-1">
         <img id="visorFotoImg" src="" alt="Foto ampliada" draggable="false">
     </div>
 
@@ -43,11 +43,11 @@
     <div class="panel-mapa-cuerpo">
         <div class="columna-mapa">
             <div id="filtrosMapa" class="filtros-mapa"></div>
-            <div id="listaMapa" class="lista-mapa"></div>
+            <div id="listaMapa" class="lista-mapa" tabindex="0" role="region" aria-label="Lista de elementos del mapa"></div>
         </div>
         <div class="columna-mapa">
             <div class="detalle-rotulo">DETALLE</div>
-            <div id="detalleMapa" class="detalle-mapa"></div>
+            <div id="detalleMapa" class="detalle-mapa" tabindex="0" role="region" aria-label="Detalle del elemento seleccionado"></div>
         </div>
     </div>
 </section>

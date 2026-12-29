@@ -105,3 +105,9 @@
 }
 .visor-foto img { max-width: 90vw; max-height: 90vh; transition: transform 0.15s ease; user-select: none; }
 .visor-foto img.arrastrando { transition: none; }
+
+/* ---------- Teclado ---------- */
+.btn-foto { display: block; padding: 0; border: none; background: none; border-radius: 10px; }
+.lista-mapa:focus-visible, .detalle-mapa:focus-visible, .item-mapa:focus-visible { outline: 3px solid #2563eb; outline-offset: -3px; }
+.btn-foto:focus-visible { outline: 3px solid #2563eb; outline-offset: -1px; }
+.btn-foto:focus-visible img { padding: 3px; }

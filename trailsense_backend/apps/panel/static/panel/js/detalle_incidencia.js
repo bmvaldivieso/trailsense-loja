@@ -29,7 +29,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function marcarEstadoSeleccionado(estado) {
         estadoSeleccionado = estado;
-        opcionesEstado.forEach(op => op.classList.toggle('seleccionado', op.dataset.estado === estado));
+        opcionesEstado.forEach(op => {
+            const elegido = op.dataset.estado === estado;
+            op.classList.toggle('seleccionado', elegido);
+            op.setAttribute('aria-pressed', elegido);
+        });
     }
 
     opcionesEstado.forEach(op => op.addEventListener('click', () => marcarEstadoSeleccionado(op.dataset.estado)));
@@ -53,12 +57,17 @@ document.addEventListener('DOMContentLoaded', function () {
         marcarEstadoSeleccionado(data.estado);
 
         grillaFotos.innerHTML = '';
-        (data.fotos || []).forEach(foto => {
+        (data.fotos || []).forEach((foto, i) => {
+            const boton = document.createElement('button');
+            boton.type = 'button';
+            boton.className = 'btn-foto';
+            boton.setAttribute('aria-label', `Ampliar foto ${i + 1} del reporte`);
             const img = document.createElement('img');
             img.src = foto.imagen;
-            img.alt = 'Foto del reporte';
-            img.addEventListener('click', () => abrirLightbox(foto.imagen));
-            grillaFotos.appendChild(img);
+            img.alt = '';
+            boton.appendChild(img);
+            boton.addEventListener('click', () => abrirLightbox(foto.imagen, boton));
+            grillaFotos.appendChild(boton);
         });
 
         dibujarMapa(data);
@@ -128,17 +137,32 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Lightbox: zoom con rueda del mouse, cierre al clic fuera de la imagen
-    function abrirLightbox(src) {
+    let fotoOrigen = null;
+
+    function abrirLightbox(src, origen) {
+        fotoOrigen = origen;
         lightboxImagen.src = src;
         escala = 1;
         offsetX = 0;
         offsetY = 0;
         actualizarTransform();
         lightboxOverlay.classList.remove('d-none');
+        lightboxOverlay.focus();
+    }
+
+    function cerrarLightbox() {
+        lightboxOverlay.classList.add('d-none');
+        fotoOrigen?.focus();
     }
 
     lightboxOverlay.addEventListener('click', function (e) {
-        if (e.target === lightboxOverlay) lightboxOverlay.classList.add('d-none');
+        if (e.target === lightboxOverlay) cerrarLightbox();
+    });
+
+    document.addEventListener('keydown', function (e) {
+        if (lightboxOverlay.classList.contains('d-none')) return;
+        if (e.key === 'Escape') cerrarLightbox();
+        if (e.key === 'Tab') e.preventDefault();   // el foco se queda en el visor
     });
 
     lightboxImagen.addEventListener('wheel', function (e) {

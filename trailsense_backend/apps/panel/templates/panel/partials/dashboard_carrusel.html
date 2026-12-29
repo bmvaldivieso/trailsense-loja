@@ -1,6 +1,6 @@
 <h2 class="titulo-seccion">{{ titulo }}</h2>
 <div class="card-dash">
-    <div class="carrusel-personas" id="{{ cid }}"></div>
+    <div class="carrusel-personas" id="{{ cid }}" tabindex="0" role="region" aria-label="{{ titulo }}"></div>
     <div class="d-flex align-items-center gap-2 mt-3">
         <span class="text-muted">Total:</span>
         <div class="total-pill"><span id="{{ cid|add:'Total' }}">0</span></div>

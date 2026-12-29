@@ -3,7 +3,7 @@
 
 {% block extra_css %}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"/>
-<link rel="stylesheet" href="{% static 'panel/css/dashboard.css' %}?v=5">
+<link rel="stylesheet" href="{% static 'panel/css/dashboard.css' %}?v=6">
 {% endblock %}
 
 {% block content %}
@@ -18,5 +18,5 @@
     window.CARTO_API_KEY = "{{ carto_api_key }}";
     window.DASHBOARD_API = "{% url 'metricas-dashboard' %}";
 </script>
-<script src="{% static 'panel/js/dashboard.js' %}?v=5"></script>
+<script src="{% static 'panel/js/dashboard.js' %}?v=6"></script>
 {% endblock %}

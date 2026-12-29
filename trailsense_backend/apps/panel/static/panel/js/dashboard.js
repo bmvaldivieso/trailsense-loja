@@ -245,9 +245,11 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
         // Conserva aquí EXACTAMENTE tu plantilla actual de cada .alerta-item (con data-i="${i}")
-        c.innerHTML = lista.map((s, i) => `<div class="alerta-item" data-i="${i}">
+        const conFoco = c.contains(document.activeElement) ? document.activeElement.dataset.i : null;
+        c.innerHTML = lista.map((s, i) => `<div class="alerta-item" data-i="${i}" role="button" tabindex="0">
             <strong>${esc(s.usuario)}</strong> · ${esc(s.sendero)}<br>
             <small>hace ${hace(s.hace_minutos)} · ±${s.precision_m} m</small></div>`).join('');
+        if (conFoco) c.querySelector(`[data-i="${conFoco}"]`)?.focus({ preventScroll: true });
     }
 
     // ---- Mapa propio del modal "sin señal" ----
@@ -268,6 +270,14 @@ document.addEventListener('DOMContentLoaded', function () {
             'Última señal: ' + sesionSenal.ultima_hora + ' · hace ' + hace(sesionSenal.hace_minutos) +
             ' · precisión ±' + sesionSenal.precision_m + ' m';
         modalSenal.show();
+    });
+
+    // Enter o espacio abren la alerta igual que el clic
+    el('listaSinActividad').addEventListener('keydown', function (e) {
+        const item = e.target.closest('.alerta-item');
+        if (!item || (e.key !== 'Enter' && e.key !== ' ')) return;
+        e.preventDefault();
+        item.click();
     });
 
     modalSenalEl.addEventListener('shown.bs.modal', function () {
@@ -296,6 +306,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     modalSenalEl.addEventListener('hidden.bs.modal', function () {
         if (mapaSenal) { mapaSenal.remove(); mapaSenal = null; }
+        const i = ultimaListaSinActividad.indexOf(sesionSenal);
+        el('listaSinActividad').querySelector(`[data-i="${i >= 0 ? i : 0}"]`)?.focus();
     });
 
     // ------------------------------------------------------------------- carga
