@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
         togglePassword.addEventListener('click', function () {
             const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
             password.setAttribute('type', type);
+            this.setAttribute('aria-label', type === 'password' ? 'Mostrar contraseña' : 'Ocultar contraseña');
             
             const icon = this.querySelector('i');
             if (icon) {

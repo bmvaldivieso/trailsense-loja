@@ -29,7 +29,7 @@ html, body {
 }
 
 .btn-custom {
-    background-color: #4b8df8;
+    background-color: #2563eb;
     border: none;
     border-radius: 12px;
     padding: 0.7rem;
@@ -38,11 +38,12 @@ html, body {
 }
 
 .btn-custom:hover {
-    background-color: #3b7dd8;
+    background-color: #1d4ed8;
 }
 
 .fs-7 { font-size: 0.85rem; }
-.cursor-pointer { cursor: pointer; }
+#togglePassword { cursor: pointer; border-radius: 6px; }
+#togglePassword:focus-visible { outline: 3px solid #2563eb; outline-offset: 1px; }
 
 .hero-bg {
     background-image:
