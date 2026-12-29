@@ -69,7 +69,7 @@ class NotificacionesScreen extends GetView<NotificacionesController> {
                   ),
                 ),
               ),
-              IconButton(icon: const Icon(Icons.close), onPressed: controller.alternarBusqueda),
+              IconButton(tooltip: 'Cerrar búsqueda', icon: const Icon(Icons.close), onPressed: controller.alternarBusqueda),
             ],
           );
         }
@@ -88,8 +88,9 @@ class NotificacionesScreen extends GetView<NotificacionesController> {
             ),
             Row(
               children: [
-                IconButton(icon: Icon(Icons.search, size: 26.r), onPressed: controller.alternarBusqueda),
+                IconButton(tooltip: 'Buscar notificaciones', icon: Icon(Icons.search, size: 26.r), onPressed: controller.alternarBusqueda),
                 IconButton(
+                  tooltip: controller.hayFiltros ? 'Filtrar notificaciones, hay filtros activos' : 'Filtrar notificaciones',
                   icon: Badge(isLabelVisible: controller.hayFiltros, smallSize: 8, child: Icon(Icons.more_horiz, size: 26.r)),
                   onPressed: _mostrarFiltros,
                 ),

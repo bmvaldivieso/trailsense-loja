@@ -43,25 +43,38 @@ class EditarPerfilScreen extends GetView<PerfilController> {
                     Positioned(
                       bottom: 0,
                       right: 4.w,
-                      child: GestureDetector(
+                      child: Semantics(
+                        button: true,
+                        label: 'Cambiar foto de perfil',
+                        excludeSemantics: true,
                         onTap: controller.seleccionarFoto,
-                        child: Container(
-                          padding: EdgeInsets.all(8.r),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.15),
-                                blurRadius: 6,
-                                offset: const Offset(0, 2),
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: controller.seleccionarFoto,
+                          // Zona táctil de 48 dp; el círculo queda en el mismo lugar
+                          child: Container(
+                            width: 48,
+                            height: 48,
+                            alignment: Alignment.bottomRight,
+                            child: Container(
+                              padding: EdgeInsets.all(8.r),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.15),
+                                    blurRadius: 6,
+                                    offset: const Offset(0, 2),
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
-                          child: Icon(
-                            Icons.camera_alt_outlined,
-                            color: const Color(0xFF3B82F6),
-                            size: 20.r,
+                              child: Icon(
+                                Icons.camera_alt_outlined,
+                                color: const Color(0xFF3B82F6),
+                                size: 20.r,
+                              ),
+                            ),
                           ),
                         ),
                       ),

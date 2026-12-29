@@ -24,7 +24,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        leading: IconButton(icon: const Icon(Icons.arrow_back, color: Colors.black87), onPressed: () => Get.back()),
+        leading: IconButton(tooltip: 'Atrás', icon: const Icon(Icons.arrow_back, color: Colors.black87), onPressed: () => Get.back()),
         title: Text('Métricas Personales', style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, color: Colors.black87)),
         centerTitle: true,
         actions: [
@@ -59,6 +59,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
     return Obx(() {
       final bool descargando = controller.isDescargando.value;
       return IconButton(
+        tooltip: descargando ? 'Descargando PDF' : 'Descargar PDF',
         icon: descargando
             ? SizedBox(width: 20.w, height: 20.h, child: const CircularProgressIndicator(strokeWidth: 2))
             : const Icon(Icons.picture_as_pdf_outlined, color: Color(0xFF3B82F6)),
@@ -249,24 +250,28 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
 
           Align(alignment: Alignment.centerLeft, child: Text('Estadísticas Mensuales', style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.bold))),
           SizedBox(height: 8.h),
-          GestureDetector(
-            onTap: () => Get.to(
-              () => GraficoExpandidoScreen(mensuales: m.mensuales),
-              fullscreenDialog: true,
-              transition: Transition.downToUp,
-            ),
-            child: Container(
-              height: 220.h,
-              padding: EdgeInsets.all(16.w),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16.r)),
-              child: Stack(
-                children: [
-                  GraficoKmMensual(mensuales: m.mensuales),
-                  const Positioned(
-                    top: 0, right: 0,
-                    child: Icon(Icons.open_in_full, size: 18, color: Colors.grey),
-                  ),
-                ],
+          Semantics(
+            button: true,
+            label: 'Ampliar gráfico de estadísticas mensuales',
+            child: GestureDetector(
+              onTap: () => Get.to(
+                () => GraficoExpandidoScreen(mensuales: m.mensuales),
+                fullscreenDialog: true,
+                transition: Transition.downToUp,
+              ),
+              child: Container(
+                height: 220.h,
+                padding: EdgeInsets.all(16.w),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16.r)),
+                child: Stack(
+                  children: [
+                    GraficoKmMensual(mensuales: m.mensuales),
+                    const Positioned(
+                      top: 0, right: 0,
+                      child: Icon(Icons.open_in_full, size: 18, color: Colors.grey),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

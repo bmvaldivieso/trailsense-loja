@@ -20,7 +20,7 @@ class CrearReporteScreen extends GetView<CrearReporteController> {
         elevation: 0,
         scrolledUnderElevation: 0,
         backgroundColor: const Color(0xFFF6F6FA),
-        leading: IconButton(icon: const Icon(Icons.arrow_back, color: Color(0xFF0D1724)), onPressed: () => Get.back()),
+        leading: IconButton(tooltip: 'Atrás', icon: const Icon(Icons.arrow_back, color: Color(0xFF0D1724)), onPressed: () => Get.back()),
         title: Text('Crear Reporte', style: TextStyle(color: const Color(0xFF0D1724), fontSize: 20.sp, fontWeight: FontWeight.bold)),
       ),
       body: SingleChildScrollView(
@@ -109,12 +109,18 @@ class CrearReporteScreen extends GetView<CrearReporteController> {
       children: [
         ...controller.fotos.asMap().entries.map((entry) => _buildMiniatura(entry.key, entry.value)),
         if (controller.fotos.length < CrearReporteController.maxFotos)
-          GestureDetector(
+          Semantics(
+            button: true,
+            label: 'Agregar foto',
+            excludeSemantics: true,
             onTap: () => _mostrarOpcionesFoto(context),
-            child: Container(
-              width: 90.w, height: 90.w,
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10.r), border: Border.all(color: Colors.grey.shade300)),
-              child: Icon(Icons.add_a_photo_outlined, color: const Color(0xFF00796B), size: 28.sp),
+            child: GestureDetector(
+              onTap: () => _mostrarOpcionesFoto(context),
+              child: Container(
+                width: 90.w, height: 90.w,
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10.r), border: Border.all(color: Colors.grey.shade300)),
+                child: Icon(Icons.add_a_photo_outlined, color: const Color(0xFF00796B), size: 28.sp),
+              ),
             ),
           ),
       ],
@@ -129,10 +135,24 @@ class CrearReporteScreen extends GetView<CrearReporteController> {
           child: Image.file(foto, width: 90.w, height: 90.w, fit: BoxFit.cover),
         ),
         Positioned(
-          top: 2, right: 2,
-          child: GestureDetector(
+          top: 0, right: 0,
+          child: Semantics(
+            button: true,
+            label: 'Quitar foto ${indice + 1}',
+            excludeSemantics: true,
             onTap: () => controller.quitarFoto(indice),
-            child: const CircleAvatar(radius: 10, backgroundColor: Colors.black54, child: Icon(Icons.close, size: 12, color: Colors.white)),
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => controller.quitarFoto(indice),
+              // Zona táctil de 48 dp; el círculo queda en el mismo lugar
+              child: Container(
+                width: 48,
+                height: 48,
+                alignment: Alignment.topRight,
+                padding: const EdgeInsets.all(2),
+                child: const CircleAvatar(radius: 10, backgroundColor: Colors.black54, child: Icon(Icons.close, size: 12, color: Colors.white)),
+              ),
+            ),
           ),
         ),
       ],

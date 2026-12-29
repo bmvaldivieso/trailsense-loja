@@ -245,11 +245,17 @@ class _DetalleSimilarDialog extends StatelessWidget {
                           scrollDirection: Axis.horizontal,
                           itemCount: fotos.length,
                           separatorBuilder: (BuildContext _, int __) => SizedBox(width: 8.w),
-                          itemBuilder: (BuildContext ctx, int i) => GestureDetector(
+                          itemBuilder: (BuildContext ctx, int i) => Semantics(
+                            button: true,
+                            label: 'Ampliar foto ${i + 1}',
+                            excludeSemantics: true,
                             onTap: () => abrirVisorImagen(ctx, fotos[i]),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(10.r),
-                              child: Image.network(fotos[i], width: fotos.length == 1 ? 0.7.sw : 200.w, fit: BoxFit.cover),
+                            child: GestureDetector(
+                              onTap: () => abrirVisorImagen(ctx, fotos[i]),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(10.r),
+                                child: Image.network(fotos[i], width: fotos.length == 1 ? 0.7.sw : 200.w, fit: BoxFit.cover),
+                              ),
                             ),
                           ),
                         ),

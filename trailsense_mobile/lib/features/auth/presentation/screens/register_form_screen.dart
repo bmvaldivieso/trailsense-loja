@@ -33,40 +33,46 @@ class RegisterFormScreen extends GetView<RegisterController> {
                   child: Obx(() {
                     final File? foto = controller.fotoPerfil.value;
 
-                    return GestureDetector(
+                    return Semantics(
+                      button: true,
+                      label: foto == null ? 'Agregar foto de perfil' : 'Cambiar foto de perfil',
+                      excludeSemantics: true,
                       onTap: controller.seleccionarFoto,
-                      child: Stack(
-                        alignment: Alignment.bottomRight,
-                        children: [
-                          CircleAvatar(
-                            radius: 52.r,
-                            backgroundColor: const Color(0xFFE9F6FE),
-                            backgroundImage: foto != null
-                                ? FileImage(foto)
-                                : null,
-                            child: foto == null
-                                ? Icon(
-                                    Icons.person,
-                                    size: 55.sp,
-                                    color: const Color(0xFF4C8DFF),
-                                  )
-                                : null,
-                          ),
+                      child: GestureDetector(
+                        onTap: controller.seleccionarFoto,
+                        child: Stack(
+                          alignment: Alignment.bottomRight,
+                          children: [
+                            CircleAvatar(
+                              radius: 52.r,
+                              backgroundColor: const Color(0xFFE9F6FE),
+                              backgroundImage: foto != null
+                                  ? FileImage(foto)
+                                  : null,
+                              child: foto == null
+                                  ? Icon(
+                                      Icons.person,
+                                      size: 55.sp,
+                                      color: const Color(0xFF4C8DFF),
+                                    )
+                                  : null,
+                            ),
 
-                          Container(
-                            width: 32.w,
-                            height: 32.h,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Color(0xFF4C8DFF),
+                            Container(
+                              width: 32.w,
+                              height: 32.h,
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Color(0xFF4C8DFF),
+                              ),
+                              child: Icon(
+                                Icons.camera_alt,
+                                color: Colors.white,
+                                size: 18.sp,
+                              ),
                             ),
-                            child: Icon(
-                              Icons.camera_alt,
-                              color: Colors.white,
-                              size: 18.sp,
-                            ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     );
                   }),

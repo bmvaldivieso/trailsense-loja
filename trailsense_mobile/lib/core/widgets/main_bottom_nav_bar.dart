@@ -21,9 +21,12 @@ class MainBottomNavBar extends StatelessWidget {
         if (notificacionesPendientes)
           Positioned(
             right: -1, top: -1,
-            child: Container(
-              width: 11.r, height: 11.r,
-              decoration: BoxDecoration(color: const Color(0xFF1D4ED8), shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 1.5)),
+            child: Semantics(
+              label: 'Hay notificaciones sin leer',
+              child: Container(
+                width: 11.r, height: 11.r,
+                decoration: BoxDecoration(color: const Color(0xFF1D4ED8), shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 1.5)),
+              ),
             ),
           ),
       ],

@@ -37,10 +37,12 @@ class HomeScreen extends GetView<HomeController> {
                 Row(
                   children: [
                     IconButton(
+                      tooltip: 'Buscar senderos',
                       icon: Icon(Icons.search, color: Colors.black87, size: 26.r),
                       onPressed: controller.alternarBusqueda,
                     ),
                     IconButton(
+                      tooltip: 'Filtrar senderos',
                       icon: Icon(Icons.more_horiz, color: Colors.black87, size: 26.r),
                       onPressed: () => mostrarFiltrosSenderos(context, controller.senderosController, mostrarBotonLimpiar: true),
                     ),

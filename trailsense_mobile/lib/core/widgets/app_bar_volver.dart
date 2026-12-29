@@ -18,6 +18,7 @@ class AppBarVolver extends StatelessWidget implements PreferredSizeWidget {
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       leading: IconButton(
+        tooltip: 'Atrás',
         icon: Icon(Icons.arrow_back, color: Colors.black, size: tamanoIcono),
         onPressed: () => Get.back(),
       ),

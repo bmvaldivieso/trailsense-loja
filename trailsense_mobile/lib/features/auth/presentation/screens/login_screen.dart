@@ -16,6 +16,7 @@ class LoginScreen extends GetView<LoginController> {
         elevation: 0,
         toolbarHeight: 56.h,
         leading: IconButton(
+          tooltip: 'Atrás',
           icon: Icon(
             Icons.arrow_back,
             color: Colors.black,
@@ -63,6 +64,7 @@ class LoginScreen extends GetView<LoginController> {
                 children: [
                   _SocialButton(
                     backgroundColor: const Color(0xFF3B5998),
+                    etiqueta: 'Iniciar sesión con Facebook, no disponible',
                     child: Text(
                       'f',
                       style: TextStyle(
@@ -77,6 +79,7 @@ class LoginScreen extends GetView<LoginController> {
                   _SocialButton(
                     backgroundColor: Colors.white,
                     hasBorder: true,
+                    etiqueta: 'Iniciar sesión con Google, no disponible',
                     child: Image.network(
                       'https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg',
                       height: 24.h,
@@ -95,6 +98,7 @@ class LoginScreen extends GetView<LoginController> {
                   _SocialButton(
                     backgroundColor: Colors.white,
                     hasBorder: true,
+                    etiqueta: 'Iniciar sesión con teléfono, no disponible',
                     child: Icon(
                       Icons.phone,
                       color: const Color(0xFF51B082),
@@ -290,6 +294,8 @@ class LoginScreen extends GetView<LoginController> {
 
 // Widget auxiliar privado para los botones sociales
 class _SocialButton extends StatelessWidget {
+  /// Nombre que anuncia el lector de pantalla
+  final String etiqueta;
   final Widget child;
   final Color backgroundColor;
   final bool hasBorder;
@@ -300,28 +306,35 @@ class _SocialButton extends StatelessWidget {
     required this.backgroundColor,
     this.hasBorder = false,
     required this.onTap,
+    required this.etiqueta,
   });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    return Semantics(
+      button: true,
+      label: etiqueta,
+      excludeSemantics: true,
       onTap: onTap,
-      borderRadius: BorderRadius.circular(12.r),
-      child: Container(
-        width: 95.w,
-        height: 60.h,
-        decoration: BoxDecoration(
-          color: backgroundColor,
-          borderRadius: BorderRadius.circular(12.r),
-          border: hasBorder
-              ? Border.all(
-                  color: const Color(0xFFEEEEEE),
-                  width: 1.5,
-                )
-              : null,
-        ),
-        child: Center(
-          child: child,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12.r),
+        child: Container(
+          width: 95.w,
+          height: 60.h,
+          decoration: BoxDecoration(
+            color: backgroundColor,
+            borderRadius: BorderRadius.circular(12.r),
+            border: hasBorder
+                ? Border.all(
+                    color: const Color(0xFFEEEEEE),
+                    width: 1.5,
+                  )
+                : null,
+          ),
+          child: Center(
+            child: child,
+          ),
         ),
       ),
     );

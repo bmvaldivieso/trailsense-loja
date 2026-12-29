@@ -108,6 +108,7 @@ class DetalleReporteScreen extends GetView<DetalleReporteController> {
             CircleAvatar(
               backgroundColor: Colors.white,
               child: IconButton(
+                tooltip: 'Atrás',
                 icon: const Icon(Icons.arrow_back, color: Colors.black, size: 20),
                 onPressed: () => _volverAReportes(),
               ),
@@ -149,6 +150,7 @@ class DetalleReporteScreen extends GetView<DetalleReporteController> {
             ),
           ),
           IconButton(
+            tooltip: 'Cerrar',
             icon: Icon(Icons.cancel, color: Colors.grey.shade400, size: 24.r),
             onPressed: () => _volverAReportes(),
           ),
@@ -171,15 +173,21 @@ class DetalleReporteScreen extends GetView<DetalleReporteController> {
                 Expanded(child: _buildMetricas(reporte, cat)),
                 // Imagen principal
                 if (reporte.fotos.isNotEmpty)
-                  GestureDetector(
+                  Semantics(
+                    button: true,
+                    label: 'Ampliar foto 1',
+                    excludeSemantics: true,
                     onTap: () => _abrirImagenCompleta(context, reporte.fotos.first.url),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(10.r),
-                      child: Image.network(
-                        reporte.fotos.first.url,
-                        width: 140.w,
-                        height: 90.h,
-                        fit: BoxFit.cover,
+                    child: GestureDetector(
+                      onTap: () => _abrirImagenCompleta(context, reporte.fotos.first.url),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(10.r),
+                        child: Image.network(
+                          reporte.fotos.first.url,
+                          width: 140.w,
+                          height: 90.h,
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
                   ),
@@ -264,15 +272,21 @@ class DetalleReporteScreen extends GetView<DetalleReporteController> {
           itemCount: reporte.fotos.length - 1,
           separatorBuilder: (_, _) => SizedBox(width: 8.w),
           // Tira de fotos adicionales
-          itemBuilder: (context, index) => GestureDetector(
+          itemBuilder: (context, index) => Semantics(
+            button: true,
+            label: 'Ampliar foto ${index + 2}',
+            excludeSemantics: true,
             onTap: () => _abrirImagenCompleta(context, reporte.fotos[index + 1].url),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(8.r),
-              child: Image.network(
-                reporte.fotos[index + 1].url,
-                width: 80.w,
-                height: 80.h,
-                fit: BoxFit.cover,
+            child: GestureDetector(
+              onTap: () => _abrirImagenCompleta(context, reporte.fotos[index + 1].url),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8.r),
+                child: Image.network(
+                  reporte.fotos[index + 1].url,
+                  width: 80.w,
+                  height: 80.h,
+                  fit: BoxFit.cover,
+                ),
               ),
             ),
           ),

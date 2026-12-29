@@ -30,6 +30,7 @@ class SenderosScreen extends GetView<SenderosController> {
           PanelDeslizable(
             botonFlotante: FloatingActionButton.small(
               heroTag: 'gps_senderos',
+              tooltip: 'Mi ubicación',
               backgroundColor: Colors.white,
               onPressed: controller.centrarEnMiUbicacion,
               child: Obx(() => controller.buscandoUbicacion.value
@@ -285,6 +286,7 @@ class SenderosScreen extends GetView<SenderosController> {
               ),
             ),
             IconButton(
+              tooltip: 'Ver detalle de ${sendero.nombre}',
               icon: const Icon(Icons.chevron_right, color: Colors.black54),
               onPressed: () => Get.toNamed('/detalle-sendero', arguments: sendero.id),
             ),

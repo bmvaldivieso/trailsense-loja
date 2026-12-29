@@ -23,6 +23,7 @@ class MisReportesScreen extends GetView<MisReportesController> {
         surfaceTintColor: Colors.transparent,
         leading: Builder(
           builder: (context) => IconButton(
+            tooltip: 'Atrás',
             icon: const Icon(Icons.arrow_back, color: Colors.black),
             onPressed: () => _volver(context),
           ),
@@ -35,10 +36,12 @@ class MisReportesScreen extends GetView<MisReportesController> {
         ),
         actions: [
           IconButton(
+            tooltip: 'Buscar reportes',
             icon: const Icon(Icons.search, color: _azul),
             onPressed: controller.toggleBusqueda,
           ),
           IconButton(
+            tooltip: 'Crear reporte',
             icon: const Icon(
               Icons.add_circle_outline,
               color: _azul,
@@ -164,9 +167,10 @@ class MisReportesScreen extends GetView<MisReportesController> {
                 borderRadius: BorderRadius.circular(10.r),
               ),
             ),
-            child: const Text(
+            child: Text(
               'Detalle',
-              style: TextStyle(color: Colors.white),
+              semanticsLabel: 'Ver detalle del reporte ${reporte.id}, ${reporte.senderoNombre}',
+              style: const TextStyle(color: Colors.white),
             ),
           ),
         ],

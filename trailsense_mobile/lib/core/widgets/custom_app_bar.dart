@@ -12,6 +12,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       backgroundColor: Colors.white,
       elevation: 0,
       leading: IconButton(
+        tooltip: 'Abrir menú',
         icon: Icon(Icons.menu, color: const Color(0xFF3B82F6), size: 28.r),
         onPressed: () => Scaffold.of(context).openDrawer(),
       ),

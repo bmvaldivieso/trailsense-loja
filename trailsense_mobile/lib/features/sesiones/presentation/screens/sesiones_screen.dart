@@ -147,6 +147,7 @@ class SesionesScreen extends GetView<SesionesController> {
               ),
             ),
             IconButton(
+              tooltip: 'Ver detalle de ${sesion.nombreMostrable}',
               icon: const Icon(Icons.chevron_right, color: Colors.black54),
               onPressed: () => Get.toNamed('/detalle-recorrido', arguments: sesion.id),
             ),

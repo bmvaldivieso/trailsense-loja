@@ -42,6 +42,7 @@ class DetalleRecorridoScreen extends GetView<DetalleRecorridoController> {
                 child: CircleAvatar(
                   backgroundColor: Colors.white,
                   child: IconButton(
+                    tooltip: 'Atrás',
                     icon: const Icon(Icons.arrow_back, color: Colors.black, size: 20),
                     onPressed: () {
                       if (Get.isRegistered<SesionesController>()) {
@@ -82,7 +83,7 @@ class DetalleRecorridoScreen extends GetView<DetalleRecorridoController> {
                             ),
                     ),
                   ),
-                  IconButton(icon: Icon(Icons.cancel, color: Colors.grey.shade400, size: 24.r), onPressed: () => Get.back()),
+                  IconButton(tooltip: 'Cerrar', icon: Icon(Icons.cancel, color: Colors.grey.shade400, size: 24.r), onPressed: () => Get.back()),
                 ],
               ),
               cuerpo: Column(

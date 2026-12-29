@@ -40,7 +40,7 @@ class SelectorGenero extends StatelessWidget {
   Widget _opcion(String valor, IconData icono) {
     final activo = seleccionado == valor;
     final caja = Container(
-      padding: EdgeInsets.all(8.r),
+      padding: EdgeInsets.all(alSeleccionar == null ? 8.r : 10.r),
       decoration: BoxDecoration(
         color: activo ? _azul : Colors.transparent,
         borderRadius: BorderRadius.circular(10.r),
@@ -55,7 +55,17 @@ class SelectorGenero extends StatelessWidget {
         size: 28.r,
       ),
     );
-    if (alSeleccionar == null) return caja;
-    return GestureDetector(onTap: () => alSeleccionar!(valor), child: caja);
+    final nombre = valor == 'M' ? 'Género masculino' : 'Género femenino';
+    if (alSeleccionar == null) {
+      return Semantics(label: nombre, selected: activo, child: caja);
+    }
+    return Semantics(
+      button: true,
+      selected: activo,
+      label: nombre,
+      excludeSemantics: true,
+      onTap: () => alSeleccionar!(valor),
+      child: GestureDetector(onTap: () => alSeleccionar!(valor), child: caja),
+    );
   }
 }

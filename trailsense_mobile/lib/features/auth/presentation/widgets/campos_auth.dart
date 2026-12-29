@@ -127,6 +127,7 @@ class CampoContrasena extends StatelessWidget {
         obscureText: !mostrar.value,
         textInputAction: textInputAction,
         suffixIcon: IconButton(
+          tooltip: mostrar.value ? 'Ocultar contraseña' : 'Mostrar contraseña',
           icon: Icon(
             mostrar.value ? Icons.visibility_off : Icons.visibility,
             color: Colors.grey,

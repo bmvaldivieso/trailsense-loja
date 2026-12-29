@@ -77,6 +77,7 @@ class DetalleSenderoScreen extends GetView<DetalleSenderoController> {
                       CircleAvatar(
                         backgroundColor: Colors.white,
                         child: IconButton(
+                          tooltip: 'Atrás',
                           icon: const Icon(
                             Icons.arrow_back,
                             color: Colors.black,
@@ -134,6 +135,7 @@ class DetalleSenderoScreen extends GetView<DetalleSenderoController> {
                       ),
                     ),
                     IconButton(
+                      tooltip: 'Cerrar',
                       icon: Icon(Icons.cancel, color: Colors.grey.shade400, size: 24.r),
                       onPressed: _volverASenderos,
                     ),

@@ -16,6 +16,7 @@ class VerifyCodeScreen extends GetView<RegisterController> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
+          tooltip: 'Atrás',
           icon: Icon(
             Icons.arrow_back,
             color: Colors.black,

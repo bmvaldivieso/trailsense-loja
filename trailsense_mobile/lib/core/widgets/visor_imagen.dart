@@ -33,6 +33,7 @@ class _VisorImagen extends StatelessWidget {
                   child: Image.network(
                     url,
                     fit: BoxFit.contain,
+                    semanticLabel: 'Foto ampliada',
                     loadingBuilder: (BuildContext c, Widget child, ImageChunkEvent? progreso) =>
                         progreso == null ? child : const CircularProgressIndicator(color: Colors.white),
                     errorBuilder: (BuildContext c, Object e, StackTrace? s) =>

@@ -16,6 +16,7 @@ class NuevoRecorridoScreen extends GetView<NuevoRecorridoController> {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
+          tooltip: 'Atrás',
           icon: const Icon(Icons.arrow_back, color: Colors.black87),
           onPressed: () {
             if (controller.estado.value == 'inicial' || controller.estado.value == 'finalizada') {
@@ -197,36 +198,42 @@ class _BotonObturadorState extends State<_BotonObturador> with SingleTickerProvi
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTapDown: (_) => _controllerAnim.forward(),
-      onTapUp: (_) {
-        _controllerAnim.reverse();
-        widget.onTap();
-      },
-      onTapCancel: () => _controllerAnim.reverse(),
-      child: AnimatedBuilder(
-        animation: _escala,
-        builder: (context, child) => Transform.scale(scale: _escala.value, child: child),
-        child: Container(
-          width: 76.w,
-          height: 76.h,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.black.withValues(alpha: 0.06),
-            border: Border.all(color: Colors.white, width: 4.w),
-            boxShadow: [
-              BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 8, offset: const Offset(0, 2)),
-            ],
-          ),
-          child: Center(
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 220),
-              curve: Curves.easeInOut,
-              width: widget.detener ? 30.w : 54.w,
-              height: widget.detener ? 30.h : 54.h,
-              decoration: BoxDecoration(
-                color: const Color(0xFFFF3B30),
-                borderRadius: BorderRadius.circular(widget.detener ? 8.r : 27.r),
+    return Semantics(
+      button: true,
+      label: widget.detener ? 'Finalizar recorrido' : 'Iniciar recorrido',
+      excludeSemantics: true,
+      onTap: widget.onTap,
+      child: GestureDetector(
+        onTapDown: (_) => _controllerAnim.forward(),
+        onTapUp: (_) {
+          _controllerAnim.reverse();
+          widget.onTap();
+        },
+        onTapCancel: () => _controllerAnim.reverse(),
+        child: AnimatedBuilder(
+          animation: _escala,
+          builder: (context, child) => Transform.scale(scale: _escala.value, child: child),
+          child: Container(
+            width: 76.w,
+            height: 76.h,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.black.withValues(alpha: 0.06),
+              border: Border.all(color: Colors.white, width: 4.w),
+              boxShadow: [
+                BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 8, offset: const Offset(0, 2)),
+              ],
+            ),
+            child: Center(
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeInOut,
+                width: widget.detener ? 30.w : 54.w,
+                height: widget.detener ? 30.h : 54.h,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFF3B30),
+                  borderRadius: BorderRadius.circular(widget.detener ? 8.r : 27.r),
+                ),
               ),
             ),
           ),
@@ -246,21 +253,27 @@ class _BotonSecundario extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      label: icono == Icons.pause_rounded ? 'Pausar recorrido' : 'Reanudar recorrido',
+      excludeSemantics: true,
       onTap: onTap,
-      child: Container(
-        width: 56.w,
-        height: 56.h,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: const Color(0xFFEBF3FE),
-          border: Border.all(color: const Color(0xFFD0E2FF), width: 2.w),
-        ),
-        child: Center(
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 200),
-            transitionBuilder: (child, animation) => ScaleTransition(scale: animation, child: child),
-            child: Icon(icono, key: ValueKey(icono), color: const Color(0xFF2D3142), size: 26.sp),
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: 56.w,
+          height: 56.h,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: const Color(0xFFEBF3FE),
+            border: Border.all(color: const Color(0xFFD0E2FF), width: 2.w),
+          ),
+          child: Center(
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 200),
+              transitionBuilder: (child, animation) => ScaleTransition(scale: animation, child: child),
+              child: Icon(icono, key: ValueKey(icono), color: const Color(0xFF2D3142), size: 26.sp),
+            ),
           ),
         ),
       ),

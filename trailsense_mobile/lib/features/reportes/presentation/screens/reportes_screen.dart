@@ -199,6 +199,7 @@ class ReportesScreen extends GetView<ReportesController> {
               ),
             ),
             IconButton(
+              tooltip: 'Ver detalle del reporte de ${reporte.senderoNombre}',
               icon: const Icon(Icons.chevron_right, color: Colors.black54),
               onPressed: () => Get.toNamed('/detalle-reporte', arguments: reporte.id),
             ),
