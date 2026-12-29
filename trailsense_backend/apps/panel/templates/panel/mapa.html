@@ -16,6 +16,21 @@
     <i class="bi bi-crosshair"></i>
 </button>
 
+<details class="leyenda-mapa" open>
+    <summary>Leyenda</summary>
+    <ul>
+        <li><svg width="36" height="8" aria-hidden="true"><line x1="0" y1="4" x2="36" y2="4" stroke="#1d4ed8" stroke-width="4" stroke-linecap="butt"/></svg> Sendero bueno</li>
+        <li><svg width="36" height="8" aria-hidden="true"><line x1="0" y1="4" x2="36" y2="4" stroke="#b45309" stroke-width="4" stroke-linecap="butt" stroke-dasharray="14 8"/></svg> Con alertas menores</li>
+        <li><svg width="36" height="8" aria-hidden="true"><line x1="0" y1="4" x2="36" y2="4" stroke="#dc2626" stroke-width="4" stroke-linecap="butt" stroke-dasharray="4 7"/></svg> Crítico</li>
+        <li><svg width="36" height="8" aria-hidden="true"><line x1="0" y1="4" x2="36" y2="4" stroke="#7c3aed" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 8"/></svg> Recorrido</li>
+        <li><span class="pin-incidencia" style="background:#c2410c" aria-hidden="true"><i class="bi bi-cone-striped"></i></span> Deterioro del camino</li>
+        <li><span class="pin-incidencia" style="background:#a16207" aria-hidden="true"><i class="bi bi-signpost"></i></span> Señalización deficiente</li>
+        <li><span class="pin-incidencia" style="background:#15803d" aria-hidden="true"><i class="bi bi-trash"></i></span> Acumulación de residuos</li>
+        <li><span class="pin-incidencia" style="background:#dc2626" aria-hidden="true"><i class="bi bi-exclamation-triangle"></i></span> Obstáculo</li>
+        <li><span class="pin-incidencia" style="background:#7f1d1d" aria-hidden="true"><i class="bi bi-shield-exclamation"></i></span> Riesgo de seguridad</li>
+    </ul>
+</details>
+
 <section id="panelMapa" class="panel-mapa">
     <div id="visorFoto" class="visor-foto d-none" role="dialog" aria-modal="true" aria-label="Foto ampliada" tabindex="-1">
         <img id="visorFotoImg" src="" alt="Foto ampliada" draggable="false">

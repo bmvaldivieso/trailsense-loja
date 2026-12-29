@@ -111,3 +111,13 @@
 .lista-mapa:focus-visible, .detalle-mapa:focus-visible, .item-mapa:focus-visible { outline: 3px solid #2563eb; outline-offset: -3px; }
 .btn-foto:focus-visible { outline: 3px solid #2563eb; outline-offset: -1px; }
 .btn-foto:focus-visible img { padding: 3px; }
+
+/* ---------- Incidencias y leyenda ---------- */
+.pin-incidencia { display: flex; align-items: center; justify-content: center; border-radius: 8px; color: #fff; border: 2px solid #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); }
+.pin-incidencia.activo { outline: 3px solid #111827; }
+.pin-mapa .pin-incidencia i { filter: none; }
+.leyenda-mapa { position: absolute; top: 12px; left: 60px; z-index: 4; background: #fff; border-radius: 12px; padding: 8px 12px; font-size: 0.75rem; color: #1e2a44; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); }
+.leyenda-mapa summary { font-weight: 800; cursor: pointer; }
+.leyenda-mapa ul { list-style: none; margin: 6px 0 0; padding: 0; }
+.leyenda-mapa li { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.leyenda-mapa .pin-incidencia { width: 20px; height: 20px; font-size: 0.65rem; border-radius: 6px; margin: 0 8px; }

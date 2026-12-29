@@ -50,7 +50,12 @@ html, body {
 
 .marquee { overflow: hidden; white-space: nowrap; }
 .marquee-texto { display: inline-block; }
-.marquee-activo .marquee-texto {
+/* El texto solo se mueve al pasar el cursor o al enfocar su tarjeta (WCAG 2.2.2) */
+.marquee-activo:hover .marquee-texto,
+.card:hover .marquee-activo .marquee-texto,
+.card:focus-within .marquee-activo .marquee-texto,
+.item-mapa:hover .marquee-activo .marquee-texto,
+.item-mapa:focus .marquee-activo .marquee-texto {
     animation: marquee-ida-vuelta var(--dur, 6s) ease-in-out infinite alternate;
 }
 @keyframes marquee-ida-vuelta {
@@ -58,7 +63,8 @@ html, body {
     85%, 100% { transform: translateX(var(--desp, 0)); }
 }
 @media (prefers-reduced-motion: reduce) {
-    .marquee-activo .marquee-texto { animation: none; }
+    .marquee { white-space: normal; }
+    .marquee .marquee-texto { display: inline; animation: none !important; }
 }
 
 
@@ -85,12 +91,13 @@ html, body {
     color: #5c636a; font-size: .9rem;
 }
 .search-input-group .buscador-ayuda-texto { display: inline-block; }
-.search-input-group .buscador-ayuda.desplazando .buscador-ayuda-texto {
+.search-input-group:hover .buscador-ayuda.desplazando .buscador-ayuda-texto,
+.search-input-group:focus-within .buscador-ayuda.desplazando .buscador-ayuda-texto {
     animation: marquee-ida-vuelta var(--dur, 6s) ease-in-out infinite alternate;
 }
 .search-input-group.con-texto .buscador-ayuda { display: none; }
 @media (prefers-reduced-motion: reduce) {
-    .search-input-group .buscador-ayuda.desplazando .buscador-ayuda-texto { animation: none; }
+    .search-input-group .buscador-ayuda.desplazando .buscador-ayuda-texto { animation: none !important; }
 }
 
 /* Elemento señalado al llegar desde el buscador o la campana */

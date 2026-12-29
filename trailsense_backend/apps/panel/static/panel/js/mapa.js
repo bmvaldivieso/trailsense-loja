@@ -3,9 +3,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const REFRESCO_MS = 60000;
     const CENTRO_LOJA = [-3.9973, -79.2005];
 
-    const COLOR_ESTADO_SENDERO = { bueno: '#3b82f6', alerta: '#f59e0b', critico: '#dc2626' };
+    const COLOR_ESTADO_SENDERO = { bueno: '#1d4ed8', alerta: '#b45309', critico: '#dc2626' };
     const COLOR_ESTADO_REPORTE = { pendiente: '#f59e0b', aprobado: '#16a34a', rechazado: '#dc2626' };
-    const COLOR_CATEGORIA = { deterioro: '#f97316', senalizacion: '#eab308', residuos: '#16a34a', obstaculo: '#ef4444', seguridad: '#b91c1c' };
+    const COLOR_CATEGORIA = { deterioro: '#c2410c', senalizacion: '#a16207', residuos: '#15803d', obstaculo: '#dc2626', seguridad: '#7f1d1d' };
+    // Cada categoría y estado tiene además una forma propia, para no depender solo del color
+    const ICONO_CATEGORIA = { deterioro: 'bi-cone-striped', senalizacion: 'bi-signpost', residuos: 'bi-trash', obstaculo: 'bi-exclamation-triangle', seguridad: 'bi-shield-exclamation' };
+    const TRAZO_SENDERO = { bueno: null, alerta: '14 8', critico: '4 7' };
     const COLOR_RECORRIDO = '#7c3aed';
     const COLOR_PIN_SENDERO = '#1e293b';
 
@@ -107,8 +110,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // ---------------------------------------------------------------- estilos
-    const estiloSendero = (s, activo) => ({ color: COLOR_ESTADO_SENDERO[s.estado] || '#64748b', weight: activo ? 8 : 5, opacity: activo ? 1 : 0.85 });
-    const estiloRecorrido = activo => ({ color: COLOR_RECORRIDO, weight: activo ? 7 : 4, opacity: activo ? 1 : 0.65, dashArray: activo ? null : '6 6' });
+    const estiloSendero = (s, activo) => ({ color: COLOR_ESTADO_SENDERO[s.estado] || '#64748b', weight: activo ? 8 : 5, opacity: activo ? 1 : 0.85, dashArray: TRAZO_SENDERO[s.estado] || null, lineCap: 'butt' });
+    const estiloRecorrido = activo => ({ color: COLOR_RECORRIDO, weight: activo ? 7 : 4, opacity: activo ? 1 : 0.65, dashArray: activo ? '1 11' : '1 8', lineCap: 'round' });
+
+    function iconoIncidencia(categoria, activo) {
+        const t = activo ? 38 : 28;
+        return L.divIcon({
+            className: 'pin-mapa',
+            html: `<span class="pin-incidencia${activo ? ' activo' : ''}" style="background:${COLOR_CATEGORIA[categoria] || '#dc2626'};width:${t}px;height:${t}px;font-size:${Math.round(t / 2)}px"><i class="bi ${ICONO_CATEGORIA[categoria] || 'bi-exclamation-triangle'}"></i></span>`,
+            iconSize: [t, t], iconAnchor: [t / 2, t / 2],
+        });
+    }
 
     function iconoPin(color, tam, activo) {
         const t = activo ? Math.round(tam * 1.3) : tam;
@@ -134,7 +146,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
         Object.values(registro.incidencias).forEach(r => {
             const activo = esSel('incidencias', r.item.id);
-            r.marker.setIcon(iconoPin(COLOR_CATEGORIA[r.item.categoria] || '#ef4444', 32, activo));
+            r.marker.setIcon(iconoIncidencia(r.item.categoria, activo));
             r.marker.setZIndexOffset(activo ? 1000 : 0);
         });
     }
@@ -389,7 +401,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         filtrados('incidencias').forEach(i => {
-            const marker = L.marker([i.lat, i.lon], { icon: iconoPin(COLOR_CATEGORIA[i.categoria] || '#ef4444', 32), keyboard: false }).addTo(capas.incidencias);
+            const marker = L.marker([i.lat, i.lon], { icon: iconoIncidencia(i.categoria, false), keyboard: false }).addTo(capas.incidencias);
             marker.on('click', e => seleccionar('incidencias', i.id, { anclaje: e.latlng }));
             registro.incidencias[i.id] = { marker, item: i };
         });

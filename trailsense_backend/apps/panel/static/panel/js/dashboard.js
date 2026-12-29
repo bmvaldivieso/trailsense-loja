@@ -4,8 +4,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const IMG_AVATAR = 'https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_1280.png';
     const IMG_SENDERO = 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80';
-    const COLOR_ESTADO_SENDERO = { bueno: '#3b82f6', alerta: '#f59e0b', critico: '#dc2626' };
-    const COLORES_CATEGORIA = ['#f97316', '#eab308', '#16a34a', '#ef4444', '#6366f1'];
+    const COLOR_ESTADO_SENDERO = { bueno: '#1d4ed8', alerta: '#b45309', critico: '#dc2626' };
+    const COLORES_CATEGORIA = ['#f97316', '#eab308', '#16a34a', '#ef4444', '#4f46e5'];
+    const TEXTO_CATEGORIA = ['#111827', '#111827', '#111827', '#111827', '#ffffff'];
+    const NOMBRE_CORTO_SALUD = { bueno: 'Bueno', alerta: 'Alerta', critico: 'Crítico' };
     const ICONOS_TIPO = {
         reporte_creado: 'bi-megaphone text-danger',
         perfil_actualizado: 'bi-person-gear text-primary',
@@ -28,21 +30,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const modalGuia = el('modalGuiaDashboard');
     if (modalGuia) document.body.appendChild(modalGuia);
 
-    // Si el título de una tarjeta no cabe, se activa la animación que lo desplaza
-    function activarMarquee() {
-        document.querySelectorAll('.marquee-texto').forEach(t => {
-            t.classList.remove('marquee-activo');
-            t.style.removeProperty('--desp');
-            const extra = t.offsetWidth - t.parentElement.clientWidth;
-            if (extra > 2) {
-                t.style.setProperty('--desp', `-${extra + 6}px`);
-                t.style.animationDuration = `${Math.max(5, extra / 20 + 4)}s`;
-                t.classList.add('marquee-activo');
-            }
-        });
-    }
-    window.addEventListener('resize', activarMarquee);
-
     // Los nombres y descripciones los escriben usuarios: se escapan antes de insertarlos como HTML
     function esc(t) {
         return String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -56,16 +43,15 @@ document.addEventListener('DOMContentLoaded', function () {
     // ------------------------------------------------------------ bloques HTML
     function renderKpis(kpis) {
         el('kpisDashboard').innerHTML = kpis.map(k => `
-            <div class="col-6 col-lg kpi-col">
+            <div class="col-6 col-md-4 col-xl kpi-col">
                 <div class="card-dash kpi-card">
                     <div class="kpi-icono bg-${k.color} bg-opacity-10 text-${k.color}"><i class="bi ${k.icono}"></i></div>
                     <div class="kpi-texto">
-                        <div class="marquee-caja text-muted small" title="${esc(k.etiqueta)}"><span class="marquee-texto">${esc(k.etiqueta)}</span></div>
+                        <div class="kpi-etiqueta text-muted small">${esc(k.etiqueta)}</div>
                         <div class="fs-4 fw-bold">${esc(k.valor)}</div>
                     </div>
                 </div>
             </div>`).join('');
-        activarMarquee();
     }
 
     function renderKV(id, items) {
@@ -153,6 +139,58 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // ---------------------------------------------------------------- gráficos
+    // Texto alternativo del gráfico: el canvas por sí solo no dice nada a un lector de pantalla
+    function describir(id, titulo, etiquetas, series) {
+        const canvas = el(id);
+        if (!canvas) return;
+        const datos = etiquetas.map((e, i) => `${e}: ${series.map(s => `${s.nombre}${s.valores[i]}`).join(', ')}`).join('; ');
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', `${titulo}. ${datos}`);
+    }
+
+    // Escribe cada etiqueta dentro de su segmento (o fuera si no cabe), para no depender solo del color
+    const etiquetasSegmentos = {
+        id: 'etiquetasSegmentos',
+        afterDatasetsDraw(chart, _args, opciones) {
+            if (!opciones.textos) return;
+            const ctx = chart.ctx;
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.font = 'bold 12px system-ui, sans-serif';
+            chart.getDatasetMeta(0).data.forEach((arco, i) => {
+                if (!chart.data.datasets[0].data[i] || !chart.getDataVisibility(i)) return;
+                const { x, y, startAngle, endAngle, innerRadius, outerRadius } =
+                    arco.getProps(['x', 'y', 'startAngle', 'endAngle', 'innerRadius', 'outerRadius'], true);
+                const angulo = (startAngle + endAngle) / 2;
+                const radio = innerRadius ? (innerRadius + outerRadius) / 2 : outerRadius * 0.65;
+                const lineas = opciones.textos[i];
+                const ancho = Math.max(...lineas.map(t => ctx.measureText(t).width));
+                // Va dentro solo si las cuatro esquinas del texto quedan dentro del segmento
+                const tx = x + Math.cos(angulo) * radio, ty = y + Math.sin(angulo) * radio;
+                const medio = ancho / 2 + 2, alto = lineas.length * 7;
+                const cabe = [[-medio, -alto], [medio, -alto], [-medio, alto], [medio, alto]].every(([dx, dy]) => {
+                    const px = tx + dx - x, py = ty + dy - y, dist = Math.hypot(px, py);
+                    const giro = (Math.atan2(py, px) - startAngle + 4 * Math.PI) % (2 * Math.PI);
+                    return dist >= innerRadius && dist <= outerRadius && giro <= endAngle - startAngle + 0.001;
+                });
+                const r = cabe ? radio : outerRadius + 16;
+                const cx = x + Math.cos(angulo) * r, cy = y + Math.sin(angulo) * r;
+                if (!cabe) {
+                    ctx.strokeStyle = '#475569';
+                    ctx.beginPath();
+                    ctx.moveTo(x + Math.cos(angulo) * outerRadius, y + Math.sin(angulo) * outerRadius);
+                    ctx.lineTo(x + Math.cos(angulo) * (outerRadius + 7), y + Math.sin(angulo) * (outerRadius + 7));
+                    ctx.stroke();
+                }
+                ctx.fillStyle = cabe ? opciones.colores[i] : '#111827';
+                const salida = cabe ? lineas : [lineas.join(' ')];
+                salida.forEach((t, j) => ctx.fillText(t, cx, cy + (j - (salida.length - 1) / 2) * 14));
+            });
+            ctx.restore();
+        },
+    };
+
     function dibujar(id, config) {
         const canvas = el(id);
         if (!canvas) return;
@@ -170,20 +208,26 @@ document.addEventListener('DOMContentLoaded', function () {
         dibujar('graficoSemanal', {
             type: 'bar',
             data: { labels: s.etiquetas, datasets: [
-                { label: 'Reportes', data: s.reportes, backgroundColor: '#2dd4bf', borderRadius: 8 },
-                { label: 'Recorridos', data: s.recorridos, backgroundColor: '#3b82f6', borderRadius: 8 },
+                { label: 'Reportes', data: s.reportes, backgroundColor: '#5eead4', borderColor: '#115e59', borderWidth: 2, borderRadius: 8 },
+                { label: 'Recorridos', data: s.recorridos, backgroundColor: '#1e3a8a', borderRadius: 8 },
             ] },
             options: { ...opcionesBase, plugins: { legend: { position: 'top', align: 'end' } } },
         });
+
+        describir('graficoSemanal', 'Actividad semanal', s.etiquetas, [{ nombre: 'reportes ', valores: s.reportes }, { nombre: 'recorridos ', valores: s.recorridos }]);
 
         const cats = d.incidencias_categoria;
         const hayCats = cats.some(c => c.valor > 0);
         dibujar('graficoCategorias', {
             type: 'pie',
             data: hayCats
-                ? { labels: cats.map(c => `${c.etiqueta} (${c.valor})`), datasets: [{ data: cats.map(c => c.valor), backgroundColor: COLORES_CATEGORIA, borderWidth: 2, borderColor: '#fff' }] }
+                ? { labels: cats.map((c, i) => `${i + 1} · ${c.etiqueta} (${c.valor})`), datasets: [{ data: cats.map(c => c.valor), backgroundColor: COLORES_CATEGORIA, borderWidth: 2, borderColor: '#fff' }] }
                 : { labels: ['Sin datos'], datasets: [{ data: [1], backgroundColor: ['#e5e7eb'] }] },
-            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' }, tooltip: { enabled: hayCats } } },
+            plugins: [etiquetasSegmentos],
+            options: { responsive: true, maintainAspectRatio: false, layout: { padding: 24 }, plugins: {
+                legend: { position: 'bottom' }, tooltip: { enabled: hayCats },
+                etiquetasSegmentos: { textos: hayCats ? cats.map((c, i) => [String(i + 1)]) : null, colores: TEXTO_CATEGORIA },
+            } },
         });
 
         dibujar('graficoBalance', {
@@ -211,8 +255,19 @@ document.addEventListener('DOMContentLoaded', function () {
             data: haySalud
                 ? { labels: salud.map(x => `${x.etiqueta} (${x.valor})`), datasets: [{ data: salud.map(x => x.valor), backgroundColor: salud.map(x => COLOR_ESTADO_SENDERO[x.clave]), borderWidth: 2, borderColor: '#fff' }] }
                 : { labels: ['Sin datos'], datasets: [{ data: [1], backgroundColor: ['#e5e7eb'] }] },
-            options: { responsive: true, maintainAspectRatio: false, cutout: '60%', plugins: { legend: { position: 'bottom' }, tooltip: { enabled: haySalud } } },
+            plugins: [etiquetasSegmentos],
+            options: { responsive: true, maintainAspectRatio: false, cutout: '35%', layout: { padding: 24 }, plugins: {
+                legend: { position: 'bottom' }, tooltip: { enabled: haySalud },
+                etiquetasSegmentos: { textos: haySalud ? salud.map(x => [NOMBRE_CORTO_SALUD[x.clave] || x.etiqueta, String(x.valor)]) : null, colores: salud.map(() => '#ffffff') },
+            } },
         });
+
+        const unaSerie = (id, titulo, x) => describir(id, titulo, x.etiquetas, [{ nombre: '', valores: x.valores }]);
+        unaSerie('graficoBalance', 'Historial de balance de incidencias', d.balance_mensual);
+        unaSerie('graficoRegistros', 'Nuevos senderistas por mes', d.registros_mensuales);
+        unaSerie('graficoRecorridos', 'Recorridos finalizados por mes', d.recorridos_mensuales);
+        describir('graficoCategorias', 'Incidencias por categoría', cats.map(c => c.etiqueta), [{ nombre: '', valores: cats.map(c => c.valor) }]);
+        describir('graficoSalud', 'Estado de los senderos', salud.map(x => x.etiqueta), [{ nombre: '', valores: salud.map(x => x.valor) }]);
     }
 
     // -------------------------------------------------------------------- mapa
