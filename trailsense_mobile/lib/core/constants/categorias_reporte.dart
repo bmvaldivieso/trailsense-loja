@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'colores.dart';
 
 class CategoriaReporte {
   final String valor;
@@ -15,9 +16,9 @@ class CategoriaReporte {
 }
 
 const List<CategoriaReporte> categoriasReporte = [
-  CategoriaReporte(valor: 'deterioro', etiqueta: 'Deterioro del camino', icono: Icons.terrain, color: Color(0xFFFF8A00)),
-  CategoriaReporte(valor: 'senalizacion', etiqueta: 'Señalización deficiente', icono: Icons.signpost, color: Color(0xFFF59E0B)),
-  CategoriaReporte(valor: 'residuos', etiqueta: 'Acumulación de residuos', icono: Icons.delete_outline, color: Color(0xFF16A34A)),
+  CategoriaReporte(valor: 'deterioro', etiqueta: 'Deterioro del camino', icono: Icons.terrain, color: Colores.naranja),
+  CategoriaReporte(valor: 'senalizacion', etiqueta: 'Señalización deficiente', icono: Icons.signpost, color: Colores.ambar),
+  CategoriaReporte(valor: 'residuos', etiqueta: 'Acumulación de residuos', icono: Icons.delete_outline, color: Colores.verde),
   CategoriaReporte(valor: 'obstaculo', etiqueta: 'Obstáculo', icono: Icons.block, color: Color(0xFFEF4444)),
   CategoriaReporte(valor: 'seguridad', etiqueta: 'Riesgo de seguridad', icono: Icons.warning_amber, color: Color(0xFFDC2626)),
 ];

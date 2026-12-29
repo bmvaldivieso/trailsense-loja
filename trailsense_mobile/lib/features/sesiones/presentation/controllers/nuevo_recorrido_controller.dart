@@ -20,6 +20,7 @@ import '../../../notificaciones/presentation/controllers/notificaciones_controll
 
 import 'package:sensors_plus/sensors_plus.dart';
 import '../../../../core/sensors/detector_pasos.dart';
+import '../../../../core/constants/colores.dart';
 
 class NuevoRecorridoController extends GetxController {
   final SesionesRepository _repository = SesionesRepository();
@@ -673,7 +674,7 @@ class NuevoRecorridoController extends GetxController {
         duration: const Duration(seconds: 10),
         backgroundColor: const Color(0xFFFFF4E5),
         colorText: const Color(0xFF7A3E00),
-        icon: const Icon(Icons.warning_amber_rounded, color: Color(0xFFF97316)),
+        icon: const Icon(Icons.warning_amber_rounded, color: Colores.naranja),
         margin: const EdgeInsets.all(12),
         borderRadius: 12,
         onTap: (_) => Get.toNamed('/detalle-notificacion', arguments: n.id),

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../controllers/nuevo_recorrido_controller.dart';
+import '../../../../core/constants/colores.dart';
 
 class NuevoRecorridoScreen extends GetView<NuevoRecorridoController> {
   const NuevoRecorridoScreen({super.key});
@@ -51,7 +52,7 @@ class NuevoRecorridoScreen extends GetView<NuevoRecorridoController> {
                   if (nombre == null) return const SizedBox.shrink();
                   return Padding(
                     padding: EdgeInsets.only(top: 6.h),
-                    child: Text('Recorriendo: $nombre', style: TextStyle(fontSize: 13.sp, color: Colors.grey[600])),
+                    child: Text('Recorriendo: $nombre', style: TextStyle(fontSize: 13.sp, color: Colores.gris)),
                   );
                 }),
                 SizedBox(height: 20.h),
@@ -67,6 +68,7 @@ class NuevoRecorridoScreen extends GetView<NuevoRecorridoController> {
                       padding: EdgeInsets.all(14.w),
                       child: Image.asset(
                         'assets/images/ruta.png',
+                        excludeFromSemantics: true,
                         fit: BoxFit.contain,
                       ),
                     ),
@@ -96,12 +98,12 @@ class NuevoRecorridoScreen extends GetView<NuevoRecorridoController> {
   }
 
   Widget _buildEstadoBadge(String estado) {
-    final colores = {'inicial': Colors.grey, 'grabando': const Color(0xFF138A72), 'pausada': Colors.orange, 'finalizada': const Color(0xFF3B82F6)};
+    final colores = {'inicial': Colores.grisOscuro, 'grabando': Colores.turquesa, 'pausada': Colores.ambar, 'finalizada': Colores.azul};
     final etiquetas = {'inicial': 'Listo para iniciar', 'grabando': 'Grabando', 'pausada': 'Pausado', 'finalizada': 'Finalizado'};
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
-      decoration: BoxDecoration(color: colores[estado] ?? Colors.grey, borderRadius: BorderRadius.circular(4.r)),
+      decoration: BoxDecoration(color: colores[estado] ?? Colores.grisOscuro, borderRadius: BorderRadius.circular(4.r)),
       child: Text(etiquetas[estado] ?? estado, style: TextStyle(fontSize: 13.sp, color: Colors.white, fontWeight: FontWeight.bold)),
     );
   }
@@ -152,7 +154,7 @@ class NuevoRecorridoScreen extends GetView<NuevoRecorridoController> {
           height: 50.h,
           child: ElevatedButton(
             onPressed: () => Get.back(),
-            style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF3B82F6), elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r))),
+            style: ElevatedButton.styleFrom(backgroundColor: Colores.azul, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.r))),
             child: Text('Volver', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: Colors.white)),
           ),
         );
@@ -301,7 +303,7 @@ class _PanelRequisitos extends GetView<NuevoRecorridoController> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(children: [
-                Icon(Icons.warning_amber_rounded, color: const Color(0xFFF97316), size: 22.r),
+                Icon(Icons.warning_amber_rounded, color: Colores.naranja, size: 22.r),
                 SizedBox(width: 8.w),
                 Expanded(
                   child: Text('Antes de iniciar el recorrido',
@@ -407,7 +409,7 @@ class _FilaRequisito extends StatelessWidget {
         children: [
           Icon(
             ok ? Icons.check_circle_rounded : Icons.cancel_rounded,
-            color: ok ? const Color(0xFF138A72) : const Color(0xFFDC2626),
+            color: ok ? Colores.turquesa : const Color(0xFFDC2626),
             size: 22.r,
           ),
           SizedBox(width: 10.w),
@@ -425,7 +427,7 @@ class _FilaRequisito extends StatelessWidget {
             TextButton(
               onPressed: habilitado ? onTap : null,
               style: TextButton.styleFrom(
-                foregroundColor: const Color(0xFF3B82F6),
+                foregroundColor: Colores.azul,
               ),
               child: Text(accion, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold)),
             ),

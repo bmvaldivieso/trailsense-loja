@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../controllers/login_controller.dart';
+import '../../../../core/constants/colores.dart';
 
 class LoginScreen extends GetView<LoginController> {
   const LoginScreen({super.key});
@@ -86,7 +87,7 @@ class LoginScreen extends GetView<LoginController> {
                       errorBuilder: (_, __, ___) => Text(
                         'G',
                         style: TextStyle(
-                          color: Colors.red,
+                          color: Colores.rojo,
                           fontWeight: FontWeight.bold,
                           fontSize: 20.sp,
                         ),
@@ -101,7 +102,7 @@ class LoginScreen extends GetView<LoginController> {
                     etiqueta: 'Iniciar sesión con teléfono, no disponible',
                     child: Icon(
                       Icons.phone,
-                      color: const Color(0xFF51B082),
+                      color: Colores.verde,
                       size: 24.r,
                     ),
                     onTap: () {},
@@ -129,11 +130,12 @@ class LoginScreen extends GetView<LoginController> {
                 controller: controller.emailController,
                 keyboardType: TextInputType.emailAddress,
                 decoration: InputDecoration(
-                  hintText: 'Correo electrónico',
-                  hintStyle: TextStyle(
-                    color: Colors.grey,
+                  labelText: 'Correo electrónico',
+                  labelStyle: TextStyle(
+                    color: Colores.gris,
                     fontSize: 16.sp,
                   ),
+                  floatingLabelStyle: const TextStyle(color: Colores.azul),
                   enabledBorder: const UnderlineInputBorder(
                     borderSide: BorderSide(
                       color: Color(0xFFE0E0E0),
@@ -141,7 +143,7 @@ class LoginScreen extends GetView<LoginController> {
                   ),
                   focusedBorder: const UnderlineInputBorder(
                     borderSide: BorderSide(
-                      color: Color(0xFF4C8DFF),
+                      color: Colores.azul,
                     ),
                   ),
                 ),
@@ -154,11 +156,12 @@ class LoginScreen extends GetView<LoginController> {
                 controller: controller.passwordController,
                 obscureText: true,
                 decoration: InputDecoration(
-                  hintText: 'Contraseña',
-                  hintStyle: TextStyle(
-                    color: Colors.grey,
+                  labelText: 'Contraseña',
+                  labelStyle: TextStyle(
+                    color: Colores.gris,
                     fontSize: 16.sp,
                   ),
+                  floatingLabelStyle: const TextStyle(color: Colores.azul),
                   enabledBorder: const UnderlineInputBorder(
                     borderSide: BorderSide(
                       color: Color(0xFFE0E0E0),
@@ -166,7 +169,7 @@ class LoginScreen extends GetView<LoginController> {
                   ),
                   focusedBorder: const UnderlineInputBorder(
                     borderSide: BorderSide(
-                      color: Color(0xFF4C8DFF),
+                      color: Colores.azul,
                     ),
                   ),
                 ),
@@ -188,7 +191,7 @@ class LoginScreen extends GetView<LoginController> {
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w600,
-                      color: const Color(0xFF4C8DFF),
+                      color: Colores.azul,
                     ),
                   ),
                 ),
@@ -206,7 +209,7 @@ class LoginScreen extends GetView<LoginController> {
                         child: Text(
                           controller.errorMessage.value,
                           style: TextStyle(
-                            color: Colors.red,
+                            color: Colores.rojo,
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w500,
                           ),
@@ -228,7 +231,7 @@ class LoginScreen extends GetView<LoginController> {
                             width: 24.r,
                             height: 24.r,
                             child: const CircularProgressIndicator(
-                              color: Color(0xFF4C8DFF),
+                              color: Colores.azul,
                             ),
                           ),
                         )
@@ -236,7 +239,7 @@ class LoginScreen extends GetView<LoginController> {
                           onPressed: controller.login,
                           style: ElevatedButton.styleFrom(
                             backgroundColor:
-                                const Color(0xFF4C8DFF),
+                                Colores.azul,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius:

@@ -15,6 +15,7 @@ import '../../../../core/widgets/panel_deslizable.dart';
 import '../../../senderos/presentation/widgets/marquee_text.dart' as ancho;
 
 import '../../../../core/widgets/visor_imagen.dart';
+import '../../../../core/constants/colores.dart';
 
 class DetalleReporteScreen extends GetView<DetalleReporteController> {
   const DetalleReporteScreen({super.key});
@@ -80,7 +81,7 @@ class DetalleReporteScreen extends GetView<DetalleReporteController> {
               Polyline(
                 points: sendero.puntos,
                 strokeWidth: 4.0,
-                color: const Color(0xFF3B82F6),
+                color: Colores.azul,
               ),
             ],
           ),
@@ -152,7 +153,7 @@ class DetalleReporteScreen extends GetView<DetalleReporteController> {
           ),
           IconButton(
             tooltip: 'Cerrar',
-            icon: Icon(Icons.cancel, color: Colors.grey.shade400, size: 24.r),
+            icon: Icon(Icons.cancel, color: Colores.gris, size: 24.r),
             onPressed: () => _volverAReportes(),
           ),
         ],
@@ -165,7 +166,7 @@ class DetalleReporteScreen extends GetView<DetalleReporteController> {
             SizedBox(height: 4.h),
             Text(
               reporte.senderoNombre,
-              style: TextStyle(fontSize: 13.sp, color: Colors.grey),
+              style: TextStyle(fontSize: 13.sp, color: Colores.gris),
             ),
             SizedBox(height: 16.h),
             Row(
@@ -240,7 +241,7 @@ class DetalleReporteScreen extends GetView<DetalleReporteController> {
         _MetricItem(
           icon: Icons.thumb_up_alt_outlined,
           text: '${reporte.votosConfirmacion} $votos',
-          iconColor: const Color(0xFF3B82F6),
+          iconColor: Colores.azul,
         ),
       ],
     );
@@ -250,11 +251,11 @@ class DetalleReporteScreen extends GetView<DetalleReporteController> {
   static ({IconData icono, String texto, Color color}) _estadoVisual(String estado) {
     switch (estado) {
       case 'aprobado':
-        return (icono: Icons.verified, texto: 'Aprobado', color: Colors.green.shade600);
+        return (icono: Icons.verified, texto: 'Aprobado', color: Colores.verde);
       case 'rechazado':
         return (icono: Icons.cancel, texto: 'Rechazado', color: Colors.red.shade600);
       default:
-        return (icono: Icons.hourglass_empty, texto: 'Pendiente de validación', color: Colors.amber.shade700);
+        return (icono: Icons.hourglass_empty, texto: 'Pendiente de validación', color: Colores.ambar);
     }
   }
 

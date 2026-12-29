@@ -11,6 +11,7 @@ import 'package:marquee/marquee.dart';
 
 import '../../../../core/utils/fechas.dart';
 import '../../../../core/widgets/panel_deslizable.dart';
+import '../../../../core/constants/colores.dart';
 
 class DetalleRecorridoScreen extends GetView<DetalleRecorridoController> {
   const DetalleRecorridoScreen({super.key});
@@ -33,7 +34,7 @@ class DetalleRecorridoScreen extends GetView<DetalleRecorridoController> {
               children: [
                 TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', userAgentPackageName: 'com.trailsenseloja.trailsense_mobile'),
                 if (sesion.traza.length > 1)
-                  PolylineLayer(polylines: [Polyline(points: sesion.traza, strokeWidth: 4.0, color: const Color(0xFF3B82F6))]),
+                  PolylineLayer(polylines: [Polyline(points: sesion.traza, strokeWidth: 4.0, color: Colores.azul)]),
               ],
             ),
             SafeArea(
@@ -84,7 +85,7 @@ class DetalleRecorridoScreen extends GetView<DetalleRecorridoController> {
                             ),
                     ),
                   ),
-                  IconButton(tooltip: 'Cerrar', icon: Icon(Icons.cancel, color: Colors.grey.shade400, size: 24.r), onPressed: () => Get.back()),
+                  IconButton(tooltip: 'Cerrar', icon: Icon(Icons.cancel, color: Colores.gris, size: 24.r), onPressed: () => Get.back()),
                 ],
               ),
               cuerpo: Column(
@@ -92,7 +93,7 @@ class DetalleRecorridoScreen extends GetView<DetalleRecorridoController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: 6.h),
-                  Text(fechaHoraEcuador(sesion.iniciadoEn), style: TextStyle(fontSize: 14.sp, color: Colors.grey)),
+                  Text(fechaHoraEcuador(sesion.iniciadoEn), style: TextStyle(fontSize: 14.sp, color: Colores.gris)),
                   SizedBox(height: 24.h),
                   Row(children: [
                     Expanded(child: _MetricItem(icon: Icons.straighten, text: '${sesion.distanciaKm.toStringAsFixed(2)} km', iconColor: Colors.redAccent)),
@@ -100,8 +101,8 @@ class DetalleRecorridoScreen extends GetView<DetalleRecorridoController> {
                   ]),
                   SizedBox(height: 14.h),
                   Row(children: [
-                    Expanded(child: _MetricItem(icon: Icons.speed, text: '${sesion.velocidadPromedioKmh.toStringAsFixed(1)} km/h', iconColor: const Color(0xFF3B82F6))),
-                    Expanded(child: _MetricItem(icon: Icons.directions_walk, text: '${sesion.pasos} pasos', iconColor: Colors.amber.shade700)),
+                    Expanded(child: _MetricItem(icon: Icons.speed, text: '${sesion.velocidadPromedioKmh.toStringAsFixed(1)} km/h', iconColor: Colores.azul)),
+                    Expanded(child: _MetricItem(icon: Icons.directions_walk, text: '${sesion.pasos} pasos', iconColor: Colores.ambar)),
                   ]),
                   SizedBox(height: 20.h),
                 ],

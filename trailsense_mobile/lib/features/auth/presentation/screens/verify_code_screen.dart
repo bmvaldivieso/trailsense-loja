@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../controllers/register_controller.dart';
+import '../../../../core/constants/colores.dart';
 
 class VerifyCodeScreen extends GetView<RegisterController> {
   const VerifyCodeScreen({super.key});
@@ -52,7 +53,7 @@ class VerifyCodeScreen extends GetView<RegisterController> {
                 'Ingresa el código de 4 dígitos enviado a tu correo.',
                 style: TextStyle(
                   fontSize: 14.sp,
-                  color: Colors.grey.shade600,
+                  color: Colores.gris,
                 ),
               ),
 
@@ -78,8 +79,8 @@ class VerifyCodeScreen extends GetView<RegisterController> {
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w500,
                       color: segundos > 0
-                          ? const Color(0xFF4C8DFF)
-                          : Colors.red,
+                          ? Colores.azul
+                          : Colores.rojo,
                     ),
                   );
                 },
@@ -124,8 +125,8 @@ class VerifyCodeScreen extends GetView<RegisterController> {
                           fontSize: 14.sp,
                           fontWeight: FontWeight.w600,
                           color: puedeReenviar
-                              ? const Color(0xFF4C8DFF)
-                              : Colors.grey,
+                              ? Colores.azul
+                              : Colores.gris,
                         ),
                       ),
                     ),
@@ -147,7 +148,7 @@ class VerifyCodeScreen extends GetView<RegisterController> {
                         ? null
                         : controller.verificarCodigo,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF4D8DFF),
+                      backgroundColor: Colores.azul,
                       disabledBackgroundColor:
                           const Color(0xFF9DBFFF),
                       elevation: 0,
@@ -207,7 +208,7 @@ class VerifyCodeScreen extends GetView<RegisterController> {
         decoration: InputDecoration(
           counterText: '',
           filled: true,
-          fillColor: const Color(0xFF7CAEFF),
+          fillColor: Colores.azul,
           contentPadding: EdgeInsets.zero,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16.r),
@@ -220,7 +221,7 @@ class VerifyCodeScreen extends GetView<RegisterController> {
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16.r),
             borderSide: const BorderSide(
-              color: Color(0xFF4C8DFF),
+              color: Color(0xFF1E3A8A),
               width: 2,
             ),
           ),

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../../core/constants/colores.dart';
 
 /// Pantalla de confirmación con fondo azul, círculos concéntricos, ícono, título,
 /// subtítulo opcional y botón para volver al inicio de sesión.
 /// La usan el registro exitoso y el restablecimiento de contraseña.
 class PantallaExitoAuth extends StatelessWidget {
-  static const Color _azul = Color(0xFF3B82F6);
+  static const Color _azul = Colores.azul;
 
   final IconData icono;
   final String titulo;

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../../core/constants/colores.dart';
 
 class RegisterScreen extends StatelessWidget {
   const RegisterScreen({super.key});
@@ -89,7 +90,7 @@ class RegisterScreen extends StatelessWidget {
                       etiqueta: 'Registrarse con teléfono, no disponible',
                       child: Icon(
                         Icons.phone,
-                        color: const Color(0xFF52B788),
+                        color: Colores.verde,
                         size: 26.sp,
                       ),
                       onTap: null,
@@ -123,7 +124,7 @@ class RegisterScreen extends StatelessWidget {
                     Get.toNamed('/register-form');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF4C8DFF),
+                    backgroundColor: Colores.azul,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12.r),

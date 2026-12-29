@@ -7,11 +7,12 @@ import '../../data/models/reporte_model.dart';
 import '../../../../core/constants/categorias_reporte.dart';
 
 import '../../../../core/widgets/marquee_text.dart';
+import '../../../../core/constants/colores.dart';
 
 class MisReportesScreen extends GetView<MisReportesController> {
   const MisReportesScreen({super.key});
 
-  static const Color _azul = Color(0xFF3B82F6);
+  static const Color _azul = Colores.azul;
 
   @override
   Widget build(BuildContext context) {
@@ -105,10 +106,10 @@ class MisReportesScreen extends GetView<MisReportesController> {
     }
     final lista = controller.reportesFiltrados;
     if (lista.isEmpty) {
-      return Center(
+      return const Center(
         child: Text(
           'Aún no has creado ningún reporte.',
-          style: TextStyle(color: Colors.grey[600]),
+          style: TextStyle(color: Colores.grisSobreFondo),
         ),
       );
     }
@@ -144,11 +145,11 @@ class MisReportesScreen extends GetView<MisReportesController> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(cat.etiqueta, style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.bold)),
-                Text(reporte.senderoNombre, style: TextStyle(fontSize: 13.sp, color: Colors.grey[500])),
+                Text(reporte.senderoNombre, style: TextStyle(fontSize: 13.sp, color: Colores.grisSobreFondo)),
                 SizedBox(height: 2.h),
                 MarqueeText(
                   text: reporte.descripcion,
-                  style: TextStyle(fontSize: 11.sp, color: Colors.grey[500]),
+                  style: TextStyle(fontSize: 11.sp, color: Colores.grisSobreFondo),
                   height: 14.h,
                   umbral: 30,
                 ),
@@ -207,7 +208,7 @@ class MisReportesScreen extends GetView<MisReportesController> {
         style: TextStyle(
           fontSize: 11.sp,
           fontWeight: FontWeight.bold,
-          color: aprobado ? Colors.green[700] : Colors.red[700],
+          color: aprobado ? Colores.verde : Colors.red[700],
         ),
       ),
     );

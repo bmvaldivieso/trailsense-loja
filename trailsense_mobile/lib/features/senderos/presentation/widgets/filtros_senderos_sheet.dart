@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../controllers/senderos_controller.dart';
+import '../../../../core/constants/colores.dart';
 
 void mostrarFiltrosSenderos(
   BuildContext context,
@@ -30,7 +31,7 @@ void mostrarFiltrosSenderos(
                           controller.limpiarFiltros();
                           Get.back();
                         },
-                        child: const Text('Limpiar', style: TextStyle(color: Color(0xFF3B82F6))),
+                        child: const Text('Limpiar', style: TextStyle(color: Colores.azul)),
                       )
                     : const SizedBox.shrink()),
             ],
@@ -48,7 +49,7 @@ void mostrarFiltrosSenderos(
               return ChoiceChip(
                 label: Text(d),
                 selected: seleccionado,
-                selectedColor: const Color(0xFF3B82F6),
+                selectedColor: Colores.azul,
                 labelStyle: TextStyle(
                   color: seleccionado ? Colors.white : Colors.black87,
                 ),
@@ -73,7 +74,7 @@ void mostrarFiltrosSenderos(
               return ChoiceChip(
                 label: Text(e),
                 selected: seleccionado,
-                selectedColor: const Color(0xFF3B82F6),
+                selectedColor: Colores.azul,
                 labelStyle: TextStyle(
                   color: seleccionado ? Colors.white : Colors.black87,
                 ),

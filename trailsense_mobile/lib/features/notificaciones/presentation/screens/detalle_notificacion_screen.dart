@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../controllers/detalle_notificacion_controller.dart';
 import '../../data/models/notificacion_model.dart';
 import '../../../../core/constants/tipos_notificacion.dart';
+import '../../../../core/constants/colores.dart';
 
 class DetalleNotificacionScreen extends GetView<DetalleNotificacionController> {
   const DetalleNotificacionScreen({super.key});
@@ -20,7 +21,7 @@ class DetalleNotificacionScreen extends GetView<DetalleNotificacionController> {
         final tipo = tipoNotificacionPorValor(n.tipo);
         final placeholder = Container(
           decoration: const BoxDecoration(
-            gradient: LinearGradient(colors: [Color(0xFF3B82F6), Color(0xFF8B5CF6)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+            gradient: LinearGradient(colors: [Colores.azul, Color(0xFF8B5CF6)], begin: Alignment.topLeft, end: Alignment.bottomRight),
           ),
           child: Center(child: Icon(tipo.icono, size: 90.r, color: Colors.white70)),
         );
@@ -95,7 +96,7 @@ class DetalleNotificacionScreen extends GetView<DetalleNotificacionController> {
                                   children: [
                                     Text(n.senderoNombre ?? 'Sendero', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600)),
                                     Text(n.reporteId != null ? 'Ver la incidencia reportada' : 'Ver detalle del sendero',
-                                        style: TextStyle(fontSize: 14.sp, color: Colors.grey[600])),
+                                        style: TextStyle(fontSize: 14.sp, color: Colores.gris)),
                                   ],
                                 ),
                               ),
@@ -110,7 +111,7 @@ class DetalleNotificacionScreen extends GetView<DetalleNotificacionController> {
                     Text(n.titulo, style: TextStyle(fontSize: 24.sp, fontWeight: FontWeight.bold, color: Colors.black87)),
                     SizedBox(height: 4.h),
                     // Fecha y mensaje:
-                    Text(n.fechaTexto, style: TextStyle(fontSize: 12.sp, color: Colors.grey)),
+                    Text(n.fechaTexto, style: TextStyle(fontSize: 12.sp, color: Colores.gris)),
                     SizedBox(height: 14.h),
                     Text(n.mensaje, style: TextStyle(fontSize: 15.sp, color: Colors.grey[700], height: 1.5)),
                   ],

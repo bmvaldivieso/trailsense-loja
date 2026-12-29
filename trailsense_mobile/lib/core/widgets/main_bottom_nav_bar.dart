@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../constants/colores.dart';
 
 class MainBottomNavBar extends StatelessWidget {
   final int currentIndex;
@@ -42,8 +43,8 @@ class MainBottomNavBar extends StatelessWidget {
       onTap: onTap,
       type: BottomNavigationBarType.fixed,
       backgroundColor: Colors.white,
-      selectedItemColor: const Color(0xFF3B82F6),
-      unselectedItemColor: const Color(0xFF4C8DFF),
+      selectedItemColor: Colores.azul,
+      unselectedItemColor: Colores.azul,
       showSelectedLabels: false,
       showUnselectedLabels: false,
       items: [

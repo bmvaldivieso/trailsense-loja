@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../constants/colores.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
@@ -13,7 +14,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       leading: IconButton(
         tooltip: 'Abrir menú',
-        icon: Icon(Icons.menu, color: const Color(0xFF3B82F6), size: 28.r),
+        icon: Icon(Icons.menu, color: Colores.azul, size: 28.r),
         onPressed: () => Scaffold.of(context).openDrawer(),
       ),
       title: Text(

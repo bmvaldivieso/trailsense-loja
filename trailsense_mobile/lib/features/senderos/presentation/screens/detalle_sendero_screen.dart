@@ -9,6 +9,7 @@ import '../widgets/marquee_text.dart';
 import '../../../main/presentation/controllers/main_controller.dart';
 
 import '../../../../core/widgets/panel_deslizable.dart';
+import '../../../../core/constants/colores.dart';
 
 class DetalleSenderoScreen extends GetView<DetalleSenderoController> {
   const DetalleSenderoScreen({super.key});
@@ -53,7 +54,7 @@ class DetalleSenderoScreen extends GetView<DetalleSenderoController> {
                       Polyline(
                         points: sendero.puntos,
                         strokeWidth: 4.0,
-                        color: const Color(0xFF3B82F6),
+                        color: Colores.azul,
                       ),
                     ],
                   ),
@@ -114,7 +115,7 @@ class DetalleSenderoScreen extends GetView<DetalleSenderoController> {
                               Icon(
                                 Icons.chevron_right,
                                 size: 18.r,
-                                color: Colors.grey,
+                                color: Colores.gris,
                               ),
                             ],
                           ),
@@ -137,7 +138,7 @@ class DetalleSenderoScreen extends GetView<DetalleSenderoController> {
                     ),
                     IconButton(
                       tooltip: 'Cerrar',
-                      icon: Icon(Icons.cancel, color: Colors.grey.shade400, size: 24.r),
+                      icon: Icon(Icons.cancel, color: Colores.gris, size: 24.r),
                       onPressed: _volverASenderos,
                     ),
                   ],
@@ -153,7 +154,7 @@ class DetalleSenderoScreen extends GetView<DetalleSenderoController> {
                       width: double.infinity,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF3B82F6),
+                          backgroundColor: Colores.azul,
                           padding: EdgeInsets.symmetric(vertical: 14.h),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
                         ),
@@ -183,7 +184,7 @@ class DetalleSenderoScreen extends GetView<DetalleSenderoController> {
                               _MetricItem(
                                 icon: Icons.alt_route,
                                 text: 'Estado: ${sendero.estado}',
-                                iconColor: const Color(0xFF3B82F6),
+                                iconColor: Colores.azul,
                               ),
                               SizedBox(height: 8.h),
                               _MetricItem(
@@ -195,7 +196,7 @@ class DetalleSenderoScreen extends GetView<DetalleSenderoController> {
                               _MetricItem(
                                 icon: Icons.location_city,
                                 text: 'Cantón: ${sendero.canton.isNotEmpty ? sendero.canton : 'No registrado'}',
-                                iconColor: const Color(0xFF3B82F6),
+                                iconColor: Colores.azul,
                               ),
                               if (sendero.direccion.isNotEmpty) ...[
                                 SizedBox(height: 8.h),
@@ -217,7 +218,7 @@ class DetalleSenderoScreen extends GetView<DetalleSenderoController> {
                               _MetricItem(
                                 icon: Icons.terrain,
                                 text: 'Dificultad: ${sendero.dificultad}',
-                                iconColor: Colors.amber.shade700,
+                                iconColor: Colores.ambar,
                               ),
                             ],
                           ),

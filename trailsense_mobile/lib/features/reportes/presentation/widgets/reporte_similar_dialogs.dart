@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../data/models/reporte_model.dart';
 import '../../../../core/constants/categorias_reporte.dart';
 import '../../../../core/widgets/visor_imagen.dart';
+import '../../../../core/constants/colores.dart';
 
 /// Resultado de la primera pregunta: votar por un reporte existente o crear uno nuevo.
 class DecisionSimilar {
@@ -135,7 +136,7 @@ class _TarjetaSimilar extends StatelessWidget {
                       Expanded(child: Text(cat.etiqueta, style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13.sp))),
                     ]),
                     SizedBox(height: 2.h),
-                    Text(reporte.fechaTexto, style: TextStyle(fontSize: 11.sp, color: Colors.grey)),
+                    Text(reporte.fechaTexto, style: TextStyle(fontSize: 11.sp, color: Colores.gris)),
                     SizedBox(height: 4.h),
                     Text(
                       reporte.descripcion,
@@ -151,15 +152,15 @@ class _TarjetaSimilar extends StatelessWidget {
           SizedBox(height: 8.h),
           Row(
             children: [
-              Icon(Icons.thumb_up_alt_outlined, size: 14.r, color: const Color(0xFF3B82F6)),
+              Icon(Icons.thumb_up_alt_outlined, size: 14.r, color: Colores.azul),
               SizedBox(width: 4.w),
               Text('${reporte.votosConfirmacion}', style: TextStyle(fontSize: 12.sp, fontWeight: FontWeight.bold)),
               const Spacer(),
               OutlinedButton(                                                  // NUEVO
                 onPressed: () => ReporteSimilarDialogs.verDetalle(reporte),
                 style: OutlinedButton.styleFrom(
-                  foregroundColor: const Color(0xFF3B82F6),
-                  side: const BorderSide(color: Color(0xFF3B82F6)),
+                  foregroundColor: Colores.azul,
+                  side: const BorderSide(color: Colores.azul),
                   padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
                 ),
@@ -169,7 +170,7 @@ class _TarjetaSimilar extends StatelessWidget {
               ElevatedButton(
                 onPressed: () => Get.back(result: DecisionSimilar.votar(reporte)),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF3B82F6),
+                  backgroundColor: Colores.azul,
                   elevation: 0,
                   padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
@@ -223,7 +224,7 @@ class _DetalleSimilarDialog extends StatelessWidget {
                   child: Text(cat.etiqueta, style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold)),
                 ),
                 IconButton(
-                  icon: Icon(Icons.close, color: Colors.grey.shade600),
+                  icon: Icon(Icons.close, color: Colores.gris),
                   tooltip: 'Cerrar detalle',
                   onPressed: () => Navigator.of(context).pop(),
                 ),
@@ -263,7 +264,7 @@ class _DetalleSimilarDialog extends StatelessWidget {
                         fotos.length > 1
                             ? 'Desliza para ver las ${fotos.length} fotos · toca una para ampliarla'
                             : 'Toca la foto para ampliarla',
-                        style: TextStyle(fontSize: 11.sp, color: Colors.grey),
+                        style: TextStyle(fontSize: 11.sp, color: Colores.grisOscuro),
                       ),
                       SizedBox(height: 14.h),
                     ],
@@ -299,7 +300,7 @@ class _DetalleSimilarDialog extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () => Navigator.of(context).pop(),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF3B82F6),
+                    backgroundColor: Colores.azul,
                     elevation: 0,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
                   ),
@@ -327,7 +328,7 @@ class _Fila extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icono, size: 18.r, color: const Color(0xFF3B82F6)),
+          Icon(icono, size: 18.r, color: Colores.azul),
           SizedBox(width: 8.w),
           Expanded(child: Text(texto, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13.sp))),
         ],

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/constants/colores.dart';
 
 /// Etiqueta "Genero" y las dos opciones (hombre/mujer) del perfil.
 /// Sin [alSeleccionar] solo muestra la opción elegida (pantalla de perfil);
 /// con [alSeleccionar] las opciones se pueden tocar (pantalla de edición).
 class SelectorGenero extends StatelessWidget {
-  static const Color _azul = Color(0xFF3B82F6);
+  static const Color _azul = Colores.azul;
 
   final String? seleccionado;
   final ValueChanged<String>? alSeleccionar;
@@ -45,13 +46,13 @@ class SelectorGenero extends StatelessWidget {
         color: activo ? _azul : Colors.transparent,
         borderRadius: BorderRadius.circular(10.r),
         border: Border.all(
-          color: activo ? _azul : Colors.grey.shade400,
+          color: activo ? _azul : Colores.gris,
           width: 1.5,
         ),
       ),
       child: Icon(
         icono,
-        color: activo ? Colors.white : Colors.grey.shade600,
+        color: activo ? Colors.white : Colores.gris,
         size: 28.r,
       ),
     );

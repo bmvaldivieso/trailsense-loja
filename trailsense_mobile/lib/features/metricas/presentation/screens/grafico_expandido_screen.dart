@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import '../../data/models/metricas_model.dart';
 import '../widgets/grafico_km_mensual.dart';
+import '../../../../core/constants/colores.dart';
 
 class GraficoExpandidoScreen extends StatelessWidget {
   final List<MesKm> mensuales;
@@ -35,7 +36,7 @@ class GraficoExpandidoScreen extends StatelessWidget {
                   style: TextStyle(color: Colors.grey[700], fontSize: 13.sp)),
               SizedBox(height: 4.h),
               Text('Toca un punto para ver el valor exacto.',
-                  style: TextStyle(color: Colors.grey, fontSize: 11.sp)),
+                  style: TextStyle(color: Colores.gris, fontSize: 11.sp)),
               SizedBox(height: 16.h),
               Expanded(child: GraficoKmMensual(mensuales: mensuales, expandido: true)),
             ],

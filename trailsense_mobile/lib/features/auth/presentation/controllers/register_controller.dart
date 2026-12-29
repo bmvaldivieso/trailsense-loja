@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:dio/dio.dart';
 
 import '../../data/repositories/auth_repository.dart';
+import '../../../../core/constants/colores.dart';
 
 class RegisterController extends GetxController {
   // ============================================================
@@ -464,8 +465,8 @@ class RegisterController extends GetxController {
       snackPosition: SnackPosition.BOTTOM,
       duration: const Duration(seconds: 4),
       backgroundColor: const Color(0xFFE9F6FE),
-      colorText: const Color(0xFF3C80F7),
-      icon: const Icon(Icons.check_circle_outline, color: Color(0xFF3C80F7)),
+      colorText: Colores.azulOscuro,
+      icon: const Icon(Icons.check_circle_outline, color: Colores.azulOscuro),
       borderRadius: 12,
       margin: const EdgeInsets.all(16),
     );

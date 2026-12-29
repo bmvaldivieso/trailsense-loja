@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../../core/widgets/app_bar_volver.dart';
 import '../controllers/perfil_controller.dart';
 import '../widgets/selector_genero.dart';
+import '../../../../core/constants/colores.dart';
 
 class EditarPerfilScreen extends GetView<PerfilController> {
   const EditarPerfilScreen({super.key});
@@ -71,7 +72,7 @@ class EditarPerfilScreen extends GetView<PerfilController> {
                               ),
                               child: Icon(
                                 Icons.camera_alt_outlined,
-                                color: const Color(0xFF3B82F6),
+                                color: Colores.azul,
                                 size: 20.r,
                               ),
                             ),
@@ -154,7 +155,7 @@ class EditarPerfilScreen extends GetView<PerfilController> {
                       child: Obx(
                         () => ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF3B82F6),
+                            backgroundColor: Colores.azul,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12.r),
@@ -195,7 +196,7 @@ class EditarPerfilScreen extends GetView<PerfilController> {
                       height: 50.h,
                       child: ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.grey[500],
+                          backgroundColor: Colores.gris,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12.r),
@@ -250,10 +251,10 @@ class EditarPerfilScreen extends GetView<PerfilController> {
               isDense: true,
               contentPadding: EdgeInsets.symmetric(vertical: 14),
               enabledBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Colors.black38),
+                borderSide: BorderSide(color: Colores.gris),
               ),
               focusedBorder: UnderlineInputBorder(
-                borderSide: BorderSide(color: Color(0xFF3B82F6)),
+                borderSide: BorderSide(color: Colores.azul),
               ),
             ),
           ),
@@ -318,10 +319,10 @@ class EditarPerfilScreen extends GetView<PerfilController> {
             counterText: '',
             contentPadding: EdgeInsets.symmetric(vertical: 14),
             enabledBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Colors.black38),
+              borderSide: BorderSide(color: Colores.gris),
             ),
             focusedBorder: UnderlineInputBorder(
-              borderSide: BorderSide(color: Color(0xFF3B82F6)),
+              borderSide: BorderSide(color: Colores.azul),
             ),
           ),
         ),

@@ -6,11 +6,12 @@ import 'package:get/get.dart';
 
 import '../controllers/crear_reporte_controller.dart';
 import '../../../../core/constants/categorias_reporte.dart';
+import '../../../../core/constants/colores.dart';
 
 class CrearReporteScreen extends GetView<CrearReporteController> {
   const CrearReporteScreen({super.key});
 
-  static const Color _colorPrincipal = Color(0xFF6292F0);
+  static const Color _colorPrincipal = Colores.azul;
 
   @override
   Widget build(BuildContext context) {
@@ -62,13 +63,13 @@ class CrearReporteScreen extends GetView<CrearReporteController> {
         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15.r)),
         child: Row(
           children: [
-            const Icon(Icons.location_on, color: Color(0xFFFF8A00)),
+            const Icon(Icons.location_on, color: Colores.naranja),
             SizedBox(width: 10.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Ubicación', style: TextStyle(fontSize: 12.sp, color: const Color(0xFFFF8A00), fontWeight: FontWeight.bold)),
+                  Text('Ubicación', style: TextStyle(fontSize: 12.sp, color: Colores.naranja, fontWeight: FontWeight.bold)),
                   Text(controller.senderoNombreFijo.value, style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold)),
                 ],
               ),
@@ -174,7 +175,7 @@ class CrearReporteScreen extends GetView<CrearReporteController> {
           ),
           Align(
             alignment: Alignment.bottomRight,
-            child: Obx(() => Text('*Quedan ${controller.caracteresRestantes.value} caracteres', style: TextStyle(fontSize: 10.sp, color: Colors.grey))),
+            child: Obx(() => Text('*Quedan ${controller.caracteresRestantes.value} caracteres', style: TextStyle(fontSize: 10.sp, color: Colores.grisSobreFondo))),
           ),
         ],
       ),
@@ -215,7 +216,7 @@ class CrearReporteScreen extends GetView<CrearReporteController> {
                   width: 20.w, height: 20.w,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    border: Border.all(color: seleccionada ? _colorPrincipal : Colors.grey, width: 2),
+                    border: Border.all(color: seleccionada ? _colorPrincipal : Colores.grisSobreFondo, width: 2),
                   ),
                   child: seleccionada
                       ? Center(child: Container(width: 10.w, height: 10.w, decoration: const BoxDecoration(shape: BoxShape.circle, color: _colorPrincipal)))

@@ -1,6 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/constants/colores.dart';
 import '../../data/models/metricas_model.dart'; // ajusta la ruta donde está MesKm
 
 class GraficoKmMensual extends StatelessWidget {
@@ -12,12 +13,12 @@ class GraficoKmMensual extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (mensuales.isEmpty) {
-      return Center(child: Text('Sin datos aún', style: TextStyle(color: Colors.grey, fontSize: 13.sp)));
+      return Center(child: Text('Sin datos aún', style: TextStyle(color: Colores.gris, fontSize: 13.sp)));
     }
     final spots = mensuales.asMap().entries
         .map((e) => FlSpot(e.key.toDouble(), e.value.km))
         .toList();
-    const verde = Color(0xFF2DD4BF);
+    const verde = Colores.turquesa;
     final fuente = expandido ? 12.0 : 10.0;
 
     return LineChart(LineChartData(

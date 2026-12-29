@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../../../core/widgets/app_bar_volver.dart';
 import '../controllers/forgot_password_controller.dart';
 import '../widgets/campos_auth.dart';
+import '../../../../core/constants/colores.dart';
 
 class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
   const ForgotPasswordScreen({super.key});
@@ -134,8 +135,8 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
                       fontSize: 14.sp,
                       fontWeight: FontWeight.w600,
                       color: puedeReenviar
-                          ? const Color(0xFF4C8DFF)
-                          : Colors.grey,
+                          ? Colores.azul
+                          : Colores.gris,
                     ),
                   ),
                 ),
@@ -173,7 +174,7 @@ class ForgotPasswordScreen extends GetView<ForgotPasswordController> {
       SizedBox(height: 12.h),
       Text(
         descripcion,
-        style: TextStyle(fontSize: 14.sp, color: Colors.grey.shade600),
+        style: TextStyle(fontSize: 14.sp, color: Colores.gris),
       ),
     ];
   }

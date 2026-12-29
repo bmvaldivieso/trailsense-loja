@@ -11,6 +11,7 @@ import '../../../../core/constants/categorias_reporte.dart';
 import '../../../../core/widgets/marquee_text.dart';
 
 import '../../../../core/widgets/panel_deslizable.dart';
+import '../../../../core/constants/colores.dart';
 
 class ReportesScreen extends GetView<ReportesController> {
   const ReportesScreen({super.key});
@@ -56,8 +57,8 @@ class ReportesScreen extends GetView<ReportesController> {
             child: SafeArea(
               child: ElevatedButton.icon(
                 onPressed: () => Get.toNamed('/mis-reportes'),
-                icon: const Icon(Icons.person, size: 16, color: Color(0xFF3B82F6)),
-                label: Text('Ver mis Reportes', style: TextStyle(fontSize: 12.sp, color: const Color(0xFF3B82F6))),
+                icon: const Icon(Icons.person, size: 16, color: Colores.azul),
+                label: Text('Ver mis Reportes', style: TextStyle(fontSize: 12.sp, color: Colores.azul)),
                 style: ElevatedButton.styleFrom(backgroundColor: Colors.white, elevation: 3),
               ),
             ),
@@ -86,17 +87,17 @@ class ReportesScreen extends GetView<ReportesController> {
                     Obx(() {
                       final bool vacio = controller.busqueda.value.isEmpty;
                       return Semantics(
-                        label: 'Buscar reportes por tipo, descripción, fecha, autor o sendero',
+                        label: 'Busca por tipo, descripción, fecha (dd/mm/aaaa), autor o sendero',
                         child: TextField(
                           controller: controller.busquedaCtrl,
                           onChanged: controller.actualizarBusqueda,
                           textInputAction: TextInputAction.search,
                           decoration: InputDecoration(
-                            prefixIcon: const Icon(Icons.search, color: Color(0xFF3B82F6)),
+                            prefixIcon: const Icon(Icons.search, color: Colores.azul),
                             suffixIcon: vacio
                                 ? null
                                 : IconButton(
-                                    icon: const Icon(Icons.close, color: Colors.grey),
+                                    icon: const Icon(Icons.close, color: Colores.gris),
                                     tooltip: 'Limpiar búsqueda',
                                     onPressed: controller.limpiarBusqueda,
                                   ),
@@ -117,7 +118,7 @@ class ReportesScreen extends GetView<ReportesController> {
                               child: IgnorePointer(
                                 child: MarqueeText(
                                   text: 'Busca por tipo, descripción, fecha (dd/mm/aaaa), autor o sendero',
-                                  style: TextStyle(fontSize: 13.sp, color: Colors.grey),
+                                  style: TextStyle(fontSize: 13.sp, color: Colores.grisSobreFondo),
                                   height: 18.h,
                                   umbral: 38,
                                 ),
@@ -197,11 +198,11 @@ class ReportesScreen extends GetView<ReportesController> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(cat.etiqueta, semanticsLabel: '${cat.etiqueta}, reporte ${reporte.id}', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.bold)),
-                  Text(reporte.senderoNombre, style: TextStyle(fontSize: 12.sp, color: Colors.grey[600])),
+                  Text(reporte.senderoNombre, style: TextStyle(fontSize: 12.sp, color: Colores.gris)),
                   SizedBox(height: 2.h),
                   MarqueeText(                                   // NUEVO
                     text: reporte.descripcion,
-                    style: TextStyle(fontSize: 11.sp, color: Colors.grey[500]),
+                    style: TextStyle(fontSize: 11.sp, color: Colores.gris),
                     height: 14.h,
                     umbral: 30,
                   ),
@@ -239,7 +240,7 @@ class ReportesScreen extends GetView<ReportesController> {
                   return ChoiceChip(
                     label: Text(c.etiqueta),
                     selected: seleccionado,
-                    selectedColor: const Color(0xFF3B82F6),
+                    selectedColor: Colores.azul,
                     backgroundColor: Colors.white,
                     labelStyle: TextStyle(color: seleccionado ? Colors.white : Colors.black87),
                     onSelected: (_) {

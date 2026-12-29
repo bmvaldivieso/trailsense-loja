@@ -5,6 +5,7 @@ import '../storage/token_storage.dart';
 import '../../features/auth/presentation/controllers/login_controller.dart';
 
 import '../../features/perfil/presentation/controllers/perfil_controller.dart';
+import '../constants/colores.dart';
 
 class AppDrawer extends StatelessWidget {
   const AppDrawer({super.key});
@@ -22,14 +23,14 @@ class AppDrawer extends StatelessWidget {
             onPressed: () => Get.back(result: false),
             child: const Text(
               'Cancelar',
-              style: TextStyle(color: Color(0xFF3B82F6)),
+              style: TextStyle(color: Colores.azulOscuro),
             ),
           ),
           TextButton(
             onPressed: () => Get.back(result: true),
             child: const Text(
               _textoCerrarSesion,
-              style: TextStyle(color: Colors.redAccent),
+              style: TextStyle(color: Colores.rojoOscuro),
             ),
           ),
         ],
@@ -49,7 +50,7 @@ class AppDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const iconColor = Color(0xFF3B82F6);
+    const iconColor = Colores.azul;
 
     return Drawer(
       backgroundColor: Colors.white,

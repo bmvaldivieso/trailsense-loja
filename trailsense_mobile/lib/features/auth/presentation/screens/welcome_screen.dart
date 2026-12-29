@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../../core/constants/colores.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -40,7 +41,7 @@ class WelcomeScreen extends StatelessWidget {
                     TextSpan(
                       text: 'TrailSense ',
                       style: TextStyle(
-                        color: const Color(0xFF60A5FA),
+                        color: Colores.azul,
                         fontSize: 28.sp,
                         fontWeight: FontWeight.bold,
                       ),
@@ -68,7 +69,7 @@ class WelcomeScreen extends StatelessWidget {
                     Get.toNamed('/login');
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF4C8DFF),
+                    backgroundColor: Colores.azul,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10.r),

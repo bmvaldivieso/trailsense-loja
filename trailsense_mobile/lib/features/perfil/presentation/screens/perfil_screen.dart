@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import '../../../../core/widgets/app_bar_volver.dart';
 import '../controllers/perfil_controller.dart';
 import '../widgets/selector_genero.dart';
+import '../../../../core/constants/colores.dart';
 
 class PerfilScreen extends GetView<PerfilController> {
   const PerfilScreen({super.key});
@@ -115,7 +116,7 @@ class PerfilScreen extends GetView<PerfilController> {
                   height: 50.h,
                   child: ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF3B82F6),
+                      backgroundColor: Colores.azul,
                       elevation: 0,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12.r),

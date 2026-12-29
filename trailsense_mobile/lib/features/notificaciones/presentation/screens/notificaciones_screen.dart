@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../controllers/notificaciones_controller.dart';
 import '../../data/models/notificacion_model.dart';
 import '../../../../core/constants/tipos_notificacion.dart';
+import '../../../../core/constants/colores.dart';
 
 class NotificacionesScreen extends GetView<NotificacionesController> {
   const NotificacionesScreen({super.key});
@@ -29,7 +30,7 @@ class NotificacionesScreen extends GetView<NotificacionesController> {
                     physics: const AlwaysScrollableScrollPhysics(),
                     children: [
                       SizedBox(height: 120.h),
-                      Center(child: Text('No hay notificaciones para mostrar.', style: TextStyle(color: Colors.grey[600], fontSize: 14.sp))),
+                      Center(child: Text('No hay notificaciones para mostrar.', style: TextStyle(color: Colores.grisSobreFondo, fontSize: 14.sp))),
                     ],
                   );
                 }
@@ -61,7 +62,7 @@ class NotificacionesScreen extends GetView<NotificacionesController> {
                   onChanged: (v) => controller.busqueda.value = v,
                   decoration: InputDecoration(
                     hintText: 'Buscar notificación...',
-                    prefixIcon: const Icon(Icons.search, color: Color(0xFF3B82F6)),
+                    prefixIcon: const Icon(Icons.search, color: Colores.azul),
                     filled: true,
                     fillColor: const Color(0xFFF0F2F5),
                     contentPadding: EdgeInsets.zero,
@@ -82,7 +83,7 @@ class NotificacionesScreen extends GetView<NotificacionesController> {
                 Text('Avisos y alertas', style: TextStyle(fontSize: 26.sp, fontWeight: FontWeight.bold, color: Colors.black)),
                 Text(
                   controller.noLeidas.value > 0 ? '${controller.noLeidas.value} sin leer' : 'Estás al día',
-                  style: TextStyle(fontSize: 13.sp, color: Colors.grey),
+                  style: TextStyle(fontSize: 13.sp, color: Colores.grisSobreFondo),
                 ),
               ],
             ),
@@ -119,7 +120,7 @@ class NotificacionesScreen extends GetView<NotificacionesController> {
             Stack(
               clipBehavior: Clip.none,
               children: [
-                Icon(n.origen == 'manual' ? Icons.notifications : tipo.icono, size: 44.r, color: n.origen == 'manual' ? const Color(0xFF0A9DFF) : tipo.color),
+                Icon(n.origen == 'manual' ? Icons.notifications : tipo.icono, size: 44.r, color: n.origen == 'manual' ? Colores.azul : tipo.color),
                 if (!n.leida)
                   Positioned(
                     right: -4, top: -4,
@@ -139,14 +140,14 @@ class NotificacionesScreen extends GetView<NotificacionesController> {
                   Text(n.titulo, maxLines: 1, overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 16.sp, fontWeight: n.leida ? FontWeight.w500 : FontWeight.bold, color: Colors.black87)),
                   SizedBox(height: 2.h),
-                  Text(n.mensaje, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14.sp, color: Colors.grey[600])),
+                  Text(n.mensaje, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14.sp, color: Colores.grisSobreFondo)),
                 ],
               ),
             ),
             SizedBox(width: 8.w),
             Container(
               padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
-              decoration: BoxDecoration(color: const Color(0xFF4C8DFF), borderRadius: BorderRadius.circular(6.r)),
+              decoration: BoxDecoration(color: Colores.azul, borderRadius: BorderRadius.circular(6.r)),
               child: Text('Ver', style: TextStyle(color: Colors.white, fontSize: 14.sp, fontWeight: FontWeight.w600)),
             ),
           ],
@@ -171,7 +172,7 @@ class NotificacionesScreen extends GetView<NotificacionesController> {
                     contentPadding: EdgeInsets.zero,
                     title: const Text('Solo no leídas'),
                     value: controller.soloNoLeidas.value,
-                    activeColor: const Color(0xFF3B82F6),
+                    activeColor: Colores.azul,
                     onChanged: (v) => controller.soloNoLeidas.value = v,
                   )),
               SizedBox(height: 8.h),
@@ -185,7 +186,7 @@ class NotificacionesScreen extends GetView<NotificacionesController> {
                       return ChoiceChip(
                         label: Text(t.etiqueta),
                         selected: sel,
-                        selectedColor: const Color(0xFF3B82F6),
+                        selectedColor: Colores.azul,
                         backgroundColor: const Color(0xFFF0F2F5),
                         labelStyle: TextStyle(color: sel ? Colors.white : Colors.black87, fontSize: 12.sp),
                         onSelected: (_) => controller.filtroTipo.value = sel ? '' : t.valor,
@@ -200,7 +201,7 @@ class NotificacionesScreen extends GetView<NotificacionesController> {
                   Expanded(
                     child: ElevatedButton(
                       onPressed: () => Get.back(),
-                      style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF3B82F6)),
+                      style: ElevatedButton.styleFrom(backgroundColor: Colores.azul),
                       child: const Text('Aplicar', style: TextStyle(color: Colors.white)),
                     ),
                   ),

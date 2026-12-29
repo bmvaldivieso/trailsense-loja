@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import '../../../../core/constants/colores.dart';
 
 // ============================================================
 // VALIDADORES COMPARTIDOS (registro y recuperación de contraseña)
@@ -75,15 +76,17 @@ class CampoSubrayado extends StatelessWidget {
       validator: validator,
       style: TextStyle(fontSize: 15.sp, color: Colors.black87),
       decoration: InputDecoration(
-        hintText: hintText,
-        hintStyle: TextStyle(color: const Color(0xFFBDBDBD), fontSize: 15.sp),
+        // Etiqueta visible: no desaparece al escribir
+        labelText: hintText,
+        labelStyle: TextStyle(color: Colores.gris, fontSize: 15.sp),
+        floatingLabelStyle: const TextStyle(color: Colores.azul),
         contentPadding: EdgeInsets.symmetric(vertical: 10.h),
         suffixIcon: suffixIcon,
         enabledBorder: const UnderlineInputBorder(
           borderSide: BorderSide(color: Color(0xFFE0E0E0)),
         ),
         focusedBorder: const UnderlineInputBorder(
-          borderSide: BorderSide(color: Color(0xFF4285F4)),
+          borderSide: BorderSide(color: Colores.azul),
         ),
         errorBorder: const UnderlineInputBorder(
           borderSide: BorderSide(color: Colors.red),
@@ -130,7 +133,7 @@ class CampoContrasena extends StatelessWidget {
           tooltip: mostrar.value ? 'Ocultar contraseña' : 'Mostrar contraseña',
           icon: Icon(
             mostrar.value ? Icons.visibility_off : Icons.visibility,
-            color: Colors.grey,
+            color: Colores.gris,
           ),
           onPressed: alternar,
         ),
@@ -165,7 +168,7 @@ class BotonPrincipalCarga extends StatelessWidget {
         child: ElevatedButton(
           onPressed: cargando.value ? null : onPressed,
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF4C8DFF),
+            backgroundColor: Colores.azul,
             disabledBackgroundColor: const Color(0xFF9DBFFF),
             elevation: 0,
             shape: RoundedRectangleBorder(

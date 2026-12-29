@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 import '../../../main/presentation/controllers/main_controller.dart';
+import '../../../../core/constants/colores.dart';
 
 class ReporteSuccessScreen extends StatelessWidget {
   const ReporteSuccessScreen({super.key});
@@ -14,7 +15,7 @@ class ReporteSuccessScreen extends StatelessWidget {
     final esVoto = args is Map && args['esVoto'] == true;
 
     return Scaffold(
-      backgroundColor: const Color(0xFF3B82F6),
+      backgroundColor: Colores.azul,
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -33,7 +34,7 @@ class ReporteSuccessScreen extends StatelessWidget {
                         child: Container(
                           width: 100.r, height: 100.r,
                           decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                          child: Icon(Icons.check, color: const Color(0xFF3B82F6), size: 50.sp),
+                          child: Icon(Icons.check, color: Colores.azul, size: 50.sp),
                         ),
                       ),
                     ),
@@ -60,7 +61,7 @@ class ReporteSuccessScreen extends StatelessWidget {
                     if (!esVoto) Get.toNamed('/mis-reportes');
                   },
                   style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFF5F7FA), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r))),
-                  child: Text('Volver al listado de reportes', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: const Color(0xFF3B82F6))),
+                  child: Text('Volver al listado de reportes', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: Colores.azul)),
                 ),
               ),
               SizedBox(height: 40.h),

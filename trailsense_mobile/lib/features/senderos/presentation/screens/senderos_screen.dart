@@ -12,11 +12,12 @@ import '../widgets/filtros_senderos_sheet.dart';
 import '../widgets/marquee_text.dart';
 
 import '../../../../core/widgets/panel_deslizable.dart';
+import '../../../../core/constants/colores.dart';
 
 class SenderosScreen extends GetView<SenderosController> {
   const SenderosScreen({super.key});
 
-  static const Color _azul = Color(0xFF3B82F6);
+  static const Color _azul = Colores.azul;
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +107,7 @@ class SenderosScreen extends GetView<SenderosController> {
     return Polyline(
       points: s.puntos,
       strokeWidth: esSeleccionado ? 5.0 : 3.0,
-      color: esSeleccionado ? _azul : Colors.grey.shade500,
+      color: esSeleccionado ? _azul : Colores.gris,
     );
   }
 
@@ -173,7 +174,7 @@ class SenderosScreen extends GetView<SenderosController> {
       onChanged: controller.actualizarBusqueda,
       decoration: InputDecoration(
         hintText: 'Buscar sendero por nombre...',
-        hintStyle: TextStyle(fontSize: 13.sp, color: Colors.grey),
+        hintStyle: TextStyle(fontSize: 13.sp, color: Colores.grisSobreFondo),
         prefixIcon: const Icon(Icons.search, color: _azul),
         filled: true,
         fillColor: const Color(0xFFF0F2F5),
@@ -275,7 +276,7 @@ class SenderosScreen extends GetView<SenderosController> {
                       style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14.sp)),
                   MarqueeText(
                     [sendero.canton, sendero.direccion].where((t) => t.isNotEmpty).join(' · '),
-                    style: TextStyle(color: Colors.grey, fontSize: 12.sp),
+                    style: TextStyle(color: Colores.gris, fontSize: 12.sp),
                   ),
                   SizedBox(height: 8.h),
                   Row(

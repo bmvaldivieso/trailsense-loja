@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import '../../../../core/widgets/app_bar_volver.dart';
 import '../controllers/register_controller.dart';
 import '../widgets/campos_auth.dart';
+import '../../../../core/constants/colores.dart';
 
 class RegisterFormScreen extends GetView<RegisterController> {
   const RegisterFormScreen({super.key});
@@ -53,7 +54,7 @@ class RegisterFormScreen extends GetView<RegisterController> {
                                   ? Icon(
                                       Icons.person,
                                       size: 55.sp,
-                                      color: const Color(0xFF4C8DFF),
+                                      color: Colores.azul,
                                     )
                                   : null,
                             ),
@@ -63,7 +64,7 @@ class RegisterFormScreen extends GetView<RegisterController> {
                               height: 32.h,
                               decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: Color(0xFF4C8DFF),
+                                color: Colores.azul,
                               ),
                               child: Icon(
                                 Icons.camera_alt,
@@ -85,7 +86,7 @@ class RegisterFormScreen extends GetView<RegisterController> {
                     'Agregar foto de perfil',
                     style: TextStyle(
                       fontSize: 13.sp,
-                      color: Colors.grey.shade600,
+                      color: Colores.gris,
                     ),
                   ),
                 ),
@@ -102,7 +103,7 @@ class RegisterFormScreen extends GetView<RegisterController> {
                       style: TextStyle(
                         fontSize: 26.sp,
                         fontWeight: FontWeight.w400,
-                        color: const Color(0xFF6C757D),
+                        color: Colores.gris,
                       ),
                       children: [
                         TextSpan(

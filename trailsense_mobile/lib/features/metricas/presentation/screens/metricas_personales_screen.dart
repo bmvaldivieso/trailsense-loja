@@ -8,6 +8,7 @@ import '../../data/models/metricas_model.dart';
 
 import '../widgets/grafico_km_mensual.dart';
 import '../screens/grafico_expandido_screen.dart';
+import '../../../../core/constants/colores.dart';
 
 class MetricasPersonalesScreen extends GetView<MetricasController> {
   const MetricasPersonalesScreen({super.key});
@@ -62,7 +63,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
         tooltip: descargando ? 'Descargando PDF' : 'Descargar PDF',
         icon: descargando
             ? SizedBox(width: 20.w, height: 20.h, child: const CircularProgressIndicator(strokeWidth: 2))
-            : const Icon(Icons.picture_as_pdf_outlined, color: Color(0xFF3B82F6)),
+            : const Icon(Icons.picture_as_pdf_outlined, color: Colores.azul),
         onPressed: descargando ? null : () => _mostrarSelectorPeriodo(context),
       );
     });
@@ -82,7 +83,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
       width: activo ? 22.w : 8.w,
       height: 8.h,
       decoration: BoxDecoration(
-        color: activo ? const Color(0xFF3B82F6) : Colors.grey.shade300,
+        color: activo ? Colores.azul : Colors.grey.shade300,
         borderRadius: BorderRadius.circular(4.r),
       ),
     );
@@ -95,7 +96,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
           radius: 90.r,
           backgroundColor: Colors.grey.shade200,
           backgroundImage: m.fotoUrl != null ? NetworkImage(m.fotoUrl!) : null,
-          child: m.fotoUrl == null ? Icon(Icons.person, size: 90.sp, color: Colors.grey) : null,
+          child: m.fotoUrl == null ? Icon(Icons.person, size: 90.sp, color: Colores.grisSobreFondo) : null,
         ),
         SizedBox(height: 12.h),
         Text(m.nombre, style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold)),
@@ -147,7 +148,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
             return ChoiceChip(
               label: Text(e.value),
               selected: sel,
-              selectedColor: const Color(0xFF3B82F6),
+              selectedColor: Colores.azul,
               labelStyle: TextStyle(color: sel ? Colors.white : Colors.black87, fontSize: 12.sp),
               backgroundColor: Colors.white,
               onSelected: (_) => controller.cambiarPeriodo(e.key),
@@ -158,7 +159,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
             avatar: Icon(Icons.calendar_month, size: 16.r, color: esMesEspecifico ? Colors.white : Colors.black54),
             label: Text(esMesEspecifico ? controller.etiquetaMesSeleccionado : 'Elegir mes'),
             selected: esMesEspecifico,
-            selectedColor: const Color(0xFF3B82F6),
+            selectedColor: Colores.azul,
             labelStyle: TextStyle(color: esMesEspecifico ? Colors.white : Colors.black87, fontSize: 12.sp),
             backgroundColor: Colors.white,
             onSelected: (_) => _mostrarSelectorMes(onSeleccion: controller.seleccionarMes),
@@ -180,20 +181,20 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
           children: [
             Text('Selecciona un mes', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold)),
             SizedBox(height: 4.h),
-            Text('Solo aparecen los meses con actividad tuya', style: TextStyle(fontSize: 12.sp, color: Colors.grey[600])),
+            Text('Solo aparecen los meses con actividad tuya', style: TextStyle(fontSize: 12.sp, color: Colores.grisSobreFondo)),
             SizedBox(height: 8.h),
             Flexible(
               child: Obx(() {
                 if (controller.meses.isEmpty) {
                   return Padding(
                     padding: EdgeInsets.symmetric(vertical: 24.h),
-                    child: Center(child: Text('Aún no tienes meses con actividad', style: TextStyle(color: Colors.grey[600]))),
+                    child: const Center(child: Text('Aún no tienes meses con actividad', style: TextStyle(color: Colores.grisSobreFondo))),
                   );
                 }
                 return ListView(
                   shrinkWrap: true,
                   children: controller.meses.map((m) => ListTile(
-                        leading: const Icon(Icons.calendar_month, color: Color(0xFF3B82F6)),
+                        leading: const Icon(Icons.calendar_month, color: Colores.azul),
                         title: Text(m.etiqueta),
                         onTap: () {
                           Get.back();
@@ -223,7 +224,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
   }
 
   Widget _buildFilaEstado(String estado) {
-    final colores = {'Excelente': Colors.green, 'Regular': Colors.orange, 'Inactivo': Colors.grey};
+    final colores = {'Excelente': Colores.verde, 'Regular': Colores.ambar, 'Inactivo': Colores.grisOscuro};
     return Padding(
       padding: EdgeInsets.symmetric(vertical: 6.h),
       child: Row(
@@ -232,7 +233,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
           Text('Status', style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600, color: const Color(0xFF2D3142))),
           Container(
             padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
-            decoration: BoxDecoration(color: colores[estado] ?? Colors.grey, borderRadius: BorderRadius.circular(20.r)),
+            decoration: BoxDecoration(color: colores[estado] ?? Colores.grisOscuro, borderRadius: BorderRadius.circular(20.r)),
             child: Text(estado, style: TextStyle(fontSize: 12.sp, color: Colors.white, fontWeight: FontWeight.bold)),
           ),
         ],
@@ -268,7 +269,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
                     GraficoKmMensual(mensuales: m.mensuales),
                     const Positioned(
                       top: 0, right: 0,
-                      child: Icon(Icons.open_in_full, size: 18, color: Colors.grey),
+                      child: Icon(Icons.open_in_full, size: 18, color: Colores.grisSobreFondo),
                     ),
                   ],
                 ),
@@ -325,7 +326,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
 
   Widget _buildGraficoPastel(MetricasPersonalesModel m) {
     final total = m.pctRecorridos + m.pctReportes + m.pctFotos;
-    if (total == 0) return Center(child: Text('Aún no hay actividad registrada', style: TextStyle(color: Colors.grey[500])));
+    if (total == 0) return const Center(child: Text('Aún no hay actividad registrada', style: TextStyle(color: Colores.grisSobreFondo)));
 
     return Row(
       children: [
@@ -334,8 +335,8 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
             sectionsSpace: 2, centerSpaceRadius: 30,
             sections: [
               PieChartSectionData(value: m.pctRecorridos.toDouble(), color: const Color(0xFF1E293B), title: '${m.pctRecorridos}%', radius: 55, titleStyle: const TextStyle(fontSize: 11, color: Colors.white, fontWeight: FontWeight.bold)),
-              PieChartSectionData(value: m.pctReportes.toDouble(), color: const Color(0xFFF97316), title: '${m.pctReportes}%', radius: 55, titleStyle: const TextStyle(fontSize: 11, color: Colors.white, fontWeight: FontWeight.bold)),
-              PieChartSectionData(value: m.pctFotos.toDouble(), color: const Color(0xFFD946EF), title: '${m.pctFotos}%', radius: 55, titleStyle: const TextStyle(fontSize: 11, color: Colors.white, fontWeight: FontWeight.bold)),
+              PieChartSectionData(value: m.pctReportes.toDouble(), color: Colores.naranja, title: '${m.pctReportes}%', radius: 55, titleStyle: const TextStyle(fontSize: 11, color: Colors.white, fontWeight: FontWeight.bold)),
+              PieChartSectionData(value: m.pctFotos.toDouble(), color: Colores.magenta, title: '${m.pctFotos}%', radius: 55, titleStyle: const TextStyle(fontSize: 11, color: Colors.white, fontWeight: FontWeight.bold)),
             ],
           )),
         ),
@@ -344,8 +345,8 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
           crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center,
           children: [
             _leyenda('Recorridos', const Color(0xFF1E293B)),
-            _leyenda('Reportes', const Color(0xFFF97316)),
-            _leyenda('Fotos', const Color(0xFFD946EF)),
+            _leyenda('Reportes', Colores.naranja),
+            _leyenda('Fotos', Colores.magenta),
           ],
         ),
       ],
@@ -373,13 +374,13 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
           children: [
             Text('Descargar métricas en PDF', style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold)),
             SizedBox(height: 4.h),
-            Text('Selecciona el intervalo de tiempo', style: TextStyle(fontSize: 12.sp, color: Colors.grey[600])),
+            Text('Selecciona el intervalo de tiempo', style: TextStyle(fontSize: 12.sp, color: Colores.grisSobreFondo)),
             SizedBox(height: 16.h),
             _opcionPdf('dia', 'Día'),
             _opcionPdf('semana', 'Semana'),
             _opcionPdf('mes', 'Mes'),
             ListTile(                                            
-              leading: const Icon(Icons.calendar_month, color: Color(0xFF3B82F6)),
+              leading: const Icon(Icons.calendar_month, color: Colores.azul),
               title: const Text('Mes específico'),
               onTap: () {
                 Get.back();
@@ -395,7 +396,7 @@ class MetricasPersonalesScreen extends GetView<MetricasController> {
 
   Widget _opcionPdf(String valor, String etiqueta) {
     return ListTile(
-      leading: const Icon(Icons.picture_as_pdf_outlined, color: Color(0xFF3B82F6)),
+      leading: const Icon(Icons.picture_as_pdf_outlined, color: Colores.azul),
       title: Text(etiqueta),
       onTap: () {
         Get.back();

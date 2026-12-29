@@ -8,6 +8,7 @@ import '../../data/models/sesion_model.dart';
 
 import '../../../../core/utils/fechas.dart';
 import '../../../../core/widgets/panel_deslizable.dart';
+import '../../../../core/constants/colores.dart';
 
 class SesionesScreen extends GetView<SesionesController> {
   const SesionesScreen({super.key});
@@ -33,7 +34,7 @@ class SesionesScreen extends GetView<SesionesController> {
                       Polyline(
                         points: controller.sesionSeleccionada.value!.traza,
                         strokeWidth: 4.0,
-                        color: const Color(0xFF3B82F6),
+                        color: Colores.azul,
                       ),
                   ],
                 ),
@@ -91,14 +92,14 @@ class SesionesScreen extends GetView<SesionesController> {
           width: 48.w,
           height: 48.h,
           decoration: BoxDecoration(color: Colors.blue.shade50, borderRadius: BorderRadius.circular(12.r)),
-          child: Icon(Icons.route, color: const Color(0xFF38B6FF), size: 28.sp),
+          child: Icon(Icons.route, color: Colores.azul, size: 28.sp),
         ),
         SizedBox(width: 12.w),
         Expanded(child: Text('Nuevo recorrido', style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.bold, color: const Color(0xFF2D3142)))),
         ElevatedButton(
           onPressed: () => Get.toNamed('/nuevo-recorrido'),
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF4C84F6),
+            backgroundColor: Colores.azul,
             elevation: 0,
             padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 8.h),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8.r)),
@@ -122,7 +123,7 @@ class SesionesScreen extends GetView<SesionesController> {
               width: 48.w,
               height: 48.h,
               decoration: BoxDecoration(color: Colors.blue.shade50, borderRadius: BorderRadius.circular(12.r)),
-              child: Icon(Icons.hiking, color: const Color(0xFF38B6FF), size: 26.sp),
+              child: Icon(Icons.hiking, color: Colores.azul, size: 26.sp),
             ),
             SizedBox(width: 12.w),
             Expanded(
@@ -134,7 +135,7 @@ class SesionesScreen extends GetView<SesionesController> {
                     style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.bold, color: const Color(0xFF2D3142)),
                   ),
                   SizedBox(height: 2.h),
-                  Text(fecha, style: TextStyle(fontSize: 12.sp, color: Colors.grey[500])),
+                  Text(fecha, style: TextStyle(fontSize: 12.sp, color: Colores.gris)),
                   SizedBox(height: 6.h),
                   Row(
                     children: [
@@ -161,7 +162,7 @@ class SesionesScreen extends GetView<SesionesController> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: TextStyle(fontSize: 11.sp, color: Colors.grey[500])),
+        Text(label, style: TextStyle(fontSize: 11.sp, color: Colores.gris)),
         Text(value, style: TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold, color: const Color(0xFF2D3142))),
       ],
     );

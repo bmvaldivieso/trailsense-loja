@@ -9,6 +9,7 @@ import '../../../senderos/data/models/sendero_model.dart';
 import '../../../reportes/data/models/reporte_model.dart';
 import '../../../../core/constants/categorias_reporte.dart';
 import '../../../main/presentation/controllers/main_controller.dart';
+import '../../../../core/constants/colores.dart';
 
 class HomeScreen extends GetView<HomeController> {
   const HomeScreen({super.key});
@@ -31,7 +32,7 @@ class HomeScreen extends GetView<HomeController> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('Senderos', style: TextStyle(fontSize: 28.sp, fontWeight: FontWeight.bold, color: Colors.black)),
-                    Text('Loja', style: TextStyle(fontSize: 16.sp, color: Colors.grey)),
+                    Text('Loja', style: TextStyle(fontSize: 16.sp, color: Colores.gris)),
                   ],
                 ),
                 Row(
@@ -63,7 +64,7 @@ class HomeScreen extends GetView<HomeController> {
                 onChanged: controller.senderosController.actualizarBusqueda,
                 decoration: InputDecoration(
                   hintText: 'Buscar sendero por nombre...',
-                  prefixIcon: const Icon(Icons.search, color: Color(0xFF3B82F6)),
+                  prefixIcon: const Icon(Icons.search, color: Colores.azul),
                   filled: true,
                   fillColor: const Color(0xFFF0F2F5),
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(30.r), borderSide: BorderSide.none),
@@ -82,7 +83,7 @@ class HomeScreen extends GetView<HomeController> {
               return SizedBox(height: 250.h, child: const Center(child: CircularProgressIndicator()));
             }
             if (lista.isEmpty) {
-              return SizedBox(height: 80.h, child: Center(child: Text('No hay senderos disponibles', style: TextStyle(color: Colors.grey[600]))));
+              return SizedBox(height: 80.h, child: const Center(child: Text('No hay senderos disponibles', style: TextStyle(color: Colores.gris))));
             }
             return SizedBox(
               height: 250.h,
@@ -107,7 +108,7 @@ class HomeScreen extends GetView<HomeController> {
                 TextButton(
                   onPressed: () => Get.find<MainController>().changePage(3),   // Va a la pestaña Reportes
                   style: TextButton.styleFrom(
-                    backgroundColor: const Color(0xFF80B3FF),
+                    backgroundColor: Colores.azul,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
                     padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
@@ -130,7 +131,7 @@ class HomeScreen extends GetView<HomeController> {
             if (lista.isEmpty) {
               return Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
-                child: Text('No hay incidencias registradas', style: TextStyle(color: Colors.grey[600])),
+                child: const Text('No hay incidencias registradas', style: TextStyle(color: Colores.gris)),
               );
             }
             return SizedBox(
@@ -167,7 +168,7 @@ class HomeScreen extends GetView<HomeController> {
                 color: Colors.grey[300],
                 child: sendero.imagenPortadaUrl != null
                     ? Image.network(sendero.imagenPortadaUrl!, fit: BoxFit.cover)
-                    : Icon(Icons.image, color: Colors.grey, size: 50.r),
+                    : Icon(Icons.image, color: Colores.gris, size: 50.r),
               ),
             ),
             SizedBox(height: 10.h),
@@ -184,7 +185,7 @@ class HomeScreen extends GetView<HomeController> {
                 sendero.descripcion,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 13.sp, color: Colors.grey),
+                style: TextStyle(fontSize: 13.sp, color: Colores.gris),
               ),
             ),
           ],
@@ -217,7 +218,7 @@ class HomeScreen extends GetView<HomeController> {
               children: [
                 Text(cat.etiqueta, style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold, color: Colors.black87)),
                 SizedBox(height: 4.h),
-                Text(reporte.senderoNombre, style: TextStyle(fontSize: 14.sp, color: Colors.grey)),
+                Text(reporte.senderoNombre, style: TextStyle(fontSize: 14.sp, color: Colores.gris)),
               ],
             ),
           ),
