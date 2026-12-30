@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,16 +22,27 @@ class GraficoKmMensual extends StatelessWidget {
         .toList();
     const verde = Colores.turquesa;
     final fuente = expandido ? 12.0 : 10.0;
+    // Los ejes crecen con el tamaño de letra del teléfono
+    final letra = MediaQuery.textScalerOf(context).scale(fuente);
+
+    // Escala vertical en pasos "redondos": números sin repetir ni encimar
+    final maxKm = mensuales.fold<double>(0, (mayor, m) => max(mayor, m.km));
+    final paso = _pasoRedondo((maxKm <= 0 ? 1 : maxKm) / 4);
+    final maxY = paso * max(1, (maxKm / paso).ceil());
+    final decimales = paso >= 1 ? 0 : (-(log(paso) / ln10)).ceil();
 
     return LineChart(LineChartData(
-      gridData: const FlGridData(show: true, drawVerticalLine: false),
+      minY: 0,
+      maxY: maxY,
+      gridData: FlGridData(show: true, drawVerticalLine: false, horizontalInterval: paso),
       titlesData: FlTitlesData(
         leftTitles: AxisTitles(
           sideTitles: SideTitles(
             showTitles: true,
-            reservedSize: expandido ? 48 : 36,
+            reservedSize: letra * 2.6 + 8,
+            interval: paso,
             getTitlesWidget: (v, meta) => Text(
-              v.toStringAsFixed(expandido ? 1 : 0),
+              v.toStringAsFixed(decimales),
               style: TextStyle(fontSize: fuente, color: Colors.grey[700]),
             ),
           ),
@@ -40,6 +53,7 @@ class GraficoKmMensual extends StatelessWidget {
           sideTitles: SideTitles(
             showTitles: true,
             interval: 1,
+            reservedSize: letra * 1.4 + 10,
             getTitlesWidget: (value, meta) {
               final i = value.toInt();
               if (value != i.toDouble() || i < 0 || i >= mensuales.length) {
@@ -71,6 +85,7 @@ class GraficoKmMensual extends StatelessWidget {
         LineChartBarData(
           spots: spots,
           isCurved: true,
+          preventCurveOverShooting: true, // la curva no baja de cero
           color: verde,
           barWidth: expandido ? 4 : 3,
           dotData: const FlDotData(show: true),
@@ -78,5 +93,14 @@ class GraficoKmMensual extends StatelessWidget {
         ),
       ],
     ));
+  }
+
+  /// Redondea hacia arriba a 1, 2, 5 o 10 (por la potencia de 10 que corresponda).
+  static double _pasoRedondo(double valor) {
+    final base = pow(10, (log(valor) / ln10).floor()).toDouble();
+    for (final factor in const [1, 2, 5]) {
+      if (valor <= base * factor) return base * factor;
+    }
+    return base * 10;
   }
 }
