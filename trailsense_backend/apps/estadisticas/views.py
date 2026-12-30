@@ -123,8 +123,9 @@ class MetricasPersonalesView(APIView):
         ahora = timezone.localtime(timezone.now())
         mensuales = []
         for i in range(5, -1, -1):
-            mes_ref = ahora - timedelta(days=30 * i)
-            inicio_mes = mes_ref.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
+            # Retrocede por meses de calendario: con bloques de 30 días se repetían o faltaban meses
+            anio, mes_cero = divmod(ahora.year * 12 + ahora.month - 1 - i, 12)
+            inicio_mes = ahora.replace(year=anio, month=mes_cero + 1, day=1, hour=0, minute=0, second=0, microsecond=0)
             if inicio_mes.month == 12:
                 fin_mes = inicio_mes.replace(year=inicio_mes.year + 1, month=1)
             else:
@@ -134,7 +135,7 @@ class MetricasPersonalesView(APIView):
                 usuario=usuario, estado='finalizada', iniciado_en__gte=inicio_mes, iniciado_en__lt=fin_mes
             ).aggregate(s=Sum('distancia_km'))['s'] or 0
 
-            mensuales.append({"mes": month_abbr[mes_ref.month].capitalize(), "km": round(km_mes, 3)})
+            mensuales.append({"mes": month_abbr[inicio_mes.month].capitalize(), "km": round(km_mes, 3)})
 
         # "Estadísticas Vitalicias": todas las sesiones finalizadas, sin filtro de periodo
         vitalicias = SesionCaminata.objects.filter(usuario=usuario, estado='finalizada').aggregate(
