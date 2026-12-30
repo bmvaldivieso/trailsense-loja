@@ -24,11 +24,11 @@ document.addEventListener('DOMContentLoaded', function () {
             zeroRecords: "No se encontraron administradores",
         },
         columns: [
-            { data: 'foto', render: (foto, tipo, admin) => `<img src="${foto || IMG_PLACEHOLDER}" alt="Foto de ${esc(admin.nombre)}" class="foto-tabla">` },
-            { data: 'nombre' },
+            { data: 'foto', render: (foto, tipo, admin) => `<img src="${esc(foto || IMG_PLACEHOLDER)}" alt="Foto de ${esc(admin.nombre)}" class="foto-tabla">` },
+            { data: 'nombre', render: (valor, tipo) => tipo === 'display' ? esc(valor) : valor },
             { data: 'total_notificaciones' },
             { data: 'total_senderos' },
-            { data: 'email' },
+            { data: 'email', render: (valor, tipo) => tipo === 'display' ? esc(valor) : valor },
             {
                 data: 'id',
                 render: id => `<button type="button" class="btn btn-outline-primary btn-sm rounded-pill btn-editar-admin" data-id="${id}">Editar</button>`,
@@ -87,7 +87,7 @@ document.addEventListener('DOMContentLoaded', function () {
         contenido.innerHTML = `
             <div class="text-center mb-3">
                 <div class="position-relative d-inline-block">
-                    <img id="previewFotoAdmin" alt="Foto de perfil" src="${a.foto || IMG_PLACEHOLDER}" class="foto-perfil-detalle">
+                    <img id="previewFotoAdmin" alt="Foto de perfil" src="${esc(a.foto || IMG_PLACEHOLDER)}" class="foto-perfil-detalle">
                     <button type="button" class="btn btn-primary btn-camara-perfil position-absolute bottom-0 end-0" aria-label="Cambiar foto de perfil">
                         <i class="bi bi-camera-fill" aria-hidden="true"></i>
                     </button>
@@ -95,18 +95,18 @@ document.addEventListener('DOMContentLoaded', function () {
                 </div>
             </div>
             <label for="fAdminNombre" class="form-label small fw-semibold">Nombres</label>
-            <input type="text" id="fAdminNombre" class="form-control form-control-pill mb-2" value="${a.first_name || ''}">
+            <input type="text" id="fAdminNombre" class="form-control form-control-pill mb-2" value="${esc(a.first_name || '')}">
             <label for="fAdminApellido" class="form-label small fw-semibold">Apellidos</label>
-            <input type="text" id="fAdminApellido" class="form-control form-control-pill mb-2" value="${a.last_name || ''}">
+            <input type="text" id="fAdminApellido" class="form-control form-control-pill mb-2" value="${esc(a.last_name || '')}">
             <label for="fAdminCorreo" class="form-label small fw-semibold">Correo</label>
-            <input type="email" id="fAdminCorreo" class="form-control form-control-pill mb-2" value="${a.email || ''}" ${adminActualId ? 'readonly' : ''}>
+            <input type="email" id="fAdminCorreo" class="form-control form-control-pill mb-2" value="${esc(a.email || '')}" ${adminActualId ? 'readonly' : ''}>
             ${!adminActualId ? `
             <label for="fAdminPassword" class="form-label small fw-semibold">Contraseña</label>
             <input type="password" id="fAdminPassword" class="form-control form-control-pill mb-2" placeholder="Mínimo 8 caracteres">` : ''}
             <label for="fAdminRol" class="form-label small fw-semibold">Rol</label>
             <input type="text" id="fAdminRol" class="form-control form-control-pill mb-2" value="Administrador" readonly disabled>
             <label for="fAdminFecha" class="form-label small fw-semibold">Fecha Registro</label>
-            <input type="text" id="fAdminFecha" class="form-control form-control-pill mb-2" value="${a.fecha_registro || 'Se asigna al crear'}" readonly disabled>
+            <input type="text" id="fAdminFecha" class="form-control form-control-pill mb-2" value="${esc(a.fecha_registro || 'Se asigna al crear')}" readonly disabled>
             <label for="fAdminActivo" class="form-label small fw-semibold">Activo</label>
             <select id="fAdminActivo" class="form-select form-control-pill mb-2">
                 <option value="true" ${a.is_active !== false ? 'selected' : ''}>Sí</option>
@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <option value="false" ${!a.is_staff ? 'selected' : ''}>No</option>
             </select>
             <label for="fAdminCedula" class="form-label small fw-semibold">Cedula</label>
-            <input type="text" id="fAdminCedula" class="form-control form-control-pill mb-2" value="${a.cedula || ''}">
+            <input type="text" id="fAdminCedula" class="form-control form-control-pill mb-2" value="${esc(a.cedula || '')}">
             <label for="fAdminReputacion" class="form-label small fw-semibold">Reputacion</label>
             <input type="text" id="fAdminReputacion" class="form-control form-control-pill mb-3" value="${a.reputacion_score ?? 0}" readonly disabled>
             <div class="d-flex gap-2">

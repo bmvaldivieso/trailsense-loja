@@ -19,11 +19,11 @@ document.addEventListener('DOMContentLoaded', function () {
             data.senderistas.forEach(s => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td><img src="${s.foto || IMG_PLACEHOLDER}" alt="Foto de ${esc(s.nombre)}" class="foto-tabla"></td>
-                    <td>${s.nombre}</td>
+                    <td><img src="${esc(s.foto || IMG_PLACEHOLDER)}" alt="Foto de ${esc(s.nombre)}" class="foto-tabla"></td>
+                    <td>${esc(s.nombre)}</td>
                     <td>${s.total_reportes}</td>
                     <td>${s.total_recorridos}</td>
-                    <td>${s.email}</td>
+                    <td>${esc(s.email)}</td>
                     <td><button type="button" class="btn btn-outline-primary btn-sm rounded-pill btn-ver-senderista" data-id="${s.id}">Ver Detalles</button></td>
                 `;
                 tbody.appendChild(tr);
@@ -64,19 +64,19 @@ document.addEventListener('DOMContentLoaded', function () {
             .then(r => r.json())
             .then(s => {
                 contenido.innerHTML = `
-                    <div class="text-center mb-3"><img src="${s.foto || IMG_PLACEHOLDER}" alt="Foto de perfil" class="foto-perfil-detalle"></div>
+                    <div class="text-center mb-3"><img src="${esc(s.foto || IMG_PLACEHOLDER)}" alt="Foto de perfil" class="foto-perfil-detalle"></div>
                     <label for="fSendNombre" class="form-label small fw-semibold">Nombres</label>
-                    <input type="text" id="fSendNombre" class="form-control form-control-pill mb-2" value="${s.nombre || ''}" readonly disabled>
+                    <input type="text" id="fSendNombre" class="form-control form-control-pill mb-2" value="${esc(s.nombre || '')}" readonly disabled>
                     <label for="fSendApellido" class="form-label small fw-semibold">Apellidos</label>
-                    <input type="text" id="fSendApellido" class="form-control form-control-pill mb-2" value="${s.apellido || ''}" readonly disabled>
+                    <input type="text" id="fSendApellido" class="form-control form-control-pill mb-2" value="${esc(s.apellido || '')}" readonly disabled>
                     <label for="fSendCorreo" class="form-label small fw-semibold">Correo</label>
-                    <input type="text" id="fSendCorreo" class="form-control form-control-pill mb-2" value="${s.email}" readonly disabled>
+                    <input type="text" id="fSendCorreo" class="form-control form-control-pill mb-2" value="${esc(s.email)}" readonly disabled>
                     <label for="fSendFecha" class="form-label small fw-semibold">Fecha Registro</label>
-                    <input type="text" id="fSendFecha" class="form-control form-control-pill mb-2" value="${s.fecha_registro}" readonly disabled>
+                    <input type="text" id="fSendFecha" class="form-control form-control-pill mb-2" value="${esc(s.fecha_registro)}" readonly disabled>
                     <label for="fSendActivo" class="form-label small fw-semibold">Activo</label>
                     <input type="text" id="fSendActivo" class="form-control form-control-pill mb-2" value="${s.is_active ? 'Sí' : 'No'}" readonly disabled>
                     <label for="fSendCedula" class="form-label small fw-semibold">Cedula</label>
-                    <input type="text" id="fSendCedula" class="form-control form-control-pill mb-2" value="${s.cedula || 'No registrada'}" readonly disabled>
+                    <input type="text" id="fSendCedula" class="form-control form-control-pill mb-2" value="${esc(s.cedula || 'No registrada')}" readonly disabled>
                     <label for="fSendKm" class="form-label small fw-semibold">Kilómetros recorridos</label>
                     <input type="text" id="fSendKm" class="form-control form-control-pill mb-2" value="${s.kilometros_recorridos} km" readonly disabled>
                     <label for="fSendReputacion" class="form-label small fw-semibold">Reputacion</label>

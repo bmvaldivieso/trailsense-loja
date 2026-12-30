@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // Los datos los escriben usuarios: se escapan antes de insertarlos como HTML
+    const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const API_URL = window.HISTORIAL_API;
     const PDF_URL = window.HISTORIAL_PDF;
     const tbody = document.getElementById('cuerpoTablaHistorial');
@@ -55,10 +57,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
                     tr.innerHTML = `
                         <td><i class="bi ${icono} fs-5"></i></td>
-                        <td>${a.tipo_display}</td>
-                        <td>${a.fecha}</td>
-                        <td>${a.usuario_nombre}</td>
-                        <td><button type="button" class="btn btn-outline-primary btn-sm rounded-pill btn-ver-actividad" data-json='${JSON.stringify(a).replaceAll("'", "&#39;")}'>Ver</button></td>
+                        <td>${esc(a.tipo_display)}</td>
+                        <td>${esc(a.fecha)}</td>
+                        <td>${esc(a.usuario_nombre)}</td>
+                        <td><button type="button" class="btn btn-outline-primary btn-sm rounded-pill btn-ver-actividad" data-json="${esc(JSON.stringify(a))}">Ver</button></td>
                     `;
                     tbody.appendChild(tr);
                 });
@@ -74,10 +76,10 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!btn) return;
         const a = JSON.parse(btn.dataset.json);
         tarjeta.innerHTML = `
-            <h2 class="h5 fw-bold mb-3">${a.tipo_display}</h2>
-            <p class="mb-1"><strong>Usuario:</strong> ${a.usuario_nombre}</p>
-            <p class="mb-1"><strong>Fecha y hora:</strong> ${a.fecha}</p>
-            <p class="mb-3"><strong>Detalle:</strong> ${a.descripcion || 'Sin detalle adicional'}</p>
+            <h2 class="h5 fw-bold mb-3">${esc(a.tipo_display)}</h2>
+            <p class="mb-1"><strong>Usuario:</strong> ${esc(a.usuario_nombre)}</p>
+            <p class="mb-1"><strong>Fecha y hora:</strong> ${esc(a.fecha)}</p>
+            <p class="mb-3"><strong>Detalle:</strong> ${esc(a.descripcion || 'Sin detalle adicional')}</p>
             <button type="button" class="btn btn-primary rounded-pill w-100" id="btnCerrarTarjetaHistorial">Cerrar</button>
         `;
         tarjeta.classList.remove('d-none');

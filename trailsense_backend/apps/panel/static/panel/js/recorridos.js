@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // Los datos los escriben usuarios: se escapan antes de insertarlos como HTML
+    const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const listaUsuarios = document.getElementById('listaUsuarios');
     const mensajeVacio = document.getElementById('mensajeVacio');
     const sidebarDetalle = document.getElementById('sidebarDetalle');
@@ -37,13 +39,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
         const ETIQUETAS = { en_curso: 'En curso', pausada: 'Pausada', interrumpida: 'Interrumpido' };
         const etiquetaEstado = !esValido
-            ? `<span class="badge-estado-invalido">${ETIQUETAS[recorrido.estado] || recorrido.estado}</span>`
+            ? `<span class="badge-estado-invalido">${esc(ETIQUETAS[recorrido.estado] || recorrido.estado)}</span>`
             : '';
 
         div.innerHTML = `
             <div class="d-flex justify-content-between align-items-center small text-muted mb-1">
                 <span class="badge-recorrido-numero">#${recorrido.numero_usuario ?? '—'}</span>
-                <span>${recorrido.fecha}</span>
+                <span>${esc(recorrido.fecha)}</span>
             </div>
             <div class="fw-semibold recorrido-distancia small mb-1">${recorrido.distancia_km ?? 0} km</div>
             ${etiquetaEstado}
@@ -75,8 +77,8 @@ document.addEventListener('DOMContentLoaded', function () {
         div.innerHTML = `
             <div class="usuario-header">
                 <div class="d-flex align-items-center gap-2">
-                    <img src="${usuario.usuario_foto || IMG_AVATAR_DEFAULT}" alt="${usuario.usuario_nombre}">
-                    <div class="fw-bold text-dark">${usuario.usuario_nombre}</div>
+                    <img src="${esc(usuario.usuario_foto || IMG_AVATAR_DEFAULT)}" alt="${esc(usuario.usuario_nombre)}">
+                    <div class="fw-bold text-dark">${esc(usuario.usuario_nombre)}</div>
                 </div>
                 <input type="text" id="${inputId}" class="form-control form-control-sm rounded-pill buscador-usuario" placeholder="Buscar por fecha, sendero o #...">
                 ${totalInvalidos > 0 ? `
@@ -185,14 +187,14 @@ document.addEventListener('DOMContentLoaded', function () {
             <div id="mapaDetalleRecorrido" class="mapa-detalle-recorrido rounded-4 mb-3"></div>
 
             <div class="d-flex align-items-center justify-content-center gap-2 mb-2">
-                <img src="${data.usuario_foto || IMG_AVATAR_DEFAULT}" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
-                <div class="fw-bold">${data.usuario_nombre}</div>
+                <img src="${esc(data.usuario_foto || IMG_AVATAR_DEFAULT)}" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+                <div class="fw-bold">${esc(data.usuario_nombre)}</div>
             </div>
 
             <div class="text-center mb-1">
                 <span class="badge-recorrido-numero">Recorrido #${data.numero_usuario ?? '—'}</span>
             </div>
-            <h2 class="h5 fw-bold text-dark text-center mb-3">${nombreSendero}</h2>
+            <h2 class="h5 fw-bold text-dark text-center mb-3">${esc(nombreSendero)}</h2>
 
             <div class="stats-grid-detalle">
                 <div class="stat-item">

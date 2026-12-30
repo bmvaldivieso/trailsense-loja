@@ -1,4 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
+    // Los datos los escriben usuarios: se escapan antes de insertarlos como HTML
+    const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     fetch('/api/reportes/panel/', { credentials: 'same-origin' })
         .then(resp => resp.json())
         .then(data => {
@@ -12,12 +14,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td>${String(r.id).padStart(2, '0')}</td>
-                    <td>${r.usuario_nombre}</td>
-                    <td>${r.sendero_nombre}</td>
-                    <td>${r.categoria}</td>
+                    <td>${esc(r.usuario_nombre)}</td>
+                    <td>${esc(r.sendero_nombre)}</td>
+                    <td>${esc(r.categoria)}</td>
                     <td><span class="badge text-bg-primary rounded-pill">${r.votos}</span></td>
-                    <td>${capitalizar(r.estado)}</td>
-                    <td>${r.fecha_creacion}</td>
+                    <td>${esc(capitalizar(r.estado))}</td>
+                    <td>${esc(r.fecha_creacion)}</td>
                     <td>
                         <a href="/panel/mapa/?incidencia=${r.id}" class="btn btn-light btn-gps-visual me-2 d-inline-flex align-items-center justify-content-center align-middle p-0" title="Ver en el mapa"><i class="bi bi-geo-alt"></i></a>
                         <a href="/panel/incidencias/${r.id}/" class="btn btn-outline-primary btn-sm rounded-pill">Ver Detalles</a>
