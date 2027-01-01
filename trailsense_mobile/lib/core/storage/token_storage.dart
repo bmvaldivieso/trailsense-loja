@@ -9,6 +9,9 @@ class TokenStorage {
     _box.write('refresh_token', refresh);
   }
 
+  // Reemplazar solo el token de acceso (renovación)
+  void saveAccessToken(String access) => _box.write('access_token', access);
+
   // Lectura de tokens
   String? get accessToken => _box.read<String>('access_token');
   String? get refreshToken => _box.read<String>('refresh_token');
