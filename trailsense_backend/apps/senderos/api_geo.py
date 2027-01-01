@@ -5,7 +5,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from core.permissions.roles import EsAdminOSuperusuario
+from core.permissions.roles import EsGestorSenderos
 from .servicios_geo import (
     MAX_BYTES, ArchivoTrazaError, direccion_desde_puntos, procesar_traza,
 )
@@ -13,7 +13,7 @@ from .servicios_geo import (
 
 class ProcesarTrazaAPIView(APIView):
     authentication_classes = [SessionAuthentication]
-    permission_classes = [IsAuthenticated, EsAdminOSuperusuario]
+    permission_classes = [IsAuthenticated, EsGestorSenderos]
     parser_classes = [MultiPartParser]
 
     def post(self, request):
@@ -30,7 +30,7 @@ class ProcesarTrazaAPIView(APIView):
 
 class DireccionSugeridaAPIView(APIView):
     authentication_classes = [SessionAuthentication]
-    permission_classes = [IsAuthenticated, EsAdminOSuperusuario]
+    permission_classes = [IsAuthenticated, EsGestorSenderos]
     parser_classes = [JSONParser]
 
     def post(self, request):

@@ -1,4 +1,7 @@
+from datetime import date
+
 from rest_framework.views import APIView
+from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.authentication import SessionAuthentication
@@ -9,6 +12,23 @@ from .utils import registrar_actividad
 from .pdf import generar_pdf_actividades
 
 from django.utils import timezone
+
+
+def _filtrar_por_fechas(qs, params):
+    """Aplica ?desde= y ?hasta= (AAAA-MM-DD). Responde 400 si la fecha no es válida."""
+    for nombre, filtro in (('desde', 'fecha__date__gte'), ('hasta', 'fecha__date__lte')):
+        texto = params.get(nombre)
+        if not texto:
+            continue
+        try:
+            fecha = date.fromisoformat(texto)
+        except ValueError:
+            raise ValidationError({
+                "error": "parametro_invalido",
+                "message": f"La fecha «{nombre}» no es válida. Usa el formato AAAA-MM-DD.",
+            })
+        qs = qs.filter(**{filtro: fecha})
+    return qs
 
 
 class HistorialSenderistasListView(APIView):
@@ -27,10 +47,7 @@ class HistorialSenderistasListView(APIView):
 
     def _queryset(self, request):
         qs = RegistroActividad.objects.filter(usuario__rol='ciudadano').select_related('usuario')
-        desde, hasta = request.query_params.get('desde'), request.query_params.get('hasta')
-        if desde: qs = qs.filter(fecha__date__gte=desde)
-        if hasta: qs = qs.filter(fecha__date__lte=hasta)
-        return qs
+        return _filtrar_por_fechas(qs, request.query_params)
 
 
 class HistorialSenderistasPDFView(APIView):
@@ -59,10 +76,7 @@ class HistorialAdminsListView(APIView):
 
     def _queryset(self, request):
         qs = RegistroActividad.objects.filter(usuario__rol__in=('administrador', 'superusuario')).select_related('usuario')
-        desde, hasta = request.query_params.get('desde'), request.query_params.get('hasta')
-        if desde: qs = qs.filter(fecha__date__gte=desde)
-        if hasta: qs = qs.filter(fecha__date__lte=hasta)
-        return qs
+        return _filtrar_por_fechas(qs, request.query_params)
 
 
 class HistorialAdminsPDFView(APIView):

@@ -1,6 +1,7 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model
 from .models import CodigoVerificacion
+from .passwords import error_de_password
 
 Usuario = get_user_model()
 
@@ -68,6 +69,17 @@ class RegisterSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError({
                 "password2": MENSAJE_NO_COINCIDEN
             })
+
+        # Usuario sin guardar: permite rechazar contraseñas parecidas al correo o al nombre.
+        usuario = Usuario(
+            username=attrs.get("email", ""),
+            email=attrs.get("email", ""),
+            first_name=attrs.get("first_name", ""),
+            last_name=attrs.get("last_name", ""),
+        )
+        mensaje = error_de_password(password, usuario)
+        if mensaje:
+            raise serializers.ValidationError({"password": mensaje})
         return attrs
 
     def create(self, validated_data):

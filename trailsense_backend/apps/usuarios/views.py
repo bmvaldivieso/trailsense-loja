@@ -19,6 +19,7 @@ import secrets
 
 # Módulos locales de la aplicación
 from .models import CodigoVerificacion
+from .passwords import error_de_password
 from .serializers import (
     LoginSerializer,
     RegisterSerializer,
@@ -120,10 +121,15 @@ class RegisterView(APIView):
                             status=status.HTTP_400_BAD_REQUEST,
                         )
 
+            # Si falló la contraseña, la app muestra este mensaje.
+            mensaje = "No se pudo completar el registro."
+            if errors.get("password"):
+                mensaje = str(errors["password"][0])
+
             return Response(
                 {
                     "error": "validation_error",
-                    "message": "No se pudo completar el registro.",
+                    "message": mensaje,
                     "errors": errors,
                 },
                 status=status.HTTP_400_BAD_REQUEST,
@@ -486,6 +492,14 @@ class ResetPasswordView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
+        # Se valida antes de marcar el código como usado, para permitir reintentar.
+        mensaje = error_de_password(password, usuario)
+        if mensaje:
+            return Response(
+                {"error": "password_debil", "message": mensaje},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
         # Código correcto: establecer nueva contraseña.
         usuario.set_password(password)
         usuario.save(update_fields=["password"])
@@ -532,6 +546,10 @@ class CambiarPasswordView(APIView):
 
         if not request.user.check_password(serializer.validated_data["password_actual"]):
             return Response({"detail": "La contraseña actual es incorrecta."}, status=400)
+
+        mensaje = error_de_password(serializer.validated_data["password_nueva"], request.user)
+        if mensaje:
+            return Response({"error": "password_debil", "message": mensaje, "detail": mensaje}, status=400)
 
         request.user.set_password(serializer.validated_data["password_nueva"])
         request.user.save(update_fields=["password"])
@@ -606,6 +624,13 @@ class AdminDetalleAPIView(APIView):
                 return Response({"error": "password_corta", "message": "La contraseña debe tener al menos 8 caracteres."}, status=400)
             if Usuario.objects.filter(email__iexact=email).exists():
                 return Response({"error": "correo_existente", "message": "Ese correo ya está registrado."}, status=400)
+            mensaje = error_de_password(password, Usuario(
+                username=email, email=email,
+                first_name=request.data.get('first_name', ''),
+                last_name=request.data.get('last_name', ''),
+            ))
+            if mensaje:
+                return Response({"error": "password_debil", "message": mensaje}, status=400)
 
             usuario = Usuario.objects.create_user(
                 username=email, email=email, password=password,

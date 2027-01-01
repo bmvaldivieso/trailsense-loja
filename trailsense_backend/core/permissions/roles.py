@@ -25,3 +25,16 @@ class EsAdminOSuperusuario(BasePermission):
             request.user and request.user.is_authenticated
             and request.user.rol in ("administrador", "superusuario")
         )
+
+
+class EsGestorSenderos(BasePermission):
+    """
+    Superusuario, o administrador con el permiso de senderos (is_staff).
+    Es la misma regla que PermisoSenderosMixin aplica en el panel.
+    """
+    message = "No tienes permiso para gestionar senderos."
+    def has_permission(self, request, view):
+        user = request.user
+        if not (user and user.is_authenticated):
+            return False
+        return user.rol == "superusuario" or (user.rol == "administrador" and user.is_staff)

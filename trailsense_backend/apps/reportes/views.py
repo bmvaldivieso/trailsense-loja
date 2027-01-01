@@ -4,6 +4,7 @@ from django.contrib.gis.db.models.functions import Distance as GDistance
 from rest_framework import viewsets, status
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from rest_framework.exceptions import ValidationError
 from rest_framework.permissions import IsAuthenticated
 
 from apps.senderos.models import Sendero
@@ -66,7 +67,12 @@ class ReporteViewSet(viewsets.ReadOnlyModelViewSet):
 
         sendero_id = params.get('sendero')
         if sendero_id:
-            qs = qs.filter(sendero_id=sendero_id)
+            if not sendero_id.isdecimal():
+                raise ValidationError({
+                    "error": "parametro_invalido",
+                    "message": "El parámetro «sendero» debe ser un número.",
+                })
+            qs = qs.filter(sendero_id=int(sendero_id))
 
         return qs
 
