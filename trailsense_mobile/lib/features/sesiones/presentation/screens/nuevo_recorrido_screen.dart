@@ -45,7 +45,11 @@ class NuevoRecorridoScreen extends GetView<NuevoRecorridoController> {
                 SizedBox(height: 16.h),
                 Text('Nuevo Recorrido', style: TextStyle(fontSize: 22.sp, fontWeight: FontWeight.bold, color: const Color(0xFF2D3142))),
                 SizedBox(height: 8.h),
-                Obx(() => _buildEstadoBadge(controller.estado.value)),
+                Obx(() {
+                  final estado = controller.estado.value;
+                  final faltanRequisitos = estado == 'inicial' && !controller.requisitosListos;
+                  return _buildEstadoBadge(estado, faltanRequisitos);
+                }),
                 // Nombre del sendero detectado, si lo hay
                 Obx(() {
                   final nombre = controller.sesion.value?.senderoNombre;
@@ -97,14 +101,14 @@ class NuevoRecorridoScreen extends GetView<NuevoRecorridoController> {
     );
   }
 
-  Widget _buildEstadoBadge(String estado) {
+  Widget _buildEstadoBadge(String estado, bool faltanRequisitos) {
     final colores = {'inicial': Colores.grisOscuro, 'grabando': Colores.turquesa, 'pausada': Colores.ambar, 'finalizada': Colores.azul};
     final etiquetas = {'inicial': 'Listo para iniciar', 'grabando': 'Grabando', 'pausada': 'Pausado', 'finalizada': 'Finalizado'};
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
       decoration: BoxDecoration(color: colores[estado] ?? Colores.grisOscuro, borderRadius: BorderRadius.circular(4.r)),
-      child: Text(etiquetas[estado] ?? estado, style: TextStyle(fontSize: 13.sp, color: Colors.white, fontWeight: FontWeight.bold)),
+      child: Text(faltanRequisitos ? 'Faltan requisitos' : etiquetas[estado] ?? estado, style: TextStyle(fontSize: 13.sp, color: Colors.white, fontWeight: FontWeight.bold)),
     );
   }
 
