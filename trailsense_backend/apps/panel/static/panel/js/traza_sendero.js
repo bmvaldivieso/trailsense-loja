@@ -9,9 +9,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const info = document.getElementById('infoTraza');
     const btnCalc = document.getElementById('btnCalcularDireccion');
     const ayuda = document.getElementById('ayudaDireccion');
+    const longitud = document.getElementById('campoLongitud');
     if (!wkt || !input) return;
 
     let direccionAutomatica = false;
+    let longitudAnterior = null;   // valor del campo antes de importar un archivo
 
     const csrf = () => {
         const campo = document.querySelector('[name=csrfmiddlewaretoken]');
@@ -49,6 +51,12 @@ document.addEventListener('DOMContentLoaded', function () {
             wkt.dispatchEvent(new Event('input', { bubbles: true }));
             wkt.dispatchEvent(new Event('change', { bubbles: true }));
 
+            // Copia la longitud calculada al campo, con los 2 decimales que admite
+            if (longitud) {
+                if (longitudAnterior === null) longitudAnterior = longitud.value;
+                longitud.value = Number(r.longitud_km).toFixed(2);
+            }
+
             avisar(`${archivo.name}: ${r.puntos_originales.toLocaleString('es')} → ${r.puntos_resultantes} puntos · ${r.longitud_km} km`);
             btnQuitar.classList.remove('d-none');
             if (!direccion.value.trim()) void calcularDireccion();   // calcularDireccion() captura sus propios errores
@@ -65,6 +73,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (btnLimpiar) btnLimpiar.click();      // borra lo dibujado en el mapa
         wkt.value = '';
         if (direccionAutomatica) { direccion.value = ''; direccionAutomatica = false; }
+        if (longitudAnterior !== null) { longitud.value = longitudAnterior; longitudAnterior = null; }
         ocultarFila();
     });
 
@@ -95,5 +104,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     btnCalc.addEventListener('click', calcularDireccion);
+    // lo escrito a mano se respeta
+    if (longitud) longitud.addEventListener('input', () => { longitudAnterior = null; });
     direccion.addEventListener('input', () => { direccionAutomatica = false; });   // lo escrito a mano se respeta
 });
