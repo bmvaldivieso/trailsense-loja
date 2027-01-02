@@ -5,6 +5,7 @@ import '../storage/token_storage.dart';
 import '../../features/auth/presentation/controllers/login_controller.dart';
 
 import '../../features/perfil/presentation/controllers/perfil_controller.dart';
+import '../../features/main/presentation/controllers/main_controller.dart';
 import '../constants/colores.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -102,7 +103,10 @@ class AppDrawer extends StatelessWidget {
                     color: const Color(0xFF1F2937),
                   ),
                 ),
-                onTap: () => Navigator.pop(context),
+                onTap: () {
+                  Navigator.pop(context);
+                  Get.find<MainController>().changePage(2);
+                },
               ),
 
               // 3. Métricas Personales
@@ -128,7 +132,10 @@ class AppDrawer extends StatelessWidget {
                     color: const Color(0xFF1F2937),
                   ),
                 ),
-                onTap: () => Navigator.pop(context),
+                onTap: () {
+                  Navigator.pop(context);
+                  Get.find<MainController>().changePage(4);
+                },
               ),
 
               // 5. Ayuda y soporte
